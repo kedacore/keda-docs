@@ -88,7 +88,7 @@ If you want to respect the polling interval, the feature [`caching metrics`](../
   cooldownPeriod:  300 # Optional. Default: 300 seconds
 ```
 
-The period to wait after the last trigger reported active before scaling the resource back to 0, in seconds. By default, it's 300 (5 minutes).
+The period to wait after KEDA first observes that active triggers have become inactive before scaling the resource back to 0, in seconds. By default, it's 300 (5 minutes).
 
 The `cooldownPeriod` only applies after a trigger occurs; when you first create your `Deployment` (or `StatefulSet`/`CustomResource`), KEDA will immediately scale it to `minReplicaCount`.  Additionally, the KEDA `cooldownPeriod` only applies when scaling to 0; scaling from 1 to N replicas is handled by the [Kubernetes Horizontal Pod Autoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/).
 
@@ -97,6 +97,8 @@ The `cooldownPeriod` only applies after a trigger occurs; when you first create 
 ### Activity timestamps
 
 KEDA uses `status.lastActiveTime` to enforce cooldown before scaling to zero or `idleReplicaCount`. This field is not a polling heartbeat. During active polling, KEDA refreshes it at most once per half of `cooldownPeriod`. When `minReplicaCount` is greater than zero and `idleReplicaCount` is unset, KEDA skips these periodic timestamp updates because cooldown does not apply. Activation from zero or idle and the transition from active to inactive still record a timestamp. The inactive transition starts a full cooldown, even if periodic timestamp updates were throttled.
+
+Cooldown starts when a poll first observes the active-to-inactive transition. This may be up to one `pollingInterval` after the triggers actually become inactive. For example, with `pollingInterval: 30` and `cooldownPeriod: 10`, the first inactive poll starts cooldown; the next inactive poll, about 30 seconds later, can scale down. With `cooldownPeriod: 0`, scale-down can happen on the first inactive poll. An operator restart or unpause that finds inactive triggers while `Active=True` remains recorded also starts a full cooldown.
 
 If the Active condition is `Unknown` and an activity timestamp exists, the next inactive evaluation also starts a full cooldown. This conservatively preserves cooldown when a reconciliation error resets the condition. An object without an activity timestamp continues to use `initialCooldownPeriod`.
 
