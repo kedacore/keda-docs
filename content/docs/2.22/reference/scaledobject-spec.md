@@ -92,7 +92,13 @@ The period to wait after the last trigger reported active before scaling the res
 
 The `cooldownPeriod` only applies after a trigger occurs; when you first create your `Deployment` (or `StatefulSet`/`CustomResource`), KEDA will immediately scale it to `minReplicaCount`.  Additionally, the KEDA `cooldownPeriod` only applies when scaling to 0; scaling from 1 to N replicas is handled by the [Kubernetes Horizontal Pod Autoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/).
 
-**Example:** wait 5 minutes after the last time KEDA checked the queue and it was empty. (this is obviously dependent on `pollingInterval`)
+**Example:** with `cooldownPeriod: 300`, when KEDA observes that active triggers have become inactive, it waits at least 5 minutes before scaling to zero. KEDA evaluates this condition at each `pollingInterval`.
+
+### Activity timestamps
+
+KEDA uses `status.lastActiveTime` to enforce cooldown before scaling to zero or `idleReplicaCount`. This field is not a polling heartbeat. During active polling, KEDA refreshes it at most once per half of `cooldownPeriod`. When `minReplicaCount` is greater than zero and `idleReplicaCount` is unset, KEDA skips these periodic timestamp updates because cooldown does not apply. Activation from zero or idle and the transition from active to inactive still record a timestamp. The inactive transition starts a full cooldown, even if periodic timestamp updates were throttled.
+
+Changing `minReplicaCount` to zero or configuring `idleReplicaCount` while triggers are inactive does not start a new cooldown. KEDA uses the recorded timestamp, so it can scale down immediately if that cooldown has elapsed. If no activity has been recorded, KEDA uses `initialCooldownPeriod` from the ScaledObject's creation time.
 
 
 ## initialCooldownPeriod
