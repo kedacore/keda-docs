@@ -71,6 +71,24 @@ Here is an overview of all KEDA deployments and the HA notes:
 | Metrics Server | 1                | You can run multiple replicas of our metrics sever, and it is recommended to add the `--enable-aggregator-routing=true` CLI flag to the kube-apiserver so that requests sent to our metrics servers are load balanced. However, [you can only run one active metric server in a Kubernetes cluster serving external.metrics.k8s.io](https://github.com/kubernetes-sigs/custom-metrics-apiserver/issues/70) which has to be the KEDA metric server. |
 | Operator       | 2                | While you can run multiple replicas of our operator, only one operator instance will be active. The rest will be standing by, which may reduce downtime during a failure. Multiple replicas will not improve the performance of KEDA, it could only reduce a downtime during a failover.                                                                                                                                                           |
 
+## Initial Polling Jitter
+
+When many ScaledObjects or ScaledJobs are created together, or the operator restarts, their polling loops can query event sources at nearly the same time. Initial polling jitter spreads the first evaluation of each loop across a configurable time window to reduce these bursts.
+
+Set `--scale-loop-jitter-max` on the KEDA Operator, or set the `KEDA_SCALE_LOOP_JITTER_MAX` environment variable on its Deployment. The value is a non-negative Go duration, such as `10s` or `1m`. The default is `0s`, which disables jitter. An explicitly supplied command-line flag takes precedence over the environment variable.
+
+For example, these Helm values enable a maximum jitter window of one minute:
+
+```yaml
+extraArgs:
+  keda:
+    scale-loop-jitter-max: 1m
+```
+
+Each loop receives a deterministic delay based on the object's UID. The delay is less than the smaller of its `pollingInterval` and `scale-loop-jitter-max`. With a `30s` polling interval and a `1m` maximum, the first evaluation is delayed by less than `30s`; subsequent evaluations retain the `30s` polling interval.
+
+Enabling jitter can delay the first scale-from-zero evaluation or the first ScaledJob evaluation by this amount after creation or an operator restart. It does not add a delay on every poll or change the HPA controller's synchronization interval. External push scaler notifications are handled independently of this polling delay.
+
 ## HTTP Timeouts
 
 Some scalers issue HTTP requests to external servers (i.e. cloud services). Each applicable scaler uses an HTTP client with its own request timeout, and clients with the same TLS verification mode share a connection pool. By default, each client times out HTTP requests after 3 seconds.
