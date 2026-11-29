@@ -87,7 +87,7 @@ extraArgs:
 
 Each loop receives a deterministic delay based on the object's UID. The delay is less than the smaller of its `pollingInterval` and `scale-loop-jitter-max`. With a `30s` polling interval and a `1m` maximum, the first evaluation is delayed by less than `30s`; subsequent evaluations retain the `30s` polling interval.
 
-Enabling jitter can delay the first scale-from-zero evaluation or the first ScaledJob evaluation by this amount after creation or an operator restart. It does not add a delay on every poll or change the HPA controller's synchronization interval. External push scaler notifications are handled independently of this polling delay.
+The delay applies whenever a polling loop starts or restarts, including object creation, operator restarts, specification changes, and resuming a paused ScaledObject. It can delay the first scale-from-zero evaluation or ScaledJob evaluation by this amount. Subsequent polls use the configured polling interval, and the HPA controller's synchronization interval is unchanged. External push scaler notifications are handled independently of this polling delay.
 
 ## HTTP Timeouts
 
