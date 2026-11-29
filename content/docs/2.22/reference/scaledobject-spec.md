@@ -105,11 +105,11 @@ Changing `minReplicaCount` to zero or configuring `idleReplicaCount` while trigg
 ```yaml
    initialCooldownPeriod:  120 # Optional. Default: 0 seconds
 ```
-The delay before the `cooldownPeriod` starts after the initial creation of the `ScaledObject`, in seconds. By default, it's 0, meaning the `cooldownPeriod` begins immediately upon creation. If set to a value such as 120 seconds, the `cooldownPeriod` will only start after the `ScaledObject` has been active for that duration.
+The time to wait from the `ScaledObject`'s creation before scaling to zero or `idleReplicaCount` when `status.lastActiveTime` is unset, in seconds. The default is 0. This setting is independent of `pollingInterval`.
 
-This parameter is particularly useful for managing the scale-down behavior during the initial phase of a `ScaledObject`. For instance, if `initialCooldownPeriod` is set to 120 seconds, KEDA will not scale the resource back to 0 until 120 seconds have passed since the `ScaledObject` creation, regardless of the activity triggers. This allows for a grace period in situations where immediate scaling down after creation is not desirable.
+Once KEDA records an activity timestamp, it uses `cooldownPeriod` measured from that timestamp instead. The two periods are not added together, and `initialCooldownPeriod` does not impose a minimum lifetime after activity has been recorded.
 
-**Example:** Wait 120 seconds after the `ScaledObject` is created before starting the `cooldownPeriod`. For instance, if the `initialCooldownPeriod` is set to 120 seconds, KEDA will not initiate the cooldown process until 120 seconds have passed since the `ScaledObject` was first created, regardless of the triggers' activity. This ensures a buffer period where the resource won’t be scaled down immediately after creation. (Note: This setting is independent of the `pollingInterval`.)
+**Example:** With `initialCooldownPeriod: 600` and `cooldownPeriod: 300`, a workload with no recorded activity timestamp becomes eligible to scale to zero 600 seconds after the `ScaledObject` was created. If KEDA records the transition from active to inactive 60 seconds after creation, the workload instead becomes eligible 300 seconds after that transition, around 360 seconds after creation. KEDA checks eligibility at each `pollingInterval`.
 
 
 ## idleReplicaCount
