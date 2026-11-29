@@ -98,6 +98,8 @@ The `cooldownPeriod` only applies after a trigger occurs; when you first create 
 
 KEDA uses `status.lastActiveTime` to enforce cooldown before scaling to zero or `idleReplicaCount`. This field is not a polling heartbeat. During active polling, KEDA refreshes it at most once per half of `cooldownPeriod`. When `minReplicaCount` is greater than zero and `idleReplicaCount` is unset, KEDA skips these periodic timestamp updates because cooldown does not apply. Activation from zero or idle and the transition from active to inactive still record a timestamp. The inactive transition starts a full cooldown, even if periodic timestamp updates were throttled.
 
+If the Active condition is `Unknown` and an activity timestamp exists, the next inactive evaluation also starts a full cooldown. This conservatively preserves cooldown when a reconciliation error resets the condition. An object without an activity timestamp continues to use `initialCooldownPeriod`.
+
 Changing `minReplicaCount` to zero or configuring `idleReplicaCount` while triggers are inactive does not start a new cooldown. KEDA uses the recorded timestamp, so it can scale down immediately if that cooldown has elapsed. If no activity has been recorded, KEDA uses `initialCooldownPeriod` from the ScaledObject's creation time.
 
 
