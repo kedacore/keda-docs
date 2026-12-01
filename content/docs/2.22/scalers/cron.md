@@ -58,9 +58,9 @@ What the CRON scaler does **not** do, is scale your workloads based on a recurri
 
 ### Spreading schedules with `H`
 
-When many ScaledObjects share a schedule, they all scale at the same moment. Use `H` (hash), as in
+When many ScaledObjects or ScaledJobs share a schedule, they all scale at the same moment. Use `H` (hash), as in
 [Jenkins](https://www.jenkins.io/doc/book/pipeline/syntax/#cron-syntax), in any field of `start` or `end`
-to spread them across a range. Times are not unique: some ScaledObjects can land on the same minute.
+to spread them across a range. Times are not unique: some can land on the same minute.
 
 ```yaml
 start: H(0-29) 8 * * *   # between 8:00 and 8:29
@@ -73,24 +73,17 @@ end: H(0-29) 18 * * *    # between 18:00 and 18:29
 | `default/web`    | 8:00               | 8:23                     | 18:23                   |
 | `default/worker` | 8:00               | 8:19                     | 18:19                   |
 
-```text
-              8:00      8:10      8:20      8:30
-              |---------|---------|---------|
-without H     ▲                                api, web, worker
-with H                           ▲   ▲   ▲     worker 8:19 · web 8:23 · api 8:27
-```
+| Form       | Meaning                                         | Example (`default/api`)                  |
+|------------|-------------------------------------------------|------------------------------------------|
+| `H`        | One value in the field's full range             | `H 8 * * *` → `57 8 * * *`               |
+| `H(a-b)`   | One value from `a` to `b`                       | `H(0-29) 8 * * *` → `27 8 * * *`         |
+| `H/n`      | Every `n`, from a hashed offset                 | `H/15 * * * *` → `12-59/15 * * * *`      |
+| `H(a-b)/n` | Every `n` from `a` to `b`, from a hashed offset | `H(0-29)/10 * * * *` → `7-29/10 * * * *` |
 
-| Form       | Meaning                                    | Example (`default/api`)                 |
-|------------|--------------------------------------------|-----------------------------------------|
-| `H`        | One value in the field's full range        | `H 8 * * *` → `57 8 * * *`              |
-| `H(a-b)`   | One value from `a` to `b`                  | `H(0-29) 8 * * *` → `27 8 * * *`        |
-| `H/n`      | Every `n`, from an offset below `n`        | `H/15 * * * *` → `12-59/15 * * * *`     |
-| `H(a-b)/n` | Every `n` from `a` to `b`, from an offset  | `H(0-29)/10 * * * *` → `7-29/10 * * * *` |
-
-- The value comes from the ScaledObject's namespace, name and trigger index. It stays the same across restarts; renaming the ScaledObject or reordering its triggers can change it.
+- The value comes from the ScaledObject's or ScaledJob's namespace, name and trigger index. It stays the same across restarts; renaming it or reordering its triggers can change it.
 - `start` and `end` share the hash. The **same `H` token** (same range and step, in the same field) in both keeps the window length, as in the table above. Different tokens can change it, e.g. `H(0-29)` and `H(0-29)/10`.
-- Bare `H` in day of month picks 1–28. `H/1` is the same as `H`. The step can't be larger than the range.
-- Schedules have minute precision; widen the range to spread more ScaledObjects.
+- In day of month, `H` and `H/n` without a range use 1–28. `H/1` is the same as `H`. The step can't be larger than the range.
+- Schedules have minute precision; widen the range to spread them further.
 
 ### Scale to 0 during off hours
 
