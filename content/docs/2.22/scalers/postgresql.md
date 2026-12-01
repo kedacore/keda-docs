@@ -109,7 +109,7 @@ spec:
 
 **Azure Access Token authentication:**
 
-#### Prerequisites:
+#### Prerequisites
 
 - The UAMI should be able to access the Azure Postgres Flexible Server, [refer to this link for more info](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/how-to-connect-with-managed-identity#create-an-azure-database-for-postgresql-flexible-server-user-for-your-managed-identity).
 - The UAMI should be granted access to the table mentioned in the query performed by KEDA.  
