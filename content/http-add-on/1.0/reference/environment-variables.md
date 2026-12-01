@@ -101,6 +101,12 @@ When set, they take precedence over their replacements.
 | `KEDA_HTTP_QUEUE_TICK_DURATION`                     | `500ms`      | Duration between queue polling ticks. Also bounds each request to an interceptor pod's `/queue` endpoint (clamped to a minimum of `250ms`), so one unresponsive interceptor cannot stall metric collection. |
 | `KEDA_HTTP_SCALER_STREAM_INTERVAL_MS`               | `200`        | Interval in milliseconds between stream ticks for `IsActive` communication to KEDA.                                                                                                                         |
 
+### Graceful shutdown
+
+| Variable                   | Default | Description                                                                                                                                                                                                                         |
+| -------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `KEDA_HTTP_SHUTDOWN_DELAY` | `5s`    | Time the scaler keeps serving after receiving SIGTERM, giving Kubernetes time to propagate endpoint removal. Afterwards it ends the open streams to KEDA and exits. Must be shorter than the pod's `terminationGracePeriodSeconds`. |
+
 ### Metrics
 
 | Variable                             | Default | Description                                          |
