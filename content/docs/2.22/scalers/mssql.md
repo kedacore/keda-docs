@@ -75,11 +75,11 @@ Server=example.database.windows.net;Port=1433;Database=AdventureWorks;Persist Se
 
 As an alternative to using environment variables, you can authenticate with the MSSQL instance using connection string or password authentication via `TriggerAuthentication` configuration.
 
-**Connection string authentication:**
+#### Connection string authentication
 
 - `connectionString` - The connection string for the MSSQL instance.
 
-**Password authentication:**
+#### Password authentication
 
 - `host` - The hostname of the MSSQL instance endpoint.
 - `port` - The port number of the MSSQL instance endpoint. (default 1433)
@@ -87,11 +87,11 @@ As an alternative to using environment variables, you can authenticate with the 
 - `username` - The username credential for connecting to the MSSQL instance.
 - `password` - The password credential for connecting to the MSSQL instance.
 
-**Azure AD Workload Identity authentication:**
+#### Azure AD Workload Identity authentication
 
 > Available in v2.20+
 
-#### Prerequisites
+##### Prerequisites
 
 - The Azure SQL server has an Azure AD admin configured. See [Microsoft Learn: Configure and manage Microsoft Entra authentication with Azure SQL](https://learn.microsoft.com/azure/azure-sql/database/authentication-aad-configure).
 - The user-assigned managed identity (UAMI) is federated to the Kubernetes service account used to authenticate against Azure SQL. See the [Considerations about Federations and Overrides](./../authentication-providers/azure-ad-workload-identity.md#considerations-about-federations-and-overrides) section, and the [azure-workload-identity federated credential docs](https://azure.github.io/azure-workload-identity/docs/topics/federated-identity-credential.html) for the underlying setup.
@@ -104,11 +104,11 @@ When `azure-workload` pod identity is used, KEDA acquires an Azure AD access tok
 - `database` - The name of the database to query.
 - `username` - Name of the UAMI's contained database user.
 
-#### Remarks
+##### Remarks
 
 KEDA refreshes the Azure AD access token automatically before its expiry. Tokens are scoped to the Azure SQL resource (`https://database.windows.net/.default`).
 
-#### Example
+##### Example
 
 ```yaml
 apiVersion: keda.sh/v1alpha1
@@ -143,7 +143,8 @@ spec:
         targetValue: 1
 ```
 
-**Microsoft Entra ID authentication through the `azuresql` driver:**
+#### Microsoft Entra ID authentication through the `azuresql` driver
+
 Setting `driverName` to `azuresql` switches the scaler to the [Azure SQL driver](https://github.com/microsoft/go-mssqldb#azure-active-directory-authentication), which reads a `fedauth` option from the connection string and authenticates with Microsoft Entra ID itself. Use it for the authentication methods that `azure-workload` pod identity does not cover, such as service principals, virtual machine managed identities and Entra ID password authentication.
 
 If the selected authentication method places a secret in the connection string, such as a service principal client secret or user password, supply it through a `TriggerAuthentication` backed by a `Secret`.
@@ -160,7 +161,7 @@ See the [driver documentation](https://github.com/microsoft/go-mssqldb#azure-act
 
 `driverName` cannot be combined with `podIdentity.provider: azure-workload`. That provider acquires the token itself and does not use the driver, so KEDA rejects the combination rather than ignoring the parameter.
 
-#### Example
+##### Example
 
 ```yaml
 apiVersion: v1
