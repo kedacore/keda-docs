@@ -8,10 +8,12 @@
     "fenced-code-language": false,
     "descriptive-link-text": false,
 
+    // Headings may end with "?", "!" or "..."
+    "no-trailing-punctuation": { "punctuation": ":" },
+
     // Conflict with the conventions used in the docs
     "no-duplicate-heading": false,
     "single-title": false,
-    "no-trailing-punctuation": false,
     "no-emphasis-as-heading": false,
     "no-bare-urls": false,
     "first-line-heading": false,

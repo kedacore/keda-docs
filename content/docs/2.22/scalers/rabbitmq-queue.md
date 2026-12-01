@@ -126,7 +126,7 @@ For RabbitMQ with OIDC support (>= 3.11) you can use `TriggerAuthentication` CRD
 
 ### Configuration examples
 
-#### AMQP protocol:
+#### AMQP protocol
 
 ```yaml
 apiVersion: v1
@@ -170,7 +170,7 @@ spec:
       name: keda-trigger-auth-rabbitmq-conn
 ```
 
-#### AMQP protocol with username and password authorization:
+#### AMQP protocol with username and password authorization
 
 ```yaml
 apiVersion: v1
@@ -218,7 +218,7 @@ spec:
       name: keda-trigger-auth-rabbitmq-conn
 ```
 
-#### AMQPS protocol with TLS authorization:
+#### AMQPS protocol with TLS authorization
 
 ```yaml
 apiVersion: v1
@@ -274,7 +274,7 @@ spec:
       name: keda-trigger-auth-rabbitmq-conn
 ```
 
-#### HTTP protocol (with `QueueLength` trigger):
+#### HTTP protocol (with `QueueLength` trigger)
 
 ```yaml
 apiVersion: v1
@@ -314,7 +314,7 @@ spec:
       name: keda-trigger-auth-rabbitmq-conn
 ```
 
-#### HTTP protocol (with `MessageRate` and `QueueLength` triggers):
+#### HTTP protocol (with `MessageRate` and `QueueLength` triggers)
 
 ```yaml
 apiVersion: v1
@@ -362,7 +362,7 @@ spec:
       name: keda-trigger-auth-rabbitmq-conn
 ```
 
-#### HTTP protocol (with `QueueLength` trigger) and enabled `useRegex`:
+#### HTTP protocol (with `QueueLength` trigger) and enabled `useRegex`
 
 ```yaml
 apiVersion: v1
@@ -404,7 +404,7 @@ spec:
       name: keda-trigger-auth-rabbitmq-conn
 ```
 
-#### HTTP protocol (with `QueueLength` trigger) with Azure Workload Identity:
+#### HTTP protocol (with `QueueLength` trigger) with Azure Workload Identity
 
 ```yaml
 apiVersion: v1
