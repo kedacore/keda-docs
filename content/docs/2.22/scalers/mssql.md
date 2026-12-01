@@ -61,13 +61,13 @@ Or provide more detailed connection parameters explicitly (a connection string w
 
 When configuring with a connection string, you can use either a URL format (note the URL encoding of special characters):
 
-```
+```text
 sqlserver://user1:Password%231@example.database.windows.net:1433?database=AdventureWorks
 ```
 
 Or the more traditional ADO format:
 
-```
+```text
 Server=example.database.windows.net;Port=1433;Database=AdventureWorks;Persist Security Info=False;User ID=user1;Password=Password#1;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;
 ```
 

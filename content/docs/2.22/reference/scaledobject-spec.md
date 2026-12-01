@@ -154,13 +154,13 @@ Fallback is supported for all triggers of both `Value` and `AverageValue` metric
 
 KEDA will keep track of the number of consecutive times each scaler has failed to get metrics from its source. Once that value passes the `failureThreshold`, instead of not propagating a metric to the HPA (the default error behavior), the scaler will, instead, return a normalised metric using the formula for `AverageValue` metrics:
 
-```
+```text
 target metric value * fallback replicas
 ```
 
 For `Value` metrics it's using the formula:
 
-```
+```text
 target metric value * fallback replicas / current ready replicas
 ```
 

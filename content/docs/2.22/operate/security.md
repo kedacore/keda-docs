@@ -128,7 +128,7 @@ KEDA uses self-signed certificates for different things. These certificates are 
 
 The KEDA operator is responsible for generating certificates for all the services, certificates are by default generated for following DNS names:
 
-```
+```text
 <KEDA_OPERATOR_SERVICE>                          -> eg. keda-operator
 <KEDA_OPERATOR_SERVICE>.svc                      -> eg. keda-operator.svc
 <KEDA_OPERATOR_SERVICE>.svc.<CLUSTER_DOMAIN>     -> eg. keda-operator.svc.cluster.local

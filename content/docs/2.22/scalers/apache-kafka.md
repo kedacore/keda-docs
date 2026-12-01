@@ -477,7 +477,7 @@ spec:
 
 If you use YAML declarations to deploy KEDA, add below volume mount and volume to supply writable location for required GSSAPI configurations for the `keda-operator` container.
 
-```
+```yaml
           volumeMounts:
           - mountPath: /tmp/kerberos
             name: temp-kerberos-vol
@@ -493,7 +493,7 @@ If you use YAML declarations to deploy KEDA, add below volume mount and volume t
 
 If you use Helm Charts to deploy KEDA, add below volume mount and volume to supply writable location for required gssapi configurations.
 
-```
+```yaml
 volumes.keda.extraVolumeMounts
 - mountPath: /tmp/kerberos
   name: temp-kerberos-vol

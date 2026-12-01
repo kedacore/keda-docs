@@ -5,7 +5,6 @@
 
     // Existing content does not follow these rules yet
     "heading-increment": false,
-    "fenced-code-language": false,
     "descriptive-link-text": false,
 
     // Repeated headings such as "Prerequisites" are fine under different parents
