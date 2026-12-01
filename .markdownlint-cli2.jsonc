@@ -9,7 +9,6 @@
     "descriptive-link-text": false,
 
     // Conflict with the conventions used in the docs
-    "commands-show-output": false,
     "no-duplicate-heading": false,
     "single-title": false,
     "no-trailing-punctuation": false,
