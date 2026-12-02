@@ -71,6 +71,20 @@ Here is an overview of all KEDA deployments and the HA notes:
 | Metrics Server | 1                | You can run multiple replicas of our metrics sever, and it is recommended to add the `--enable-aggregator-routing=true` CLI flag to the kube-apiserver so that requests sent to our metrics servers are load balanced. However, [you can only run one active metric server in a Kubernetes cluster serving external.metrics.k8s.io](https://github.com/kubernetes-sigs/custom-metrics-apiserver/issues/70) which has to be the KEDA metric server. |
 | Operator       | 2                | While you can run multiple replicas of our operator, only one operator instance will be active. The rest will be standing by, which may reduce downtime during a failure. Multiple replicas will not improve the performance of KEDA, it could only reduce a downtime during a failover.                                                                                                                                                           |
 
+## External Metrics Authorization Cache
+
+Each HPA requests its metric with a label selector identifying its ScaledObject. Kubernetes includes selectors in delegated authorization reviews and their cache keys, so requests from different HPAs can require separate SubjectAccessReviews even when they use the same identity, namespace, and metric name.
+
+For clusters whose authorization policies do not depend on selectors, the KEDA Metrics Server supports the following command-line flag:
+
+| Metrics Server Flag | Default Value | Description |
+| ------------------- | ------------- | ----------- |
+| `authorization-ignore-selectors` | `false` | Omit label and field selectors from authorization reviews for `list` requests in `external.metrics.k8s.io`, allowing requests with different selectors to share cached reviews. |
+
+Add `--authorization-ignore-selectors=true` to the KEDA Metrics Server deployment's container arguments to enable this optimization. Kubernetes RBAC does not evaluate selectors. If your cluster uses authorization webhooks or other policies that evaluate label or field selectors, leave this flag disabled to preserve those checks.
+
+The flag changes only the attributes sent for authorization. The original selectors still reach the metrics provider to select the requested ScaledObject. User identity, namespace, metric name, and other authorization attributes remain part of each review and its cache key. Authorization for other API groups, non-resource requests, and verbs other than `list` is unchanged. The flag does not change the authorization cache's size or lifetime.
+
 ## HTTP Timeouts
 
 Some scalers issue HTTP requests to external servers (i.e. cloud services). Each applicable scaler uses an HTTP client with its own request timeout, and clients with the same TLS verification mode share a connection pool. By default, each client times out HTTP requests after 3 seconds.
