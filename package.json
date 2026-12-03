@@ -5,7 +5,10 @@
     "build": "node scripts/hugo-with-dart-sass.mjs --cleanDestinationDir -e dev -DFE",
     "build:preview": "node scripts/hugo-with-dart-sass.mjs --cleanDestinationDir --minify -e dev -DFE --baseURL \"${DEPLOY_PRIME_URL:-/}\"",
     "build:production": "node scripts/hugo-with-dart-sass.mjs --cleanDestinationDir --minify",
+    "check:format": "prettier --check .",
     "check:links": "HTMLTEST_ARGS='--log-level 1 --skip-external' make --keep-going check-links",
+    "check:markdown": "markdownlint-cli2",
+    "format": "prettier --write .",
     "precheck:links": "npm run build",
     "serve": "netlify dev -c \"node scripts/hugo-with-dart-sass.mjs serve -DFE\" --framework hugo",
     "serve:hugo": "node scripts/hugo-with-dart-sass.mjs serve -DFE"
@@ -19,7 +22,9 @@
     "alpinejs": "3.17.2",
     "bulma": "1.0.4",
     "hugo-extended": "0.165.0",
+    "markdownlint-cli2": "0.24.2",
     "netlify-cli": "27.5.2",
+    "prettier": "3.10.1",
     "sass-embedded": "1.104.0"
   }
 }

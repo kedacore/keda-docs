@@ -9,8 +9,9 @@ project = "OpenTelemetry"
 
 ### Operator
 
-The KEDA Operator supports outputting metrics to the OpenTelemetry collector. The parameter `--enable-opentelemetry-metrics=true` needs to be set. KEDA will push metrics to the OpenTelemetry collector specified by the `OTEL_EXPORTER_OTLP_ENDPOINT` environment variable. `OTEL_EXPORTER_OTLP_PROTOCOL` will also be used to choose HTTP or GRPC client. Other environment variables in OpenTelemetry are also supported (https://opentelemetry.io/docs/concepts/sdk-configuration/otlp-exporter-configuration/). Here is an example configuration of the operator: 
-```
+The KEDA Operator supports outputting metrics to the OpenTelemetry collector. The parameter `--enable-opentelemetry-metrics=true` needs to be set. KEDA will push metrics to the OpenTelemetry collector specified by the `OTEL_EXPORTER_OTLP_ENDPOINT` environment variable. `OTEL_EXPORTER_OTLP_PROTOCOL` will also be used to choose HTTP or GRPC client. Other environment variables in OpenTelemetry are also supported (https://opentelemetry.io/docs/concepts/sdk-configuration/otlp-exporter-configuration/). Here is an example configuration of the operator:
+
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -29,10 +30,11 @@ metadata:
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
               value: "http://opentelemetry-collector.default.svc.cluster.local:4318"
 ```
+
 The following metrics are being gathered:
 
 | Metric | Description |
-| ------ | ----------- |
+| --- | --- |
 | `keda.build.info` | Info metric, with static information about KEDA build like: version, git commit and Golang runtime info. |
 | `keda.scaler.active` | This metric marks whether the particular scaler is active (value == 1) or in-active (value == 0). |
 | `keda.scaled.object.paused` | This metric indicates whether a ScaledObject is paused (value == 1) or un-paused (value == 0). |
