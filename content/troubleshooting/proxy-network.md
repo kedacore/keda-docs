@@ -5,7 +5,7 @@ weight = 1
 
 If while setting up KEDA, you get an error: `(v1beta1.external.metrics.k8s.io) status FailedDiscoveryCheck` with a message: `no response from https://ip:443: Get https://ip:443: net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)`.
 
- One of the reason for this can be that you are behind a proxy network.
+One of the reason for this can be that you are behind a proxy network.
 
 ### Before you start
 

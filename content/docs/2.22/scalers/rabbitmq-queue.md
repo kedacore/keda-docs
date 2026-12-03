@@ -53,23 +53,27 @@ triggers:
 - `unsafeSsl` - Whether to allow unsafe SSL connections (values: `true`, `false`, default: `false`).
 
 Some parameters can be provided using environment variables instead of setting them directly in metadata:
+
 - `hostFromEnv` - reads the host and port of the RabbitMQ server from selected environment variable (in similar format as `host` parameter)
 - `usernameFromEnv` - reads the username from selected environment variable, which is used to connect to the broker’s management endpoint
 - `passwordFromEnv` - reads the password from selected environment variable, which is used to connect to the broker’s management endpoint.
 
-> 💡 **Notes:** 
+> 💡 **Notes:**
+>
 > - `host`/`hostFromEnv` has an optional VHost name after the host slash which will be used to scope API request
 > - when using `host`/`hostFromEnv` or `TriggerAuthentication`, the supplied password cannot contain special characters
 > - trigger modes `MessageRate`, `DeliverGetRate`, `PublishedToDeliveredRatio` and `ExpectedQueueConsumptionTime` require `http` protocol.
 > - setting `useRegex` to `true` also requires `protocol` to be set to `http`.
 
 > ⚠ **Important:**
+>
 > - If you have unacknowledged messages and you want to have these counted for the scaling to happen, make sure to utilize the `http` protocol (only REST API interface allows for these to be counted).
 > - If scaling against many is desired, then the `ScaledObject` should have all desired triggers defined. HPA will scale based on the largest result considering each of triggers independently.
 
 ### Choosing the right trigger mode
 
 Below you can find available trigger modes with most common usage scenarios:
+
 - `QueueLength` - Mainly used to scale messages consuming services, where it is desired to keep number of messages in the queue at selected, nominal level.
 - `MessageRate` - Mainly used to scale messages consuming services, where it is desired to keep the consumption rate up to messages publication rate (or higher).
 - `DeliverGetRate` - This specific trigger is actually a byproduct of the resulting implementation of `PublishedToDeliveredRatio` trigger (it was implemented to be used within `scalingModifiers` as a part of composite metric), yet it still has its use in some scenarios. E.g. assuming there's a well known consumer service performance ballpark, `DeliverGetRate` trigger can be utilized to scale out messages publishing service in order to increase publication rate. In this particular example however, upper publication rate limit must be properly guarded by another trigger or by [`maxReplicaCount`](./../reference/scaledobject-spec/#maxreplicacount) so as not to scale infinitely (which could result in overloading the broker, or consumers, or both).
@@ -80,6 +84,7 @@ Below you can find available trigger modes with most common usage scenarios:
 - `ExpectedQueueConsumptionTime` - A trigger primarily used to scale consumer pods, which uses estimate value of pending time to deliver all available messages in the queue to the consumers. If it becomes active in this particular scenario, returned metric indicates growing number of messages due either increased publishing rate or degraded performance of currently active number of consumers. It relies on proper setting of `pollingInterval` (see below for details).
 
 > ⚠ **Important:**
+>
 > - With `DeliverGetRate`, `PublishedToDeliveredRatio` and `ExpectedQueueConsumptionTime` it is advised to set `metricType: Value` in the trigger configuration to rely on absolute metric value and not the average value across all scaled pods. For reference see [`triggers.metricType`](./../reference/scaledobject-spec/#triggers) and [`scalingModifiers.metricType`](./../reference/scaledobject-spec/#scalingmodifiersmetrictype).
 > - When using `PublishedToDeliveredRatio`, having stable publication to consumption rate may not indicate that consumers pool is of the right size to do the job, since the messages consuming capabilities can change over time, which may result in much higher number of consumers than actually needed. It is then recommended to periodically re-evaluate consumers pool size using different, probably external metric (e.g. consumers count number, size of prefetch buffer, consumer performance, etc.).
 > - Since `ExpectedQueueConsumptionTime` trigger mode is based on the expected time (in seconds) for the selected queue to be emptied of all messages (including estimated count of published messages during sample probing), it must be served with `pollingInterval` set to 1 second. However, in case where such frequent polling may be expensive, it is recommended to use `ExpectedQueueConsumptionTime` in `scalingModifiers` using additional triggers values in formula like so: `(ExpectedQueueConsumptionTime - (QueueLength / DeliverGetRate)) * pollingInterval + (QueueLength / DeliverGetRate)`.
@@ -87,6 +92,7 @@ Below you can find available trigger modes with most common usage scenarios:
 ### Authentication Parameters
 
 `TriggerAuthentication` CRD is used to connect and authenticate to RabbitMQ:
+
 - For AMQP, the URI should look similar to `amqp://guest:password@localhost:5672/vhost`.
 - For HTTP, the URI should look similar to `http://guest:password@localhost:15672/path/vhost`.
   > See the [RabbitMQ Ports](https://www.rabbitmq.com/networking.html#ports) section for more details on how to configure the ports.
@@ -95,6 +101,7 @@ Below you can find available trigger modes with most common usage scenarios:
 #### Username and Password based authentication
 
 This allows sensitive credentials to be stored and managed separately from the connection string:
+
 - `username` - The username to use to connect to the broker's management endpoint.
 - `password` - The password to use to connect to the broker's management endpoint.
 
@@ -190,7 +197,7 @@ spec:
       key: username
     - parameter: password
       name: keda-rabbitmq-secret
-      key: password 
+      key: password
 ---
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject

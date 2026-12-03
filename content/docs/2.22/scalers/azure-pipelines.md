@@ -140,9 +140,10 @@ If you wish to use demands in your agent scaler then you can do so by adding the
 Then, you can use the `demands` parameter to specify the demands that your agent supports or the `parent` parameter to link a template that matches you scaled object.
 
 KEDA will use the following evaluation order:
-1) If neither parent nor demands are defined in the scaling definition, it will scale the workload to fulfill the job.
-2) If `parent` is set,  KEDA will interrogate the job request to determine if the parent is able to fulfill the job. If the parent is able to complete the job it scales the workload to fulfill the request.
-3) Finally, if the demands are set in the scaling definition then KEDA will determine which agents can fulfill the job based on the demands provided.
+
+1. If neither parent nor demands are defined in the scaling definition, it will scale the workload to fulfill the job.
+2. If `parent` is set, KEDA will interrogate the job request to determine if the parent is able to fulfill the job. If the parent is able to complete the job it scales the workload to fulfill the request.
+3. Finally, if the demands are set in the scaling definition then KEDA will determine which agents can fulfill the job based on the demands provided.
 
 > Note: If more than one scaling definition is able to fulfill the demands of the job then they will both spin up an agent.
 
@@ -182,7 +183,6 @@ chmod +x ./run-docker.sh
 ```
 
 to
-
 
 ```
 print_header "4. Running Azure Pipelines agent..."
