@@ -20,6 +20,7 @@ These are set via the `extraEnvs` Helm value for each component or directly in t
 | `KEDA_HTTP_COLD_START_MAX_PENDING_REQUESTS`         | `0`          | Default limit on requests held per route while the backend has no ready endpoints (e.g. during scale-from-zero). `0` means unlimited. Routes override it via `coldStart.maxPendingRequests`. Applies per interceptor replica. |
 | `KEDA_HTTP_LOG_REQUESTS`                            | `false`      | Enable logging of incoming requests.                                                                                                                                                                                          |
 | `KEDA_HTTP_DIRECT_POD_ROUTING`                      | `true`       | When enabled, route requests to a ready pod IP instead of the Service ClusterIP, bypassing kube-proxy and other Service-layer features (Service-level NetworkPolicy, session affinity, topology-aware routing).               |
+| `KEDA_HTTP_IDLE_TIMEOUT`                            | `5m`         | How long an idle keep-alive connection is kept open on the proxy, admin, metrics and pprof servers. Set to `0` to keep idle connections open indefinitely.                                                                    |
 
 ### Graceful shutdown
 
@@ -100,6 +101,7 @@ When set, they take precedence over their replacements.
 | `KEDA_HTTP_SCALER_CONFIG_MAP_INFORMER_RSYNC_PERIOD` | `60m`        | Resync interval for the controller-runtime cache.                                                                                                                                                           |
 | `KEDA_HTTP_QUEUE_TICK_DURATION`                     | `500ms`      | Duration between queue polling ticks. Also bounds each request to an interceptor pod's `/queue` endpoint (clamped to a minimum of `250ms`), so one unresponsive interceptor cannot stall metric collection. |
 | `KEDA_HTTP_SCALER_STREAM_INTERVAL_MS`               | `200`        | Interval in milliseconds between stream ticks for `IsActive` communication to KEDA.                                                                                                                         |
+| `KEDA_HTTP_SCALER_IDLE_TIMEOUT`                     | `5m`         | How long an idle keep-alive connection is kept open on the metrics and pprof servers. Set to `0` to keep idle connections open indefinitely.                                                                |
 
 ### Metrics
 
