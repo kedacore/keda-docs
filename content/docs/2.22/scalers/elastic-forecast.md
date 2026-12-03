@@ -92,7 +92,7 @@ The ML job must be in the `opened` state when the scaler runs. If the job is clo
 
 **Lifecycle Diagram**
 
-![](/img/scalers/elastic-forecast/elastic-forecast-scaler.png)
+![Elastic Forecast lifecycle with a lookAhead of 10 minutes: each forecast covers twice the lookAhead and the next forecast is created while the previous one is still used](/img/scalers/elastic-forecast/elastic-forecast-scaler.png)
 
 ### Prerequisites
 

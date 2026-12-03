@@ -19,6 +19,7 @@ go_file = "apache_kafka_scaler"
 >   - The number of partitions with non-zero lag if `limitToPartitionsWithLag` is set to `true`
 >
 >   That is, if `maxReplicaCount` is set more than number of partitions, the scaler won't scale up to target maxReplicaCount. See `allowIdleConsumers` below to disable this default behavior.
+>
 > - This is so because if there are more number of consumers than the number of partitions in a topic, then extra consumer will have to sit idle.
 
 ### Trigger Specification

@@ -1,4 +1,3 @@
-
 +++
 title = "ScaledObject specification"
 weight = 3000

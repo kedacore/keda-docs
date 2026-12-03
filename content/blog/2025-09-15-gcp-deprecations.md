@@ -58,7 +58,7 @@ For example, these scalers are equivalent:
 
 From the current trigger spec:
 - `projectID` is not included as part of `serverAddress` value (`https://monitoring.googleapis.com/v1/projects/{{projectID}}/location/global/prometheus`).
-- `targetValue ` and `activationTargetValue` are replaced by `threshold` and `activationThreshold`.
+- `targetValue` and `activationTargetValue` are replaced by `threshold` and `activationThreshold`.
 - `filter` is replaced by `query`.
 - `alignmentPeriodSeconds` is now included as part of `query` value.
 - `alignmentAligner` is now included as part of `query` value.
@@ -91,7 +91,7 @@ For example, these scalers are equivalent:
 ### Migrate Google Cloud Platform Pub/Sub
 
 From the current trigger spec:
-- `value ` and `activationValue` are replaced by `threshold` and `activationThreshold`.
+- `value` and `activationValue` are replaced by `threshold` and `activationThreshold`.
 - `topicName` and `subscriptionName` are now included as part of `query` value.
 - `aggregation` is now included as part of `query` value.
 - `mode` is now included as part of `query` value.
