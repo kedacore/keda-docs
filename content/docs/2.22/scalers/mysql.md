@@ -52,7 +52,6 @@ You can authenticate by using connection string or password authentication.
 - `dbName` - Name of the database.
 - `username` - Username to authenticate with to MySQL database.
 - `password` - Password for configured user to login to MySQL database.
-  variables.
 
 ### Example
 
