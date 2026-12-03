@@ -16,10 +16,10 @@ triggers:
 - type: couchdb
   metadata:
     connectionStringFromEnv: "CONNECTION_STRING"
-    host: "test-release-svc-couchdb.couchdb-test-ns.svc.cluster.local"   
-    port: "5984" 
-    dbName: "animals" 
-    queryValue: "1" 
+    host: "test-release-svc-couchdb.couchdb-test-ns.svc.cluster.local"
+    port: "5984"
+    dbName: "animals"
+    queryValue: "1"
     query: '{ "selector": { "feet": { "$gt": 0 } }, "fields": ["_id", "feet", "greeting"] }'
     activationQueryValue: "1"
 ```
