@@ -36,9 +36,9 @@ triggers:
 - `activationObjectCount` - Target value for activating the scaler. Learn more about activation [here](./../concepts/scaling-deployments.md#activating-and-scaling-thresholds). (Default: `0`, Optional)
 - `objectPrefix` - Prefix for the object. Only objects with this prefix will be returned. Use this prefix to specify sub-paths for the objects. (Default: `""`, Optional)
 - `objectDelimiter` - Delimiter for identifying the object prefix. It is the character used to split object names. (Default: `""`, Optional)
-- `objectLimit` - The maximum number of objects returned by the API. By default, the Swift API only returns up to 10000 names. (Default: `""`, Optional)
+- `objectLimit` - The maximum number of objects returned by the API. By default, the Swift API only returns up to 10000 names. It only applies together with `objectPrefix`, `objectDelimiter` or `onlyFiles`. Without them, the scaler uses the object count of the whole container. With `onlyFiles`, it caps the number of files counted. (Default: `""`, Optional)
 - `onlyFiles` - Specifies if the scaler should be triggered only by the number of files, without considering folders. Inside a container, one can have files and folders. Folders (empty or not) are counted as objects, just as files are. If one wants to scale based on only files, this parameter must be set to `true`. (Values: `true`, `false`, Default: `false`, Optional)
-- `timeout` - The timeout, in seconds, for the HTTP client requests that will query the Swift API. (Default: `30`, Optional)
+- `timeout` - The timeout, in seconds, for the HTTP requests to Keystone and to the Swift API. (Default: `30`, Optional)
 
 For more information about `prefix`, `delimiter`, and `limit`, please, refer to the [Object Store API](https://docs.openstack.org/api-ref/object-store/).
 
