@@ -61,8 +61,10 @@ The rest is up to you! You can visualize the trend of prediction in, for example
 
 1. [Install KEDA](https://keda.sh/docs/latest/deploy/)
 2. Get PredictKube API Key
+
 - Go to the [PredictKube website](https://predictkube.com/)
 - Register to get the API key in your email
+
 3. Create PredictKube Credentials secret[​](https://docs.predictkube.com/quickstart-with-keda#create-predictkube-credentials-secret)
 
 ```bash
@@ -106,7 +108,6 @@ spec:
     authenticationRef:
       name: keda-trigger-auth-predictkube-secret
 ```
-
 
 5. Check the status and get stats[​](https://docs.predictkube.com/quickstart-with-keda#get-stats)
 

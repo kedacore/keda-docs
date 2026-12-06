@@ -22,6 +22,7 @@ triggers:
     activationThreshold: '5'
     queryTime: '-10Minutes' # Note: Query time in from argv Seconds/Minutes/Hours
 ```
+
 **Parameter list:**
 
 - `serverAddress` - Address of Graphite
@@ -35,6 +36,7 @@ triggers:
 Graphite Scaler supports one type of authentication - basic authentication
 
 **Basic authentication:**
+
 - `authMode`: It must contain `basic` in case of Basic Authentication. Specify this in trigger configuration.
 - `username` - This is a required field. Provide the username to be used for basic authentication.
 - `password` - Provide the password to be used for authentication. For convenience, this has been marked optional, because many applications implement basic auth with a username as apikey and password as empty.

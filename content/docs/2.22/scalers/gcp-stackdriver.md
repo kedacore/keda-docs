@@ -43,6 +43,7 @@ The `credentialsFromEnv` property maps to the name of an environment variable in
 The `alignmentPeriodSeconds`, `alignmentAligner` and `alignmentReducer` properties controls time series aggregation before the metrics are returned. See below for more details.
 
 ### Timeseries alignment properties
+
 It is much better to aggregate the time series values before they are returned from stackdriver instead of getting the raw values.
 For that, you must specify a value of 60 or more for the `alignmentPeriodSeconds` property as well as an alignment operation in the `alignmentAligner` property and/or a reducer in the `alignmentReducer` property.
 
@@ -52,6 +53,7 @@ Valid values for the `alignmentReducer` property are: none, mean, min, max, sum,
 For more information on aggregation, see [here](https://cloud.google.com/monitoring/api/v3/aggregation#aggr-intro).
 
 ### Authentication Parameters
+
 You can use `TriggerAuthentication` CRD to configure the authenticate by providing the service account credentials in JSON.
 
 **Credential based authentication:**

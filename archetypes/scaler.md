@@ -32,4 +32,4 @@ The user will need access to read data from Huawei Cloudeye.
 
 ### Example
 
-*Provide an example of how to configure the trigger, preferably using TriggerAuthentication*
+_Provide an example of how to configure the trigger, preferably using TriggerAuthentication_

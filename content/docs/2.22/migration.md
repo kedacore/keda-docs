@@ -282,29 +282,29 @@ We've introduced more options to configure trigger metadata to give users more f
 
 Here's an overview:
 
-| Scaler               | 1.x                                                                                                             | 2.0                                                                                               |
+| Scaler | 1.x | 2.0 |
 | -------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------- |
-| `azure-blob`         | `connection` (**Default**: `AzureWebJobsStorage`)                                                               | `connectionFromEnv`                                                                               |
-| `azure-monitor`      | `activeDirectoryClientId` `activeDirectoryClientPassword`                                                       | `activeDirectoryClientId` `activeDirectoryClientIdFromEnv` `activeDirectoryClientPasswordFromEnv` |
-| `azure-queue`        | `connection` (**Default**: AzureWebJobsStorage)                                                                 | `connectionFromEnv`                                                                               |
-| `azure-servicebus`   | `connection`                                                                                                    | `connectionFromEnv`                                                                               |
-| `azure-eventhub`     | `storageConnection` (**Default**: `AzureWebJobsStorage`) `connection` (**Default**: `EventHub`)                 | `storageConnectionFromEnv` `connectionFromEnv`                                                    |
-| `aws-cloudwatch`     | `awsAccessKeyID` (**Default**: `AWS_ACCESS_KEY_ID`) `awsSecretAccessKey` (**Default**: `AWS_SECRET_ACCESS_KEY`) | `awsAccessKeyID` `awsAccessKeyIDFromEnv` `awsSecretAccessKeyFromEnv`                              |
-| `aws-kinesis-stream` | `awsAccessKeyID` (**Default**: `AWS_ACCESS_KEY_ID`) `awsSecretAccessKey` (**Default**: `AWS_SECRET_ACCESS_KEY`) | `awsAccessKeyID` `awsAccessKeyIDFromEnv` `awsSecretAccessKeyFromEnv`                              |
-| `aws-sqs-queue`      | `awsAccessKeyID` (**Default**: `AWS_ACCESS_KEY_ID`) `awsSecretAccessKey` (**Default**: `AWS_SECRET_ACCESS_KEY`) | `awsAccessKeyID` `awsAccessKeyIDFromEnv` `awsSecretAccessKeyFromEnv`                              |
-| `kafka`              | _(none)_                                                                                                        | _(none)_                                                                                          |
-| `rabbitmq`           | `apiHost` `host`                                                                                                | ~~`apiHost`~~ `host` `hostFromEnv`                                                                |
-| `prometheus`         | _(none)_                                                                                                        | _(none)_                                                                                          |
-| `cron`               | _(none)_                                                                                                        | _(none)_                                                                                          |
-| `redis`              | `address` `host` `port` `password`                                                                              | `address` `addressFromEnv` `host` `hostFromEnv` ~~`port`~~ `passwordFromEnv`                      |
-| `redis-streams`      | `address` `host` `port` `password`                                                                              | `address` `addressFromEnv` `host` `hostFromEnv` ~~`port`~~ `passwordFromEnv`                      |
-| `gcp-pubsub`         | `credentials`                                                                                                   | `credentialsFromEnv`                                                                              |
-| `external`           | _(any matching value)_                                                                                          | _(any matching value with `FromEnv` suffix)_                                                      |
-| `liiklus`            | _(none)_                                                                                                        | _(none)_                                                                                          |
-| `stan`               | _(none)_                                                                                                        | _(none)_                                                                                          |
-| `huawei-cloudeye`    |                                                                                                                 | _(none)_                                                                                          | _(none)_ |
-| `postgresql`         | `connection` `password`                                                                                         | `connectionFromEnv` `passwordFromEnv`                                                             |
-| `mysql`              | `connectionString` `password`                                                                                   | `connectionStringFromEnv` `passwordFromEnv`                                                       |
+| `azure-blob` | `connection` (**Default**: `AzureWebJobsStorage`) | `connectionFromEnv` |
+| `azure-monitor` | `activeDirectoryClientId` `activeDirectoryClientPassword` | `activeDirectoryClientId` `activeDirectoryClientIdFromEnv` `activeDirectoryClientPasswordFromEnv` |
+| `azure-queue` | `connection` (**Default**: AzureWebJobsStorage) | `connectionFromEnv` |
+| `azure-servicebus` | `connection` | `connectionFromEnv` |
+| `azure-eventhub` | `storageConnection` (**Default**: `AzureWebJobsStorage`) `connection` (**Default**: `EventHub`) | `storageConnectionFromEnv` `connectionFromEnv` |
+| `aws-cloudwatch` | `awsAccessKeyID` (**Default**: `AWS_ACCESS_KEY_ID`) `awsSecretAccessKey` (**Default**: `AWS_SECRET_ACCESS_KEY`) | `awsAccessKeyID` `awsAccessKeyIDFromEnv` `awsSecretAccessKeyFromEnv` |
+| `aws-kinesis-stream` | `awsAccessKeyID` (**Default**: `AWS_ACCESS_KEY_ID`) `awsSecretAccessKey` (**Default**: `AWS_SECRET_ACCESS_KEY`) | `awsAccessKeyID` `awsAccessKeyIDFromEnv` `awsSecretAccessKeyFromEnv` |
+| `aws-sqs-queue` | `awsAccessKeyID` (**Default**: `AWS_ACCESS_KEY_ID`) `awsSecretAccessKey` (**Default**: `AWS_SECRET_ACCESS_KEY`) | `awsAccessKeyID` `awsAccessKeyIDFromEnv` `awsSecretAccessKeyFromEnv` |
+| `kafka` | _(none)_ | _(none)_ |
+| `rabbitmq` | `apiHost` `host` | ~~`apiHost`~~ `host` `hostFromEnv` |
+| `prometheus` | _(none)_ | _(none)_ |
+| `cron` | _(none)_ | _(none)_ |
+| `redis` | `address` `host` `port` `password` | `address` `addressFromEnv` `host` `hostFromEnv` ~~`port`~~ `passwordFromEnv` |
+| `redis-streams` | `address` `host` `port` `password` | `address` `addressFromEnv` `host` `hostFromEnv` ~~`port`~~ `passwordFromEnv` |
+| `gcp-pubsub` | `credentials` | `credentialsFromEnv` |
+| `external` | _(any matching value)_ | _(any matching value with `FromEnv` suffix)_ |
+| `liiklus` | _(none)_ | _(none)_ |
+| `stan` | _(none)_ | _(none)_ |
+| `huawei-cloudeye` | | _(none)_ | _(none)_ |
+| `postgresql` | `connection` `password` | `connectionFromEnv` `passwordFromEnv` |
+| `mysql` | `connectionString` `password` | `connectionStringFromEnv` `passwordFromEnv` |
 
 ### Scalers
 
