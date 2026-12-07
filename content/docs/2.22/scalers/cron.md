@@ -35,6 +35,7 @@ triggers:
 > **Start and end should not be the same.**
 >
 > For example, the following schedule is not valid:
+>
 > ```yaml
 > start: 0 6 * * *        # At 6:00 AM
 > end: 0 6 * * *          # also at 6:00 AM
@@ -48,7 +49,7 @@ The CRON scaler allows you to define a time range in which you want to scale you
 
 When the time window starts, it will scale from the minimum number of replicas to the desired number of replicas based on your configuration.
 
-![](/img/scalers/cron/how-it-works.png)
+![Workload instances over a day: 1 instance until 6:00 am, scaling up to 10 by 8:00 am, scaling down from 6:00 pm to 1 at 8:00 pm](/img/scalers/cron/how-it-works.png)
 
 What the CRON scaler does **not** do, is scale your workloads based on a recurring schedule.
 
@@ -98,14 +99,13 @@ around, i.e. set `desiredReplicas: 0` in the cron trigger.
 
 > 💡 **NOTE**: As the HPA Controller will evaluate all the metrics at once and will take the one which requires more instances (`max(metrics)`), the value set for `desiredReplicas` technically acts as a "dynamic" minimum replicas. For example, if you have other trigger like CPU, during the time between `start` and `end` you will have AT LEAST `desiredReplicas` because of that `max(metrics)`.
 
-
 > Once a deployment is scaled down to 0 replicas, the checks relying on pod-related metrics are **ignored**, given that no pods are currently running and these metrics are therefore impossible to retrieve. For this reason, **pod-related metrics are also ignored** for scaling to zero and this process is done only considering external metrics.
 
 #### TL;DR
+
 - Set `minReplicaCount` to 0
 - Create your `cron` trigger: define `start`, `end` and `timezone`, and set `desiredReplicas` to the previous value of `minReplicaCount`
 - If you also want to use other criteria to scale your deployment, just add other triggers to your `ScaledObject`
-
 
 #### Example: fixed number of replicas (scale up to 10 replicas from 6AM to 8PM and scale down to 0 replicas otherwise)
 
@@ -155,4 +155,5 @@ spec:
       metadata:
         value: "80"
 ```
+
 The deployment will scale to 0 between 20:00 and 06:00, and will have between 1 and 4 replicas between 06:00 and 20:00.

@@ -8,12 +8,13 @@ go_file = "kafka_scaler"
 +++
 
 > **Notice:**
+>
 > - By default, the number of replicas will not exceed:
 >   - The number of partitions on a topic when a topic is specified;
->   - The number of partitions of *all topics* in the consumer group when no topic is specified;
+>   - The number of partitions of _all topics_ in the consumer group when no topic is specified;
 >   - `maxReplicaCount` specified in `ScaledObject`/`ScaledJob`. If not specified, then the default value of `maxReplicaCount` is taken into account;
 >   - The number of partitions with non-zero lag if `limitToPartitionsWithLag` is set to `true`
->   That is, if `maxReplicaCount` is set more than number of partitions, the scaler won't scale up to target maxReplicaCount. See `allowIdleConsumers` below to disable this default behavior.
+>     That is, if `maxReplicaCount` is set more than number of partitions, the scaler won't scale up to target maxReplicaCount. See `allowIdleConsumers` below to disable this default behavior.
 > - This is so because if there are more number of consumers than the number of partitions in a topic, then extra consumer will have to sit idle.
 
 ### Trigger Specification
@@ -52,9 +53,9 @@ triggers:
 - `activationLagThreshold` - Target value for activating the scaler. Learn more about activation [here](./../concepts/scaling-deployments.md#activating-and-scaling-thresholds). (Default: `0`, Optional)
 - `offsetResetPolicy` - The offset reset policy for the consumer. (Values: `latest`, `earliest`, Default: `latest`, Optional)
 - `allowIdleConsumers` - When set to `true`, the number of replicas can exceed the number of
-partitions on a topic, allowing for idle consumers. (Default: `false`, Optional)
+  partitions on a topic, allowing for idle consumers. (Default: `false`, Optional)
 - `scaleToZeroOnInvalidOffset` - This parameter controls what the scaler does when a partition doesn't have a valid offset.
-If 'false' (the default): with `offsetResetPolicy: latest`, the scaler reports a lag of 1 so at least one consumer stays up;
+  If 'false' (the default): with `offsetResetPolicy: latest`, the scaler reports a lag of 1 so at least one consumer stays up;
   with `offsetResetPolicy: earliest`, it reports the retained lag for that partition (last offset minus earliest available offset),
   which is 0 when nothing is left to consume. See the [discussion](https://github.com/kedacore/keda/issues/2612).
 - `excludePersistentLag` - When set to `true`, the scaler will exclude partition lag for partitions which current offset is the same as the current offset of the previous polling cycle. This parameter is useful to prevent scaling due to partitions which current offset message is unable to be consumed. If `false` (the default), scaler will include all consumer lag in all partitions as per normal. (Default: `false`, Optional)
@@ -62,7 +63,7 @@ If 'false' (the default): with `offsetResetPolicy: latest`, the scaler reports a
 - `ensureEvenDistributionOfPartitions` - When set to `true`, the scaler will ensure that the number of replicas is even across the topic partitions. (Default: `false`, Optional)
 - `version` - Version of your Kafka brokers. See [sarama](https://github.com/Shopify/sarama) version (Default: `1.0.0`, Optional)
 - `fullMetadata` - When set to `false`, the Kafka client fetches metadata only for the configured `topic` instead of the full cluster. Requires `topic` to be set. Reduces memory significantly on large clusters. (Values: `true`, `false`, Default: `true`, Optional)
-- `partitionLimitation` - Comma separated list of partition ids to scope the scaling on. Allowed patterns are "x,y" and/or ranges "x-y". If set, the calculation of the lag will only take these ids into account.  (Default: All partitions, Optional)
+- `partitionLimitation` - Comma separated list of partition ids to scope the scaling on. Allowed patterns are "x,y" and/or ranges "x-y". If set, the calculation of the lag will only take these ids into account. (Default: All partitions, Optional)
 - `sasl` - Kafka SASL auth mode. (Values: `plaintext`, `scram_sha256`, `scram_sha512`, `gssapi`, `oauthbearer`, or `none`, Default: `none`, Optional). This parameter could also be specified in `sasl` in TriggerAuthentication. If specified in both ScaledObject and TriggerAuthentication, the value in ScaledObject takes precedence.
 - `saslTokenProvider` - Kafka SASL token provider when `sasl` is `oauthbearer`. (Values: `bearer`, `aws_msk_iam`, Default: `bearer`, Optional). This parameter could also be specified in `saslTokenProvider` in TriggerAuthentication. If specified in both ScaledObject and TriggerAuthentication, the value in ScaledObject takes precedence.
 - `tls` - To enable SSL auth for Kafka, set this to `enable`. If not set, TLS for Kafka is not used. (Values: `enable`, `disable`, Default: `disable`, Optional). This parameter could also be specified in `tls` in TriggerAuthentication. If specified in both ScaledObject and TriggerAuthentication, the value in ScaledObject takes precedence.
@@ -72,26 +73,31 @@ If 'false' (the default): with `offsetResetPolicy: latest`, the scaler reports a
 > **Note:**
 >
 > When `topic` is unspecified, total offset lag will be calculated with all topics within the consumer group.
-> - When there are **active** consumer instances, _all topics_ includes:
->   - Topics the consumer is *currently* subscribing to;
->   - Topics that the consumer group *had prior commit history* (up to retention period for `__consumer_offset`, default to 7 days, see [KIP-186](https://cwiki.apache.org/confluence/display/KAFKA/KIP-186%3A+Increase+offsets+retention+default+to+7+days));
-> - When there are **no active** consumer instances, _all topics_ only includes topics that the consumer group *had prior commit history*;
-> ---
-> An edge case exists where scaling could be **effectively disabled**:
->    - Consumer never makes a commit (no record in `__consumer_offset`);
->    - and `ScaledObject` had `minReplicaCount` as 0;
 >
->   In such case, KEDA could scale the consumer down to 0 when there is no lag and won't be able scale up due to the topic could not be auto discovered.
+> - When there are **active** consumer instances, _all topics_ includes:
+>   - Topics the consumer is _currently_ subscribing to;
+>   - Topics that the consumer group _had prior commit history_ (up to retention period for `__consumer_offset`, default to 7 days, see [KIP-186](https://cwiki.apache.org/confluence/display/KAFKA/KIP-186%3A+Increase+offsets+retention+default+to+7+days));
+> - When there are **no active** consumer instances, _all topics_ only includes topics that the consumer group _had prior commit history_;
+>
+> ---
+>
+> An edge case exists where scaling could be **effectively disabled**:
+>
+> - Consumer never makes a commit (no record in `__consumer_offset`);
+> - and `ScaledObject` had `minReplicaCount` as 0;
+>
+> In such case, KEDA could scale the consumer down to 0 when there is no lag and won't be able scale up due to the topic could not be auto discovered.
 >
 > Fix for such case:
->  - Set `minReplicaCount` > 0;
->  - or use multiple triggers where one supplies `topic` to ensure lag for that topic will always be detected;
+>
+> - Set `minReplicaCount` > 0;
+> - or use multiple triggers where one supplies `topic` to ensure lag for that topic will always be detected;
+
 ### Authentication Parameters
 
- You can use `TriggerAuthentication` CRD to configure the authentication by providing `sasl`, `username` and `password`, in case your Kafka cluster has SASL authentication turned on.  If you are using SASL/GSSAPI, you will need to provide Kerberos user, exactly one of password, keytab or credential cache, realm and krb5.conf file. If you are using SASL/OAuthbearer you will need to provide `oauthTokenEndpointUri` and `scopes` as required by your OAuth2 provider. You can also add custom SASL extension for OAuthbearer (see [KIP-342](https://cwiki.apache.org/confluence/display/KAFKA/KIP-342%3A+Add+support+for+Custom+SASL+extensions+in+OAuthBearer+authentication)) using `oauthExtensions`.
- If TLS is required you should set `tls` to `enable`. If required for your Kafka configuration, you may also provide a `ca`, `cert`, `key` and `keyPassword`. `cert` and `key` must be specified together.
- Another alternative is to specify `tls` and `sasl` in ScaledObject instead of `tls` and `sasl` in TriggerAuthentication, respectively. If specified in both ScaledObject and TriggerAuthentication, the value in ScaledObject takes precedence. For AWS MSK IAM authentication, you only need to set `awsRegion` in ScaledObject and you also need to enable TLS by setting `tls` to enable.
-
+You can use `TriggerAuthentication` CRD to configure the authentication by providing `sasl`, `username` and `password`, in case your Kafka cluster has SASL authentication turned on. If you are using SASL/GSSAPI, you will need to provide Kerberos user, exactly one of password, keytab or credential cache, realm and krb5.conf file. If you are using SASL/OAuthbearer you will need to provide `oauthTokenEndpointUri` and `scopes` as required by your OAuth2 provider. You can also add custom SASL extension for OAuthbearer (see [KIP-342](https://cwiki.apache.org/confluence/display/KAFKA/KIP-342%3A+Add+support+for+Custom+SASL+extensions+in+OAuthBearer+authentication)) using `oauthExtensions`.
+If TLS is required you should set `tls` to `enable`. If required for your Kafka configuration, you may also provide a `ca`, `cert`, `key` and `keyPassword`. `cert` and `key` must be specified together.
+Another alternative is to specify `tls` and `sasl` in ScaledObject instead of `tls` and `sasl` in TriggerAuthentication, respectively. If specified in both ScaledObject and TriggerAuthentication, the value in ScaledObject takes precedence. For AWS MSK IAM authentication, you only need to set `awsRegion` in ScaledObject and you also need to enable TLS by setting `tls` to enable.
 
 **Credential based authentication:**
 
@@ -102,8 +108,8 @@ If 'false' (the default): with `offsetResetPolicy: latest`, the scaler reports a
 - `username` - Username used for sasl authentication. (Optional)
 - `password` - Password used for sasl authentication. (Optional)
 - `keytab` - Kerberos keytab. (Optional)
-- `ccacheName` - Name of an existing Kerberos credential cache file, read by KEDA from `/tmp/kerberos/ccache/<ccacheName>` inside the `keda-operator` container.  Must be a file name and not a path.  Exactly one of `password`, `keytab` or `ccacheName` is required in case of `gssapi`.  (Optional)
-- `realm` - Kerberos realm.  (Optional unless sasl mode is `gssapi`)
+- `ccacheName` - Name of an existing Kerberos credential cache file, read by KEDA from `/tmp/kerberos/ccache/<ccacheName>` inside the `keda-operator` container. Must be a file name and not a path. Exactly one of `password`, `keytab` or `ccacheName` is required in case of `gssapi`. (Optional)
+- `realm` - Kerberos realm. (Optional unless sasl mode is `gssapi`)
 - `kerberosConfig` - Kerberos configuration file. (Optional unless sasl mode is `gssapi`)
 - `kerberosServiceName` - Kerberos service name. (Optional takes default value of `kafka` if not provided)
 - `kerberosDisableFAST` - To disable FAST negotiation, set this to `true` (Values: `true`, `false`, Default: `false`, Optional)
@@ -567,7 +573,7 @@ spec:
 
 Instead of a `password` or a `keytab`, you can authenticate with an existing Kerberos credential cache by providing `ccacheName`.
 
-`ccacheName` is the *name of a file*, not a path and not the credential itself. KEDA reads it from `/tmp/kerberos/ccache/<ccacheName>` inside the `keda-operator` container, using the same writable `/tmp/kerberos` volume described above. A value containing a path separator is rejected with `ccacheName must be a file name and not a path`.
+`ccacheName` is the _name of a file_, not a path and not the credential itself. KEDA reads it from `/tmp/kerberos/ccache/<ccacheName>` inside the `keda-operator` container, using the same writable `/tmp/kerberos` volume described above. A value containing a path separator is rejected with `ccacheName must be a file name and not a path`.
 
 The file must already exist when the scaler is built and must be a regular file; a missing file and a directory both fail. Exactly one of `password`, `keytab` or `ccacheName` must be provided - supplying none of them, or more than one, fails with `exactly one of 'password', 'keytab' or 'ccacheName' must be provided for GSSAPI authentication`.
 
@@ -576,7 +582,7 @@ The parameter is a file name rather than the credential content because a creden
 KEDA creates `/tmp/kerberos` itself, but **not** the `ccache` subdirectory. Whatever writes the credential cache must create `/tmp/kerberos/ccache/` first, otherwise the scaler reports `ccache file /tmp/kerberos/ccache/<ccacheName> does not exist` - the same error as a genuinely missing file.
 
 > **Important:**
-> KEDA only *reads* the credential cache. It does not create it, does not run `kinit` and does not renew it. Something outside KEDA must place the file at `/tmp/kerberos/ccache/<ccacheName>` and keep it valid - typically a sidecar or init container running `kinit` against a keytab and writing into the shared `emptyDir`. When the ticket expires, authentication fails until it is renewed.
+> KEDA only _reads_ the credential cache. It does not create it, does not run `kinit` and does not renew it. Something outside KEDA must place the file at `/tmp/kerberos/ccache/<ccacheName>` and keep it valid - typically a sidecar or init container running `kinit` against a keytab and writing into the shared `emptyDir`. When the ticket expires, authentication fails until it is renewed.
 > KEDA also never deletes the file: unlike the keytab and `krb5.conf` that it writes itself, the credential cache is left untouched on scaler shutdown.
 
 An init container on the `keda-operator` Deployment that obtains the ticket, sharing the `/tmp/kerberos` volume already added for GSSAPI:

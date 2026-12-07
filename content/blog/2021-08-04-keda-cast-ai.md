@@ -11,9 +11,9 @@ aliases = [
 
 Kubernetes comes with several built-in [autoscaling mechanisms](https://cast.ai/blog/guide-to-kubernetes-autoscaling-for-cloud-cost-optimization/) - among them the Horizontal Pod Autoscaler (HPA). Scaling is essential for the producer-consumer workflow, a common use case in the IT world today. It’s especially useful for monthly reports and transactions with a huge load where teams need to spin up many workloads to process things faster and cheaper (for example, by using spot instances).
 
-Based on the provided CPU and memory-based metrics, the HPA can scale a setup up by adding more replicas - or down by removing idle replicas (this mechanism is called in/out). But it doesn’t have access to a source of metrics by default. The default HPA features aren’t flexible enough to cover custom scenarios like the producer/consumer. 
+Based on the provided CPU and memory-based metrics, the HPA can scale a setup up by adding more replicas - or down by removing idle replicas (this mechanism is called in/out). But it doesn’t have access to a source of metrics by default. The default HPA features aren’t flexible enough to cover custom scenarios like the producer/consumer.
 
-This is where KEDA comes in.  
+This is where KEDA comes in.
 
 Optimizing Kubernetes workloads for cost efficiency is the core mission of CAST AI. The platform helps teams reduce their cloud bills by up to 50% with no extra DevOps effort by automatically selecting optimal instances for running clusters, using spot instances whenever possible, and - of course - autoscaling with the help of KEDA.
 
@@ -122,7 +122,6 @@ CAST AI users can also autoscale their clusters based on the results of arbitrar
 
 So, let’s deploy a sample application again - but this time, we’ll instruct Prometheus to scrape some metrics:
 
-
 ```yml
 apiVersion: apps/v1
 kind: Deployment
@@ -230,10 +229,10 @@ We believe that is the next great KEDA challenge, so stay tuned for more!
 
 ## Glossary:
 
-*Add-on*
+_Add-on_
 
 An add-on is an application that helps another application perform more tasks or do it better. Apart from KEDA, CAST AI offers access to add-ons like Grafana, Grafana Loki, Evictor, Ingress Nginx, Cert Manager, Kubernetes Dashboard.
 
-*Policy*
+_Policy_
 
 CAST AI users can turn on and manage policies that automate the process of scaling clusters up and down to optimize and reduce costs.
