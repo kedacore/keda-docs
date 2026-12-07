@@ -15,12 +15,12 @@ This specification describes the `forgejo-runner` trigger for Forgejo Actions. I
 triggers:
   - type: forgejo-runner
     metadata:
-      # Required: the name of the registered runner 
+      # Required: the name of the registered runner
       name: "forgejo-runner-ubuntu"
-      # Required: the url of the forgejo instance 
+      # Required: the url of the forgejo instance
       address: "http://localhost:3000"
       # Optional: Scope of the jobs to check, global is the default one and will get all the jobs in the instance with the defined labels
-      global: "true" 
+      global: "true"
       # Optional: User to set as a scope, global should be false, if no repo is set will get all the pending jobs for the user
       owner: "cobak"
       # Optional: Repository level scope
@@ -37,7 +37,6 @@ triggers:
 - `owner` - User to set as a scope. (Optional, Mutually exclusive with `global` and `repo`)
 - `repo` - User to set as a scope. (Optional, Mutually exclusive with `global` and `owner`)
 - `labels` - Labels to match the job with.
-
 
 ### Authentication Parameters
 
@@ -58,13 +57,13 @@ triggers:
    ```
    global: "true"
    ```
-4. And if you don't set any of this optional fields will retrieve the jobs from the user who creates the token 
+4. And if you don't set any of this optional fields will retrieve the jobs from the user who creates the token
 
-## Configuration 
+## Configuration
 
 ### Registering runners and binding config with autoscalers
 
-To match job endpoints with job execution, we need to pre-register a runner, save the generated JSON file as a ConfigMap, and share it with the autoscaler. review the different ways to register a runner [here](https://forgejo.org/docs/latest/admin/runner-installation/#standard-registration), select the desired scope (user, repository or global) and create the corresponding JSON file. 
+To match job endpoints with job execution, we need to pre-register a runner, save the generated JSON file as a ConfigMap, and share it with the autoscaler. review the different ways to register a runner [here](https://forgejo.org/docs/latest/admin/runner-installation/#standard-registration), select the desired scope (user, repository or global) and create the corresponding JSON file.
 
 Autoscaler definition and runner registration should match to work as expected.
 
@@ -72,7 +71,7 @@ Create a .runner file and a registration file with this commands, and set the ou
 
 ```shell
 docker run -v /var/run/docker.sock:/var/run/docker.sock  -v $PWD:/data --rm code.forgejo.org/forgejo/runner:6.3.1 forgejo-runner register --no-interactive --token xxxx --name runner --instance http://localhost:3000/ --labels ubuntu-20:docker://node:20-bookworm,docker:docker://ghcr.io/catthehacker/ubuntu:act-latest
-docker run -v /var/run/docker.sock:/var/run/docker.sock  -v $PWD:/data --rm code.forgejo.org/forgejo/runner:6.3.1 forgejo-runner generate-config > registration.yaml 
+docker run -v /var/run/docker.sock:/var/run/docker.sock  -v $PWD:/data --rm code.forgejo.org/forgejo/runner:6.3.1 forgejo-runner generate-config > registration.yaml
 ```
 
 ```yaml
@@ -228,7 +227,7 @@ The autoscaler will continuously fetch new waiting jobs from Forgejo, so it requ
 
 Create a new custom resource with the required parameters and custom fields based on the scope chosen during runner registration. For example, set `global="true"` for global runners or specify `repo=xxx` and `owner=xxx` for repository level runners.
 
-Choose the runner image you want to use (>6.1 of forgejo runner releases) or a custom one with `--one-job` command. 
+Choose the runner image you want to use (>6.1 of forgejo runner releases) or a custom one with `--one-job` command.
 
 Apply the new custom resource to your cluster.
 
@@ -286,7 +285,7 @@ spec:
               - sh
               - -c
               - |
-                while ! nc -z localhost 2376 </dev/null; do 
+                while ! nc -z localhost 2376 </dev/null; do
                   echo 'waiting for docker daemon...'
                   sleep 5
                 done
@@ -324,7 +323,7 @@ spec:
                 dockerd-entrypoint.sh 2>&1 &
 
                 while kill -0 7 2>/dev/null
-                  do sleep 10 
+                  do sleep 10
                   echo "watching main job execution"
                 done;
 

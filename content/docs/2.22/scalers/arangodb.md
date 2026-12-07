@@ -23,7 +23,7 @@ triggers:
     collection: class
     # Optional fields:
     activationQueryValue: '3'
-    connectionLimit: 13 
+    connectionLimit: 13
     unsafeSsl: "false" #  Default is `false`, Used for skipping certificate check when having self-signed certs
 ```
 
@@ -47,10 +47,12 @@ ArangoDB provides SSL/TLS configured out of the box. For authentication, it can 
 You can use `TriggerAuthentication` CRD to configure the authentication. Specify `authModes` and other trigger parameters along with secret credentials in `TriggerAuthentication` as mentioned below:
 
 **Bearer authentication:**
+
 - `authModes`: It must contain `bearer` in case of Bearer Authentication. Specify this in trigger configuration.
 - `bearerToken`: The token needed for authentication.
 
 **Basic authentication:**
+
 - `authModes`: It must contain `basic` in case of Basic Authentication. Specify this in trigger configuration.
 - `username` - Provide the username to be used for basic authentication.
 - `password` - Provide the password to be used for authentication. (Optional, For convenience this has been marked optional as many applications implement basic auth with a username as apikey and password as empty.)

@@ -1,0 +1,31 @@
+{
+  "config": {
+    // Formatting is handled by Prettier
+    "extends": "markdownlint/style/prettier",
+
+    // Existing content does not follow these rules yet
+    "heading-increment": false,
+    "fenced-code-language": false,
+    "descriptive-link-text": false,
+
+    // Conflict with the conventions used in the docs
+    "commands-show-output": false,
+    "no-duplicate-heading": false,
+    "single-title": false,
+    "no-trailing-punctuation": false,
+    "no-emphasis-as-heading": false,
+    "no-bare-urls": false,
+    "first-line-heading": false,
+  },
+  "globs": ["**/*.md"],
+  "gitignore": true,
+  "ignores": [
+    // Released documentation versions, keep in sync with .prettierignore
+    "content/docs/1.*/**",
+    "content/docs/2.[0-9]/**",
+    "content/docs/2.1[0-9]/**",
+    "content/docs/2.2[0-1]/**",
+    "content/http-add-on/0.*/**",
+    "content/troubleshooting/2.*/**",
+  ],
+}

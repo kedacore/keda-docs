@@ -8,17 +8,19 @@ go_file = "apache_kafka_scaler"
 +++
 
 > **Notice:**
+>
 > - This is an experimental Kafka scaler based on [kafka-go](https://github.com/segmentio/kafka-go) library.
-> - This scaler is not fully compatible with the existing [Kafka scaler](./apache-kafka.md). There are some differences in the configuration and behavior. Please read the documentation carefully before using it. 
+> - This scaler is not fully compatible with the existing [Kafka scaler](./apache-kafka.md). There are some differences in the configuration and behavior. Please read the documentation carefully before using it.
 > - If you are using OAuth authentication, please use the existing Kafka scaler, as this scaler does not yet support OAuth2 authentication.
 > - This scaler has support for AWS MSK IAM based authentication.
 > - By default, the number of replicas will not exceed:
 >   - The number of partitions on a topic when a topic is specified;
->   - The number of partitions of *all topics* in the consumer group when no topic is specified;
+>   - The number of partitions of _all topics_ in the consumer group when no topic is specified;
 >   - `maxReplicaCount` specified in `ScaledObject`/`ScaledJob`. If not specified, then the default value of `maxReplicaCount` is taken into account;
 >   - The number of partitions with non-zero lag if `limitToPartitionsWithLag` is set to `true`
 >
 >   That is, if `maxReplicaCount` is set more than number of partitions, the scaler won't scale up to target maxReplicaCount. See `allowIdleConsumers` below to disable this default behavior.
+>
 > - This is so because if there are more number of consumers than the number of partitions in a topic, then extra consumer will have to sit idle.
 
 ### Trigger Specification
@@ -54,35 +56,36 @@ triggers:
 - `activationLagThreshold` - Target value for activating the scaler. Learn more about activation [here](./../concepts/scaling-deployments.md#activating-and-scaling-thresholds). (Default: `0`, Optional)
 - `offsetResetPolicy` - The offset reset policy for the consumer. (Values: `latest`, `earliest`, Default: `latest`, Optional)
 - `allowIdleConsumers` - When set to `true`, the number of replicas can exceed the number of
-partitions on a topic, allowing for idle consumers. (Default: `false`, Optional)
+  partitions on a topic, allowing for idle consumers. (Default: `false`, Optional)
 - `scaleToZeroOnInvalidOffset` - This parameter controls what the scaler does when a partition doesn't have a valid offset.
-If 'false' (the default): with `offsetResetPolicy: latest`, the scaler reports a lag of 1 so at least one consumer stays up;
+  If 'false' (the default): with `offsetResetPolicy: latest`, the scaler reports a lag of 1 so at least one consumer stays up;
   with `offsetResetPolicy: earliest`, it reports the retained lag for that partition (last offset minus earliest available offset),
   which is 0 when nothing is left to consume. See the [discussion](https://github.com/kedacore/keda/issues/2612).
 - `excludePersistentLag` - When set to `true`, the scaler will exclude partition lag for partitions which current offset is the same as the current offset of the previous polling cycle. This parameter is useful to prevent scaling due to partitions which current offset message is unable to be consumed. If `false` (the default), scaler will include all consumer lag in all partitions as per normal. (Default: `false`, Optional)
 - `limitToPartitionsWithLag` - When set to `true`, the number of replicas will not exceed the number of partitions having non-zero lag. `topic` must be specified when this parameter is set to `true`. `allowIdleConsumers` cannot be `true` when this parameter is `true`. (Default: `false`, Optional)
 - `ensureEvenDistributionOfPartitions` - When set to `true`, the scaler will ensure that the number of replicas is even across the topic partitions. (Default: `false`, Optional)
-- `partitionLimitation` - Comma separated list of partition ids to scope the scaling on. Allowed patterns are "x,y" and/or ranges "x-y". If set, the calculation of the lag will only take these ids into account.  (Default: All partitions, Optional)
+- `partitionLimitation` - Comma separated list of partition ids to scope the scaling on. Allowed patterns are "x,y" and/or ranges "x-y". If set, the calculation of the lag will only take these ids into account. (Default: All partitions, Optional)
 - `sasl` - Kafka SASL auth mode. (Values: `plaintext`, `scram_sha256`, `scram_sha512`, `gssapi`, `aws_msk_iam` or `none`, Default: `none`, Optional). This parameter could also be specified in `sasl` in TriggerAuthentication
 - `tls` - To enable SSL auth for Kafka, set this to `enable`. If not set, TLS for Kafka is not used. (Values: `enable`, `disable`, Default: `disable`, Optional). This parameter could also be specified in `tls` in TriggerAuthentication
 
 > **Note:**
 >
 > When `topic` is unspecified, total offset lag will be calculated with all topics within the consumer group.
+>
 > - When there are **active** consumer instances, _all topics_ includes:
->   - Topics the consumer is *currently* subscribing to;
->   - Topics that the consumer group *had prior commit history* (up to retention period for `__consumer_offset`, default to 7 days, see [KIP-186](https://cwiki.apache.org/confluence/display/KAFKA/KIP-186%3A+Increase+offsets+retention+default+to+7+days));
+>   - Topics the consumer is _currently_ subscribing to;
+>   - Topics that the consumer group _had prior commit history_ (up to retention period for `__consumer_offset`, default to 7 days, see [KIP-186](https://cwiki.apache.org/confluence/display/KAFKA/KIP-186%3A+Increase+offsets+retention+default+to+7+days));
 > - When there are **no active** consumer instances, the feature is still a WIP and as such would highly recommend to specify `topic` to avoid unexpected behavior. Namely the scaler will not be able to determine the topics it had subscribed to in the past and will not be able to calculate the lag for those topics.
 
 ### Authentication Parameters
 
- You can use `TriggerAuthentication` CRD to configure the authenticate by providing `sasl`.
+You can use `TriggerAuthentication` CRD to configure the authenticate by providing `sasl`.
 
- If TLS is required you should set tls to enable. If required for your Kafka configuration, you may also provide a ca, cert, key and keyPassword. cert and key must be specified together. Another alternative is to specify tls and sasl in ScaledObject instead of tls and sasl in TriggerAuthentication, respectively.
+If TLS is required you should set tls to enable. If required for your Kafka configuration, you may also provide a ca, cert, key and keyPassword. cert and key must be specified together. Another alternative is to specify tls and sasl in ScaledObject instead of tls and sasl in TriggerAuthentication, respectively.
 
- In case of SASL based authentication provide the `username` and `password`.
- 
- For AWS MSK IAM authentication provide `aws_msk_iam` as `sasl`. You don't need to set `username` and `password` in this case. However, you need to enable TLS by setting `tls` to `enable`.
+In case of SASL based authentication provide the `username` and `password`.
+
+For AWS MSK IAM authentication provide `aws_msk_iam` as `sasl`. You don't need to set `username` and `password` in this case. However, you need to enable TLS by setting `tls` to `enable`.
 
 **Credential based authentication:**
 
@@ -92,7 +95,6 @@ If 'false' (the default): with `offsetResetPolicy: latest`, the scaler reports a
 - `username` - Username used for sasl authentication. (Required if `sasl` is not `none` or `aws_msk_iam`)
 - `password` - Password used for sasl authentication. (Required if `sasl` is not `none` or `aws_msk_iam`)
 
-
 **TLS:**
 
 - `tls` - To enable SSL auth for Kafka, set this to `enable`. If not set, TLS for Kafka is not used. (Values: `enable`, `disable`, Default: `disable`, Optional)
@@ -100,7 +102,6 @@ If 'false' (the default): with `offsetResetPolicy: latest`, the scaler reports a
 - `cert` - Certificate for client authentication. (Optional)
 - `key` - Key for client authentication. (Optional)
 - `keyPassword` - If set the `keyPassword` is used to decrypt the provided `key`. (Optional)
-
 
 **AWS MSK IAM Specific Configuration:**
 
@@ -116,7 +117,6 @@ For authentication, you can also use `TriggerAuthentication` CRD to configure th
 
 - `awsAccessKeyID` - Id of the user.
 - `awsSecretAccessKey` - Access key for the user to authenticate with.
-
 
 ### New Consumers and Offset Reset Policy
 

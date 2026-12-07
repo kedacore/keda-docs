@@ -3,7 +3,7 @@ title = "Scaling Deployments, StatefulSets & Custom Resources"
 weight = 200
 +++
 
-This page describes the deployment scaling behavior of KEDA. 
+This page describes the deployment scaling behavior of KEDA.
 
 # Specification
 
@@ -17,15 +17,15 @@ Deployments and StatefulSets are the most common way to scale workloads with KED
 
 It allows you to define the Kubernetes Deployment or StatefulSet that you want KEDA to scale based on a scale trigger. KEDA will monitor that service and based on the events that occur it will automatically scale your resource out/in accordingly.
 
-Behind the scenes, KEDA acts to monitor the event source and feed that data to Kubernetes and the HPA (Horizontal Pod Autoscaler) to drive rapid scale of a resource.  Each replica of a resource is actively pulling items from the event source.  With KEDA and scaling Deployments/StatefulSet you can scale based on events while also preserving rich connection and processing semantics with the event source (e.g. in-order processing, retries, deadletter, checkpointing).
+Behind the scenes, KEDA acts to monitor the event source and feed that data to Kubernetes and the HPA (Horizontal Pod Autoscaler) to drive rapid scale of a resource. Each replica of a resource is actively pulling items from the event source. With KEDA and scaling Deployments/StatefulSet you can scale based on events while also preserving rich connection and processing semantics with the event source (e.g. in-order processing, retries, deadletter, checkpointing).
 
 For example, if you wanted to use KEDA with an Apache Kafka topic as event source, the flow of information would be:
 
-* When no messages are pending processing, KEDA can scale the deployment to zero.
-* When a message arrives, KEDA detects this event and activates the deployment.
-* When the deployment starts running, one of the containers connects to Kafka and starts pulling messages.
-* As more messages arrive at the Kafka Topic, KEDA can feed this data to the HPA to drive scale out.
-* Each replica of the deployment is actively processing messages.  Very likely, each replica is processing a batch of messages in a distributed manner.
+- When no messages are pending processing, KEDA can scale the deployment to zero.
+- When a message arrives, KEDA detects this event and activates the deployment.
+- When the deployment starts running, one of the containers connects to Kafka and starts pulling messages.
+- As more messages arrive at the Kafka Topic, KEDA can feed this data to the HPA to drive scale out.
+- Each replica of the deployment is actively processing messages. Very likely, each replica is processing a batch of messages in a distributed manner.
 
 ## Scaling Custom Resources
 
@@ -51,7 +51,6 @@ This is preferable to deleting the resource because it removes the instances it 
 
 You can pause autoscaling by adding this annotation to your `ScaledObject` definition:
 
-
 ```yaml
 metadata:
   annotations:
@@ -75,7 +74,7 @@ metadata:
     autoscaling.keda.sh/paused-scale-in: "true"
 ```
 
-When the annotation is set, KEDA will update the generated HPA to disable scale in (via setting the HPA's Scale Down Select Policy to Disabled) and if the service has scale to zero configured, will block scale to zero. When the annotation is unset, the scale down behavior on the HPA will be restored to its original configuration and, if configured, scale to zero will be unblocked. 
+When the annotation is set, KEDA will update the generated HPA to disable scale in (via setting the HPA's Scale Down Select Policy to Disabled) and if the service has scale to zero configured, will block scale to zero. When the annotation is unset, the scale down behavior on the HPA will be restored to its original configuration and, if configured, scale to zero will be unblocked.
 
 Conversely, we provide the ability to temporarily pause scale out on a scale target:
 
@@ -85,7 +84,7 @@ metadata:
     autoscaling.keda.sh/paused-scale-out: "true"
 ```
 
-When the annotation is set, KEDA will update the generated HPA to disable scale out (via setting the HPA's Scale Up Select Policy to Disabled) and if the service has scale to zero configured, will block scale from zero. When the annotation is unset, the scale up behavior on the HPA will be restored to its original configuration and, if configured, scale up from zero will be unblocked. 
+When the annotation is set, KEDA will update the generated HPA to disable scale out (via setting the HPA's Scale Up Select Policy to Disabled) and if the service has scale to zero configured, will block scale from zero. When the annotation is unset, the scale up behavior on the HPA will be restored to its original configuration and, if configured, scale up from zero will be unblocked.
 
 If you want disable scaling in both directions, we recommend you use the `autoscaling.keda.sh/paused` as that will stop the scale loop and paused queries against the ScaledObject's configured scaler.
 
@@ -255,21 +254,21 @@ metadata:
 
 ### Long-running executions
 
-One important consideration to make is how this pattern can work with long-running executions.  Imagine a deployment triggers on a RabbitMQ queue message.  Each message takes 3 hours to process.  It's possible that if many queue messages arrive, KEDA will help drive scaling out to many replicas - let's say 4.  Now the HPA makes a decision to scale down from 4 replicas to 2.  There is no way to control which of the 2 replicas get terminated to scale down.  That means the HPA may attempt to terminate a replica that is 2.9 hours into processing a 3 hour queue message.
+One important consideration to make is how this pattern can work with long-running executions. Imagine a deployment triggers on a RabbitMQ queue message. Each message takes 3 hours to process. It's possible that if many queue messages arrive, KEDA will help drive scaling out to many replicas - let's say 4. Now the HPA makes a decision to scale down from 4 replicas to 2. There is no way to control which of the 2 replicas get terminated to scale down. That means the HPA may attempt to terminate a replica that is 2.9 hours into processing a 3 hour queue message.
 
 There are two main ways to handle this scenario.
 
 #### Leverage the container lifecycle
 
-Kubernetes provides a few [lifecycle hooks](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/) that can be leveraged to delay termination.  Imagine a replica is scheduled for termination and is 2.9 hours into processing a 3 hour message.  Kubernetes will send a [`SIGTERM`](https://www.gnu.org/software/libc/manual/html_node/Termination-Signals.html) to signal the intent to terminate.  Rather than immediately terminating, a deployment can delay termination until processing the current batch of messages has completed.  Kubernetes will wait for a `SIGTERM` response or the `terminationGracePeriodSeconds` before killing the replica.
+Kubernetes provides a few [lifecycle hooks](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/) that can be leveraged to delay termination. Imagine a replica is scheduled for termination and is 2.9 hours into processing a 3 hour message. Kubernetes will send a [`SIGTERM`](https://www.gnu.org/software/libc/manual/html_node/Termination-Signals.html) to signal the intent to terminate. Rather than immediately terminating, a deployment can delay termination until processing the current batch of messages has completed. Kubernetes will wait for a `SIGTERM` response or the `terminationGracePeriodSeconds` before killing the replica.
 
 > 💡 **NOTE:** There are other ways to delay termination, including the [`preStop` Hook](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#container-hooks).
 
-Using this method can preserve a replica and enable long-running executions.  However, one downside of this approach is while delaying termination, the pod phase will remain in the `Terminating` state.  That means a pod that is delaying termination for a very long duration may show `Terminating` during that entire period of delay.
+Using this method can preserve a replica and enable long-running executions. However, one downside of this approach is while delaying termination, the pod phase will remain in the `Terminating` state. That means a pod that is delaying termination for a very long duration may show `Terminating` during that entire period of delay.
 
 #### Run as jobs
 
-The other alternative to handling long-running executions is by running the event driven code in Kubernetes Jobs instead of Deployments or Custom Resources.  This approach is discussed [in the next section](./scaling-jobs).
+The other alternative to handling long-running executions is by running the event driven code in Kubernetes Jobs instead of Deployments or Custom Resources. This approach is discussed [in the next section](./scaling-jobs).
 
 ## Excluding labels from being propagated to the HPA
 
@@ -283,3 +282,4 @@ metadata:
     team: backend
     foo.bar/environment: bf5011472247b67cce3ee7b24c9a08c5
     foo.bar/version: "1"
+```

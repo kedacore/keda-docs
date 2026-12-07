@@ -93,7 +93,7 @@ spec:
 
 ### Example with TLS auth
 
-Since we are passing Cert and Key content as inputs to the scaler, we have to supply writable location for required GSSAPI configurations for the `keda-operator` container. 
+Since we are passing Cert and Key content as inputs to the scaler, we have to supply writable location for required GSSAPI configurations for the `keda-operator` container.
 
 ##### `sasl/gssapi` in manager.yaml
 

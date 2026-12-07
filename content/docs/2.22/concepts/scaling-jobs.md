@@ -5,19 +5,17 @@ weight = 300
 
 This page describes the job scaling behavior of KEDA. See the [Scaled Job specification](../reference/scaledjob-spec.md) for details on how to set the behaviors described below.
 
-
 # Overview
 
-As an alternate to [scaling event-driven code as deployments](./scaling-deployments) you can also run and scale your code as Kubernetes Jobs.  The primary reason to consider this option is to handle processing long-running executions.  Rather than processing multiple events within a deployment, for each detected event a single Kubernetes Job is scheduled.  That job will initialize, pull a single event from the message source, and process to completion and terminate.
+As an alternate to [scaling event-driven code as deployments](./scaling-deployments) you can also run and scale your code as Kubernetes Jobs. The primary reason to consider this option is to handle processing long-running executions. Rather than processing multiple events within a deployment, for each detected event a single Kubernetes Job is scheduled. That job will initialize, pull a single event from the message source, and process to completion and terminate.
 
 For example, if you wanted to use KEDA to run a job for each message that lands on a RabbitMQ queue, the flow may be:
 
 1. When no messages are awaiting processing, no jobs are created.
 1. When a message arrives at the queue, KEDA creates a job.
-1. When the job starts running, it pulls *a single* message and processes it to completion.
-1. As additional messages arrive, additional jobs are created.  Each job processes a single message to completion.
+1. When the job starts running, it pulls _a single_ message and processes it to completion.
+1. As additional messages arrive, additional jobs are created. Each job processes a single message to completion.
 1. Periodically remove completed/failed job by the `SuccessfulJobsHistoryLimit` and `FailedJobsHistoryLimit.`
-
 
 # Pausing autoscaling
 
@@ -41,10 +39,9 @@ metadata:
     autoscaling.keda.sh/paused: false
 ```
 
-
 ## Example
 
-An example configuration for autoscaling jobs using a RabbitMQ scaler is given below. 
+An example configuration for autoscaling jobs using a RabbitMQ scaler is given below.
 
 ```yaml
 apiVersion: v1
@@ -72,7 +69,7 @@ spec:
             - secretRef:
                 name: rabbitmq-consumer-secrets
         restartPolicy: Never
-    backoffLimit: 4  
+    backoffLimit: 4
   pollingInterval: 10             # Optional. Default: 30 seconds
   maxReplicaCount: 30             # Optional. Default: 100
   successfulJobsHistoryLimit: 3   # Optional. Default: 100. How many completed jobs should be kept.
@@ -101,3 +98,4 @@ metadata:
     team: backend
     foo.bar/environment: bf5011472247b67cce3ee7b24c9a08c5
     foo.bar/version: "1"
+```
