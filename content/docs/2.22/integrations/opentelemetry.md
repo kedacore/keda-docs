@@ -56,7 +56,7 @@ The following metrics are being gathered:
 | `keda.rpc.client.call.duration` | Histogram of external scaler gRPC call duration in seconds. |
 | `keda.rpc.client.stream.message.count` | Total number of payloads successfully sent or received by external scaler gRPC streams. |
 
-The external scaler gRPC client metrics include the `scaler`, `rpc.system.name`, and `rpc.method` attributes. Completed calls also include `rpc.response.status_code`, while stream messages include `rpc.message.type`. When `--enable-high-cardinality-metrics-labels=true` is configured, they additionally include `namespace`, `scaled_resource`, `trigger_name`, and `metric_name`.
+The external scaler gRPC client metrics include the `scaler`, `rpc.system.name`, and `rpc.method` attributes. Completed calls also include `rpc.response.status_code`, while stream messages include `rpc.message.type`. Both external scaler gRPC client counters always include `namespace`, `scaled_resource`, `trigger_name`, and `metric_name`. The `keda.rpc.client.call.duration` histogram includes these four attributes only when `--enable-high-cardinality-metrics-labels=true`.
 
 The stream message counter records payload events with `rpc.message.type` set to `SENT` or `RECEIVED`; it excludes unary messages and failed receives, including EOF. For streaming calls, completion and duration are recorded when the stream ends; duration measures the full stream lifetime.
 
