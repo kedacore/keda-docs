@@ -57,7 +57,7 @@ Some regions (for example **eu-west-1**, **ap-northeast-1**, **ap-southeast-2**)
 
 If you see errors like:
 
-```
+```text
 AccessDenied: Not authorized to perform sts:AssumeRoleWithWebIdentity
 ```
 

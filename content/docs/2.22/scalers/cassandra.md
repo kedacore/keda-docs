@@ -99,7 +99,7 @@ Since we are passing Cert and Key content as inputs to the scaler, we have to su
 
 If you use YAML declarations to deploy KEDA, add below volume mount and volume to supply writable location for required GSSAPI configurations for the `keda-operator` container.
 
-```
+```yaml
           volumeMounts:
           - mountPath: /tmp/cassandra
             name: temp-cassandra-vol
@@ -115,7 +115,7 @@ If you use YAML declarations to deploy KEDA, add below volume mount and volume t
 
 If you use Helm Charts to deploy KEDA, add below volume mount and volume to supply writable location for required gssapi configurations.
 
-```
+```yaml
 volumes.keda.extraVolumeMounts
 - mountPath: /tmp/cassandra
   name: temp-cassandra-vol
