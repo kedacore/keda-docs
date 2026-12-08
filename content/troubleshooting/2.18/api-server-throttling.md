@@ -56,7 +56,7 @@ spec:
   template:
     spec:
       containers:
-      - name: keda-operator
+      - name: keda-operator # Or keda-metrics-apiserver, depending on which component is throttled
         args:
         - "--kube-api-qps=40"
         - "--kube-api-burst=60"
