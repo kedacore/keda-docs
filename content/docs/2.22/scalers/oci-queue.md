@@ -38,7 +38,7 @@ triggers:
 
 > For the purposes of scaling, the queue length is the number of visible messages of the queue (or of the channel, when `channelId` is set). When `includeInFlight` is `true`, the number of in-flight messages is added to it.
 
-> When KEDA runs in a realm whose service domain is not `oraclecloud.com` (for example OCI Dedicated Region or Alloy), set `messagesEndpoint`. Otherwise the endpoint lookup is sent to the default `oraclecloud.com` domain and fails.
+> KEDA builds the endpoint for the `GetQueue` lookup from the list of regions known to the OCI Go SDK. If the SDK doesn't know your region (for example some OCI Dedicated Region or Alloy regions), the lookup is sent to the default `oraclecloud.com` domain and fails. In that case, set `messagesEndpoint`.
 
 ### Authentication Parameters
 
