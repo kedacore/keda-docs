@@ -28,6 +28,7 @@ internally.
 - `port` - Postgresql port.
 - `dbName` - Postgresql Database name.
 - `sslmode` - SSL policy for communicating with database.
+- `targetSessionAttrs` - Value for the PostgreSQL `target_session_attrs` connection parameter, for example `read-write`. Only used when the connection string is built from the individual arguments. (Optional)
 
 It is also possible to leverage a `TriggerAuthentication` object having the `azure-workload`'s provider type to connect to an Azure Postgres Flexible Server resource through an UAMI Azure managed identity.  
 More details and an example are provided down below.
@@ -68,6 +69,30 @@ triggers:
     query: "SELECT ceil(COUNT(*)::decimal / 16) FROM task_instance WHERE state='running' OR state='queued';"
     targetQueryValue: "2.2"
 ```
+
+#### Connecting to the primary through a failover
+
+If PostgreSQL runs with replication and failover, for example under Patroni, the scaler has to read from the current primary. There are two ways to set that up:
+
+- Point `host` (or the host in a full connection string) at a leader endpoint, such as the Service that Patroni maintains for the primary, so reconnects land on the new primary after a failover.
+- List the candidate hosts in `host`, separated by commas, and set `target_session_attrs` to `read-write`. With a full connection string the parameter goes into the string itself; with the individual arguments, use the `targetSessionAttrs` parameter. The connection is then only accepted on a node that accepts writes, so the scaler follows the primary after a failover.
+
+```yaml
+triggers:
+- type: postgresql
+  metadata:
+    userName: "kedaUser"
+    passwordFromEnv: PG_PASSWORD
+    host: postgres-0.namespace,postgres-1.namespace
+    port: "5432"
+    dbName: test_db_name
+    sslmode: disable
+    targetSessionAttrs: "read-write"
+    query: "SELECT ceil(COUNT(*)::decimal / 16) FROM task_instance WHERE state='running' OR state='queued';"
+    targetQueryValue: "2.2"
+```
+
+With a single fixed host and no `target_session_attrs`, nothing moves the scaler after a failover: it keeps reading from that host even if the node has been demoted to a read-only replica, so scaling decisions are based on the demoted node's data.
 
 ### Authentication Parameters
 
