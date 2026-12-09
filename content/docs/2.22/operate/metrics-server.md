@@ -4,6 +4,23 @@ description = "Details on KEDA Metrics Server"
 weight = 100
 +++
 
+## Using plaintext gRPC with an explicit proxy
+
+The metrics adapter uses mutual TLS by default when it calls the KEDA operator's internal gRPC Metrics Service. If your service mesh handles TLS between explicit proxies, you can configure KEDA to use cleartext HTTP/2 (h2c) on the application-facing hops.
+
+For a Helm installation, use:
+
+```yaml
+metricsService:
+  insecurePlaintext: true
+```
+
+For a manifest-based installation, add `--metrics-service-insecure-plaintext=true` to both the operator and metrics adapter. Configure the proxies to accept and forward gRPC over cleartext HTTP/2 on the KEDA-facing hops. If the adapter must dial a proxy directly, set `--metrics-service-address` to the proxy address. Use `--metrics-service-grpc-authority` if the proxy routes using a specific HTTP/2 authority.
+
+This option removes encryption and peer authentication from the KEDA gRPC endpoints. Restrict direct access to the operator's gRPC port (9666 by default) to the trusted proxy or adapter as appropriate for your topology. The HTTPS connection from the Kubernetes API server to the adapter, admission webhook TLS, and certificate settings are unchanged.
+
+Change both endpoints together when enabling or reverting this option. External metric requests can fail temporarily while the deployments are running in different modes.
+
 ## Querying metrics exposed by KEDA Metrics Server
 
 The metrics exposed by KEDA Metrics Server can be queried directly using `kubectl`:
