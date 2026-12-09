@@ -32,6 +32,8 @@ internally.
 It is also possible to leverage a `TriggerAuthentication` object having the `azure-workload`'s provider type to connect to an Azure Postgres Flexible Server resource through an UAMI Azure managed identity.  
 More details and an example are provided down below.
 
+The scaler verifies that the node it is connected to is a primary (it runs `pg_is_in_recovery()` on the same connection as the query on every poll) and the trigger fails while the connection reaches a standby. This can happen after a failover or switchover, when a demoted primary comes back as a read-only standby at the same address: make sure `host` (or the connection string) points to the current primary — for example through a service that only routes to the primary — so the scaler resumes once the connection reaches it.
+
 Finally, a user inserts a query that returns the desired value.
 
 - `query` - What query to poll postgresql with. Query must return a numeric value (integers and floats are both supported).
