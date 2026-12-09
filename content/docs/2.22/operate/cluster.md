@@ -212,7 +212,7 @@ KEDA can add high-cardinality labels to scaler HTTP request duration and externa
 
 | Deployment | Flag | Default Value | Description |
 | --- | --- | --- | --- |
-| KEDA Operator | enable-high-cardinality-metrics-labels | false | Adds `namespace`, `scaled_resource`, `trigger_name`, and `metric_name` labels to scaler HTTP request duration and external scaler gRPC client metrics. |
+| KEDA Operator | enable-high-cardinality-metrics-labels | false | Adds `namespace`, `scaled_resource`, `trigger_name`, and `metric_name` labels to the scaler HTTP request and external scaler gRPC call duration histograms. The corresponding client counters always include these labels. |
 
 When this flag is disabled, these metrics are still emitted with low-cardinality labels such as `scaler` and, for HTTP request duration, `status_code`. The scaler HTTP request counters keep their existing labels, and internal Metrics Service gRPC metrics are not controlled by this flag.
 
