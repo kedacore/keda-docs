@@ -11,9 +11,9 @@ podIdentity:
   provider: gcp # Optional. Default: none
 ```
 
-### Steps to set up Workload Identity
+### Steps to set up Workload Identity on GKE
 
-If you are using podIdentity provider as `gcp`, you need to set up workload identity as below and your GKE cluster must have Workload Identity enabled.
+If you are running KEDA on GKE and using podIdentity provider as `gcp`, you need to set up workload identity as below and your GKE cluster must have Workload Identity enabled. For non-GKE clusters (EKS, AKS, on-prem), skip these GKE-specific service-account binding and annotation steps and see [Using Workload Identity Federation outside GKE (EKS, AKS, on-prem)](#using-workload-identity-federation-outside-gke-eks-aks-on-prem) below.
 
 - You need to create a GCP IAM service account with proper permissions to retrieve metrics for particular scalers.
 
@@ -113,13 +113,14 @@ kubectl create configmap gcp-wif-config \
    - `CLOUDSDK_CORE_PROJECT`: your GCP project ID. Because there is no GKE metadata server outside GKE, clients such as the Stackdriver scaler read the target project from `CLOUDSDK_CORE_PROJECT`.
 
 ```yaml
-operator:
-  env:
-    - name: GOOGLE_APPLICATION_CREDENTIALS
-      value: /etc/gcp/credential-config.json
-    - name: CLOUDSDK_CORE_PROJECT
-      value: <GCP_PROJECT_ID>
-  volumes:
+env:
+  - name: GOOGLE_APPLICATION_CREDENTIALS
+    value: /etc/gcp/credential-config.json
+  - name: CLOUDSDK_CORE_PROJECT
+    value: <GCP_PROJECT_ID>
+
+volumes:
+  keda:
     extraVolumes:
       - name: gcp-token
         projected:
