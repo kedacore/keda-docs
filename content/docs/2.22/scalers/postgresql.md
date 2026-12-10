@@ -94,7 +94,7 @@ triggers:
 
 In the example, `postgres-headless` is a placeholder for the headless Service that governs the PostgreSQL StatefulSet; the per-pod names follow the `<pod>.<headless-service>.<namespace>.svc.cluster.local` pattern.
 
-With a single fixed host and no `target_session_attrs`, nothing moves the scaler after a failover: it keeps reading from that host even if the node has been demoted to a read-only replica, so scaling decisions are based on the demoted node's data.
+If `host` points at one specific node, the scaler keeps reading from that node after a failover, even if it was demoted to a read-only replica, so its values are only as current as that replica. In that setup, `target_session_attrs=read-write` only turns those reads into errors.
 
 ### Authentication Parameters
 
