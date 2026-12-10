@@ -83,7 +83,7 @@ triggers:
   metadata:
     userName: "kedaUser"
     passwordFromEnv: PG_PASSWORD
-    host: postgres-0.namespace,postgres-1.namespace
+    host: postgres-0.postgres-headless.namespace.svc.cluster.local,postgres-1.postgres-headless.namespace.svc.cluster.local
     port: "5432"
     dbName: test_db_name
     sslmode: disable
@@ -91,6 +91,8 @@ triggers:
     query: "SELECT ceil(COUNT(*)::decimal / 16) FROM task_instance WHERE state='running' OR state='queued';"
     targetQueryValue: "2.2"
 ```
+
+In the example, `postgres-headless` is a placeholder for the headless Service that governs the PostgreSQL StatefulSet; the per-pod names follow the `<pod>.<headless-service>.<namespace>.svc.cluster.local` pattern.
 
 With a single fixed host and no `target_session_attrs`, nothing moves the scaler after a failover: it keeps reading from that host even if the node has been demoted to a read-only replica, so scaling decisions are based on the demoted node's data.
 
