@@ -25,6 +25,7 @@ gcpSecretManager:                                     # Optional.
 ```
 
 ### Steps to create the IAM Service Account Kubernetes secret
+
 - Create a new GCP IAM service account. In case you would like to use an existing service account, you can skip this step.
 
   ```shell

@@ -32,7 +32,7 @@ This is standard KEDA/HPA behavior: the metric requiring the highest replica cou
 
 The desired replica count for a single metric follows the standard HPA formula:
 
-```
+```text
 desiredReplicas = ceil(currentMetricValue / targetValue)
 ```
 

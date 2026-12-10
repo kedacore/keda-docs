@@ -16,9 +16,9 @@ However, maintainers can decide to extend this by testing more minor versions ba
 
 As a reference, this compatibility matrix shows the Kubernetes versions tested for each KEDA version:
 
-| KEDA  | Kubernetes    |
-| ----- | ------------- |
-| v2.22 | TBD           |
+| KEDA | Kubernetes |
+| --- | --- |
+| v2.22 | TBD |
 | v2.21 | v1.34 - v1.36 |
 | v2.20 | v1.33 - v1.35 |
 | v2.19 | v1.32 - v1.34 |
@@ -31,19 +31,19 @@ As a reference, this compatibility matrix shows the Kubernetes versions tested f
 | v2.12 | v1.26 - v1.28 |
 | v2.11 | v1.25 - v1.27 |
 | v2.10 | v1.24 - v1.26 |
-| v2.9  | v1.23 - v1.25 |
-| v2.8  | v1.17 - v1.25 |
-| v2.7  | v1.17 - v1.25 |
+| v2.9 | v1.23 - v1.25 |
+| v2.8 | v1.17 - v1.25 |
+| v2.7 | v1.17 - v1.25 |
 
 ### Cluster Capacity
 
 The KEDA runtime require the following resources in a production-ready setup:
 
-| Deployment         | CPU                     | Memory                        |
-| ------------------ | ----------------------- | ----------------------------- |
+| Deployment | CPU | Memory |
+| --- | --- | --- |
 | Admission Webhooks | Limit: 1, Request: 100m | Limit: 1000Mi, Request: 100Mi |
-| Metrics Server     | Limit: 1, Request: 100m | Limit: 1000Mi, Request: 100Mi |
-| Operator           | Limit: 1, Request: 100m | Limit: 1000Mi, Request: 100Mi |
+| Metrics Server | Limit: 1, Request: 100m | Limit: 1000Mi, Request: 100Mi |
+| Operator | Limit: 1, Request: 100m | Limit: 1000Mi, Request: 100Mi |
 
 These are used by default when deploying through YAML.
 
@@ -55,10 +55,10 @@ KEDA requires to be accessible inside the cluster to be able to autoscale.
 
 Here is an overview of the required ports that need to be accessible for KEDA to work:
 
-| Port   | Why?                                         | Remarks                                                                                                                                                   |
-| ------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `443`  | Used by Kubernetes API server to get metrics | Required for all platforms because it uses Control Plane &#8594; port 443 on the Service IP range communication. This is not applicable for Google Cloud. |
-| `6443` | Used by Kubernetes API server to get metrics | Only required for Google Cloud because it uses Control Plane &#8594; port 6443 on the Pod IP range for communication                                      |
+| Port | Why? | Remarks |
+| --- | --- | --- |
+| `443` | Used by Kubernetes API server to get metrics | Required for all platforms because it uses Control Plane &#8594; port 443 on the Service IP range communication. This is not applicable for Google Cloud. |
+| `6443` | Used by Kubernetes API server to get metrics | Only required for Google Cloud because it uses Control Plane &#8594; port 6443 on the Pod IP range for communication |
 
 ## High Availability
 
@@ -66,10 +66,10 @@ KEDA does not provide full support for high-availability due to upstream limitat
 
 Here is an overview of all KEDA deployments and the HA notes:
 
-| Deployment     | Support Replicas | Note                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Metrics Server | 1                | You can run multiple replicas of our metrics sever, and it is recommended to add the `--enable-aggregator-routing=true` CLI flag to the kube-apiserver so that requests sent to our metrics servers are load balanced. However, [you can only run one active metric server in a Kubernetes cluster serving external.metrics.k8s.io](https://github.com/kubernetes-sigs/custom-metrics-apiserver/issues/70) which has to be the KEDA metric server. |
-| Operator       | 2                | While you can run multiple replicas of our operator, only one operator instance will be active. The rest will be standing by, which may reduce downtime during a failure. Multiple replicas will not improve the performance of KEDA, it could only reduce a downtime during a failover.                                                                                                                                                           |
+| Deployment | Support Replicas | Note |
+| --- | --- | --- |
+| Metrics Server | 1 | You can run multiple replicas of our metrics sever, and it is recommended to add the `--enable-aggregator-routing=true` CLI flag to the kube-apiserver so that requests sent to our metrics servers are load balanced. However, [you can only run one active metric server in a Kubernetes cluster serving external.metrics.k8s.io](https://github.com/kubernetes-sigs/custom-metrics-apiserver/issues/70) which has to be the KEDA metric server. |
+| Operator | 2 | While you can run multiple replicas of our operator, only one operator instance will be active. The rest will be standing by, which may reduce downtime during a failure. Multiple replicas will not improve the performance of KEDA, it could only reduce a downtime during a failover. |
 
 ## HTTP Timeouts
 
@@ -84,7 +84,7 @@ You can override this default by setting the `KEDA_HTTP_DEFAULT_TIMEOUT` environ
 The KEDA operator provides these command-line flags for tuning the shared HTTP connection pools:
 
 | Operator Flag | Default Value | Description |
-| ------------- | ------------- | ----------- |
+| --- | --- | --- |
 | `http-max-idle-conns` | `0` | Maximum number of idle HTTP connections across all hosts. Zero means no limit. |
 | `http-max-idle-conns-per-host` | `1000` | Maximum number of idle HTTP connections retained per host. Must be greater than zero. |
 | `http-idle-conn-timeout` | `90s` | Maximum time an idle HTTP connection remains in the pool. Must be greater than zero. |
@@ -185,11 +185,11 @@ Allowed values are the names of the cipher suites returned by the Go `crypto/tls
 
 The Kubernetes client config used within KEDA Operator and KEDA Metrics Adapter can be adjusted by passing the following command-line flags to the binary:
 
-| Adapter Flag        | Client Config Setting  | Default Value | Description                                                                                                                                                   |
-| ------------------- | ---------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| kube-api-qps        | cfg.QPS                | 20.0          | Set the QPS rate for throttling requests sent to the apiserver                                                                                                |
-| kube-api-burst      | cfg.Burst              | 30            | Set the burst for throttling requests sent to the apiserver                                                                                                   |
-| disable-compression | cfg.DisableCompression | true          | Disable compression for response in k8s restAPI in client-go, see [this Kubernetes issue](https://github.com/kubernetes/kubernetes/issues/112296) for details |
+| Adapter Flag | Client Config Setting | Default Value | Description |
+| --- | --- | --- | --- |
+| kube-api-qps | cfg.QPS | 20.0 | Set the QPS rate for throttling requests sent to the apiserver |
+| kube-api-burst | cfg.Burst | 30 | Set the burst for throttling requests sent to the apiserver |
+| disable-compression | cfg.DisableCompression | true | Disable compression for response in k8s restAPI in client-go, see [this Kubernetes issue](https://github.com/kubernetes/kubernetes/issues/112296) for details |
 
 ## Kubernetes API Timeout
 
@@ -210,9 +210,9 @@ This setting is useful when a temporary Kubernetes API server or network outage 
 
 KEDA can add high-cardinality labels to scaler HTTP request duration and external scaler gRPC client metrics. These labels are disabled by default and can be enabled on the KEDA Operator by passing the following command-line flag:
 
-| Deployment    | Flag                                   | Default Value | Description                                                                                                                                           |
-| ------------- | -------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| KEDA Operator | enable-high-cardinality-metrics-labels | false         | Adds `namespace`, `scaled_resource`, `trigger_name`, and `metric_name` labels to scaler HTTP request duration and external scaler gRPC client metrics. |
+| Deployment | Flag | Default Value | Description |
+| --- | --- | --- | --- |
+| KEDA Operator | enable-high-cardinality-metrics-labels | false | Adds `namespace`, `scaled_resource`, `trigger_name`, and `metric_name` labels to scaler HTTP request duration and external scaler gRPC client metrics. |
 
 When this flag is disabled, these metrics are still emitted with low-cardinality labels such as `scaler` and, for HTTP request duration, `status_code`. The scaler HTTP request counters keep their existing labels, and internal Metrics Service gRPC metrics are not controlled by this flag.
 
@@ -220,10 +220,10 @@ When this flag is disabled, these metrics are still emitted with low-cardinality
 
 The gRPC Metrics Service is part of the KEDA Operator deployment and serves scaling events and metrics from the scalers over gRPC to the Metrics API Service, that in turn serves them to the Kubernetes API Server. The gRPC Metrics Service config used by the KEDA Metrics Adapter to connect to the KEDA Operator can be adjusted by passing the following command-line flags to the Adapter binary:
 
-| Adapter Flag                   | Default Value                             | Description                                                                                                                                                                                                                                                                                               |
-| ------------------------------ | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| metrics-service-address        | keda-operator.keda.svc.cluster.local:9666 | The address of the gRPC Metrics Service Server                                                                                                                                                                                                                                                            |
-| metrics-service-grpc-authority | ""                                        | Host Authority override for the Metrics Service if the Host Authority is not the same as the address used for the gRPC Metrics Service Server. This is required for mutual TLS when the identity of the adapter server as presented in its TLS certificate is not the same as the metrics-service-address |
+| Adapter Flag | Default Value | Description |
+| --- | --- | --- |
+| metrics-service-address | keda-operator.keda.svc.cluster.local:9666 | The address of the gRPC Metrics Service Server |
+| metrics-service-grpc-authority | "" | Host Authority override for the Metrics Service if the Host Authority is not the same as the address used for the gRPC Metrics Service Server. This is required for mutual TLS when the identity of the adapter server as presented in its TLS certificate is not the same as the metrics-service-address |
 
 ## Configure `MaxConcurrentReconciles` for Controllers
 
@@ -238,10 +238,10 @@ KEDA Metrics Server exposes property for specifying `MaxConcurrentReconciles` fo
 
 To modify this properties you can set environment variables on both KEDA Operator and Metrics Server Deployments:
 
-| Environment variable name             | Deployment | Default Value | Affected reconciler    |
-| ------------------------------------- | ---------- | ------------- | ---------------------- |
-| KEDA_SCALEDOBJECT_CTRL_MAX_RECONCILES | Operator   | 5             | ScaledObjectReconciler |
-| KEDA_SCALEDJOB_CTRL_MAX_RECONCILES    | Operator   | 1             | ScaledJobReconciler    |
+| Environment variable name | Deployment | Default Value | Affected reconciler |
+| --- | --- | --- | --- |
+| KEDA_SCALEDOBJECT_CTRL_MAX_RECONCILES | Operator | 5 | ScaledObjectReconciler |
+| KEDA_SCALEDJOB_CTRL_MAX_RECONCILES | Operator | 1 | ScaledJobReconciler |
 
 ## Configure Leader Election
 
@@ -253,11 +253,11 @@ Like reconciliation, KEDA Operator also uses the [controller-runtime project](ht
 
 To specify values other than their defaults, you can set the following environment variables:
 
-| Environment variable name                    | Deployment     | Default Value | Manager Property |
-| -------------------------------------------- | -------------- | ------------- | ---------------- |
-| KEDA_OPERATOR_LEADER_ELECTION_LEASE_DURATION | Operator       | 15s           | LeaseDuration    |
-| KEDA_OPERATOR_LEADER_ELECTION_RENEW_DEADLINE | Operator       | 10s           | RenewDeadline    |
-| KEDA_OPERATOR_LEADER_ELECTION_RETRY_PERIOD   | Operator       | 2s            | RetryPeriod      |
+| Environment variable name | Deployment | Default Value | Manager Property |
+| --- | --- | --- | --- |
+| KEDA_OPERATOR_LEADER_ELECTION_LEASE_DURATION | Operator | 15s | LeaseDuration |
+| KEDA_OPERATOR_LEADER_ELECTION_RENEW_DEADLINE | Operator | 10s | RenewDeadline |
+| KEDA_OPERATOR_LEADER_ELECTION_RETRY_PERIOD | Operator | 2s | RetryPeriod |
 
 ## Restrict the Namespaces KEDA is Watching
 
@@ -354,14 +354,13 @@ As KEDA supports scaling any workload inside the cluster, there is a non restric
     - get
 ```
 
-However, this might lead to security risk (especially in production environment) since it will grant permission to read `secrets` from all namespaces as well as any workload type accross all the cluster.
+However, this might lead to security risk (especially in production environment) since it will grant permission to read `secrets` from all namespaces as well as any workload type across all the cluster.
 
 To limit this permissions, you can review and adapt the RBAC generated by KEDA based on your necessities to only grant those permissions that you intentionally want to grant.
 
 > Note: If you are using KEDA's helm chart, you can totally disable Custom Resources via `rbac.enabledCustomScaledRefKinds` or limit the current `*` setting only your needed resources via `rbac.scaledRefKinds`.
 
 > It is always recommended to review the final generated role for KEDA components to ensure no broad permissions are assigned if the Helm template was customized. To quickly verify typical cases like blocked access to secrets, any tool used to analyze K8s RBAC can be used (e.g. https://github.com/aquasecurity/kubectl-who-can).
-
 
 ## Harden Service Account Authentication and Vault Destinations
 

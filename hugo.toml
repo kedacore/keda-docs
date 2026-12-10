@@ -691,6 +691,10 @@ url = "https://www.teamleader.eu"
 logo = "teamleader.png"
 
 [[params.users]]
+url = "https://todea.co.kr/"
+logo = "todea.svg"
+
+[[params.users]]
 url = "https://www.unitary.ai/"
 logo = "unitary.png"
 

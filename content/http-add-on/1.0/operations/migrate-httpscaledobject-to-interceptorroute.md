@@ -5,6 +5,11 @@ description = "How to migrate existing HTTPScaledObject resources to the Interce
 
 This guide shows you how to migrate existing `HTTPScaledObject` (v1alpha1) resources to the `InterceptorRoute` (v1beta1) API.
 
+> **Warning:** The `HTTPScaledObject` API is removed in v1.0. Migrate all `HTTPScaledObject` resources while running v0.14.0 to v0.16.x, before you upgrade to v1.0.
+> Upgrading the Helm chart removes the `HTTPScaledObject` CRD, which deletes all `HTTPScaledObject` resources and the `ScaledObject`s they own, and your applications stop scaling.
+> The Helm chart refuses to install or upgrade while `HTTPScaledObject` resources exist in the cluster.
+> To keep the `ScaledObject`s when you delete an `HTTPScaledObject`, add the orphan annotation as described [below](#apply-the-migration-without-downtime).
+
 ## Prerequisites
 
 - KEDA HTTP Add-on v0.14.0 or later deployed on the cluster
@@ -222,38 +227,38 @@ NAMESPACE=default
 
 ### HTTPScaledObject → InterceptorRoute
 
-| HTTPScaledObject field                            | InterceptorRoute field                                  |
-| ------------------------------------------------- | ------------------------------------------------------- |
-| `spec.hosts`                                      | `spec.rules[].hosts`                                    |
-| `spec.pathPrefixes`                               | `spec.rules[].paths[].value`                            |
-| `spec.headers`                                    | `spec.rules[].headers`                                  |
-| `spec.scaleTargetRef.service`                     | `spec.target.service`                                   |
-| `spec.scaleTargetRef.port`                        | `spec.target.port`                                      |
-| `spec.scaleTargetRef.portName`                    | `spec.target.portName`                                  |
-| `spec.coldStartTimeoutFailoverRef.service`        | `spec.coldStart.fallback.service.name`                  |
-| `spec.coldStartTimeoutFailoverRef.port`           | `spec.coldStart.fallback.service.port`                  |
-| `spec.coldStartTimeoutFailoverRef.portName`       | `spec.coldStart.fallback.service.portName`              |
+| HTTPScaledObject field | InterceptorRoute field |
+| --- | --- |
+| `spec.hosts` | `spec.rules[].hosts` |
+| `spec.pathPrefixes` | `spec.rules[].paths[].value` |
+| `spec.headers` | `spec.rules[].headers` |
+| `spec.scaleTargetRef.service` | `spec.target.service` |
+| `spec.scaleTargetRef.port` | `spec.target.port` |
+| `spec.scaleTargetRef.portName` | `spec.target.portName` |
+| `spec.coldStartTimeoutFailoverRef.service` | `spec.coldStart.fallback.service.name` |
+| `spec.coldStartTimeoutFailoverRef.port` | `spec.coldStart.fallback.service.port` |
+| `spec.coldStartTimeoutFailoverRef.portName` | `spec.coldStart.fallback.service.portName` |
 | `spec.coldStartTimeoutFailoverRef.timeoutSeconds` | `spec.timeouts.readiness` (as `Duration`, e.g. `"30s"`) |
-| `spec.scalingMetric.concurrency.targetValue`      | `spec.scalingMetric.concurrency.targetValue`            |
-| `spec.scalingMetric.requestRate.targetValue`      | `spec.scalingMetric.requestRate.targetValue`            |
-| `spec.scalingMetric.requestRate.window`           | `spec.scalingMetric.requestRate.window`                 |
-| `spec.scalingMetric.requestRate.granularity`      | `spec.scalingMetric.requestRate.granularity`            |
-| `spec.targetPendingRequests`                      | `spec.scalingMetric`                                    |
-| `spec.timeouts.conditionWait`                     | `spec.timeouts.readiness`                               |
-| `spec.timeouts.responseHeader`                    | `spec.timeouts.responseHeader`                          |
-| _(new)_                                           | `spec.timeouts.request`                                 |
+| `spec.scalingMetric.concurrency.targetValue` | `spec.scalingMetric.concurrency.targetValue` |
+| `spec.scalingMetric.requestRate.targetValue` | `spec.scalingMetric.requestRate.targetValue` |
+| `spec.scalingMetric.requestRate.window` | `spec.scalingMetric.requestRate.window` |
+| `spec.scalingMetric.requestRate.granularity` | `spec.scalingMetric.requestRate.granularity` |
+| `spec.targetPendingRequests` | `spec.scalingMetric` |
+| `spec.timeouts.conditionWait` | `spec.timeouts.readiness` |
+| `spec.timeouts.responseHeader` | `spec.timeouts.responseHeader` |
+| _(new)_ | `spec.timeouts.request` |
 
 ### HTTPScaledObject → ScaledObject
 
-| HTTPScaledObject field           | ScaledObject field               |
-| -------------------------------- | -------------------------------- |
-| `spec.scaleTargetRef.name`       | `spec.scaleTargetRef.name`       |
+| HTTPScaledObject field | ScaledObject field |
+| --- | --- |
+| `spec.scaleTargetRef.name` | `spec.scaleTargetRef.name` |
 | `spec.scaleTargetRef.apiVersion` | `spec.scaleTargetRef.apiVersion` |
-| `spec.scaleTargetRef.kind`       | `spec.scaleTargetRef.kind`       |
-| `spec.replicas.min`              | `spec.minReplicaCount`           |
-| `spec.replicas.max`              | `spec.maxReplicaCount`           |
-| `spec.scaledownPeriod`           | `spec.cooldownPeriod`            |
-| `spec.initialCooldownPeriod`     | `spec.initialCooldownPeriod`     |
+| `spec.scaleTargetRef.kind` | `spec.scaleTargetRef.kind` |
+| `spec.replicas.min` | `spec.minReplicaCount` |
+| `spec.replicas.max` | `spec.maxReplicaCount` |
+| `spec.scaledownPeriod` | `spec.cooldownPeriod` |
+| `spec.initialCooldownPeriod` | `spec.initialCooldownPeriod` |
 
 ## What's Next
 

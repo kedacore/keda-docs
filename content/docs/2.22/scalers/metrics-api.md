@@ -35,11 +35,11 @@ triggers:
   targeted by the service, not the service port.
 - `format` - One of the following formats: `json`, `xml`, `yaml`, `prometheus`. (Default: `json`, Optional)
 - `valueLocation` - The location of the metric value in the response payload. The value is format specific.
-  * `json` - [GJSON path notation](https://github.com/tidwall/gjson#path-syntax) to refer to the field in the payload containing the metric value.
-  * `yaml`, `xml`, `prometheus` - implemented as dot-separated path algorithm for value parsing.
-    * `{foo: {bar: 42}}` - `foo.bar` will return 42
-    * `{foo: [{bar: 42}]}` - `foo.0.bar` will return 42
-    * same syntax is used for `yaml`, `xml` and `prometheus` formats.
+  - `json` - [GJSON path notation](https://github.com/tidwall/gjson#path-syntax) to refer to the field in the payload containing the metric value.
+  - `yaml`, `xml`, `prometheus` - implemented as dot-separated path algorithm for value parsing.
+    - `{foo: {bar: 42}}` - `foo.bar` will return 42
+    - `{foo: [{bar: 42}]}` - `foo.0.bar` will return 42
+    - same syntax is used for `yaml`, `xml` and `prometheus` formats.
 
 - `targetValue` - Target value to scale on. When the metric provided by the API is equal or higher to this value, KEDA will start scaling out. When the metric is 0 or less, KEDA will scale down to 0. (This value can be a float)
 - `activationTargetValue` - Target value for activating the scaler. Learn more about activation [here](./../concepts/scaling-deployments.md#activating-and-scaling-thresholds).(Default: `0`, Optional, This value can be a float)
@@ -47,12 +47,15 @@ triggers:
 - `timeout` - Timeout for this specific trigger. Can be given as a number (in milliseconds) or in a human-readable format like "30s". This value will override the value defined in KEDA_HTTP_DEFAULT_TIMEOUT. (Optional)
 - `aggregateFromKubeServiceEndpoints` - Whether to treat `url` as a kubernetes service and scrape/aggregate metrics for all of this service's endpoints. (Values: `true`, `false`, Default: `false`, Optional)
 - `aggregationType` - How to aggregate metrics when `aggregateFromKubeServiceEndpoints` is set to `true`, ignored otherwise. (Values: `average`, `sum`, `max`, `min`, Default: `average`, Optional)
+- `zeroOnNoReadyEndpoints` - Return a metric value of `0` instead of an error when the target Service has no ready endpoints, including when all endpoints are not ready. (Values: `true`, `false`, Default: `false`, Optional, Requires `aggregateFromKubeServiceEndpoints: "true"`)
 
 ### Note on aggregation from kubernetes service
 
 when setting `aggregateFromKubeServiceEndpoints: true` in metadata, Metrics API Scaler is able to compute basic `average`, `sum`, `min` or `max` aggregation asked by `aggregationType` metadata from all endpoint targets of a kubernetes API service, which is a handy feature in an environment where one didn't set up a metric aggregator/scraping stack (i.e prometheus), or simply doesn't want to use their monitoring stack to fetch and serve metrics from customers workload in their own kubernetes clusters, and leave the metrics API's responsibility up to the customer
 
 This specific behavior comes from the fact that querying a kubernetes service directly (= setting `aggregateFromKubeServiceEndpoints: false`) would return the metric from a single replica randomly, depending on the load-balancing configuration for the service, and lead to inconsistent HPA average metric computation and eventually to scaling issues as metrics from all replicas won't be taken into account
+
+For workloads that can scale to zero, `zeroOnNoReadyEndpoints: "true"` treats the absence of ready endpoints as a metric value of `0`. Errors querying Kubernetes or fetching metrics from all available endpoints still produce an error; aggregation of successful responses is unchanged.
 
 Here is an example of a ScaledObject using `aggregateFromKubeServiceEndpoints`:
 
@@ -76,6 +79,7 @@ spec:
         valueLocation: "components.worker.tasks"
         aggregateFromKubeServiceEndpoints: "true"
         aggregationType: "sum"
+        zeroOnNoReadyEndpoints: "true"
 ```
 
 ### Authentication Parameters
@@ -95,23 +99,27 @@ authentication, and Bearer authentication.
 You can use `TriggerAuthentication` CRD to configure the authentication. Specify `authMode` and other trigger parameters along with secret credentials in `TriggerAuthentication` as mentioned below. Multiple authentication methods can be used simultaneously by providing a comma-separated list in the `authMode` parameter, for example `authMode: "apiKey,tls"` enables both API key and TLS certificate authentication in a single request.
 
 **API Key based authentication:**
+
 - `authMode`: It must be set to `apiKey` in case of API key Authentication. Specify this in trigger configuration.
 - `method` - This specifies the possible methods API Key based authentication supports. Possible values are `header` and `query`. `header` is the default method. Specify this in trigger configuration.
 - `keyParamName` - This is either header key or query param used for passing apikey. Default header is `X-API-KEY` and default query param is `api_key`. Specify this in trigger configuration. If your implementation has different key, please specify it here.
 - `apiKey` - API Key needed for authentication.
 
 **Basic authentication:**
+
 - `authMode` - It must be set to `basic` in case of Basic Authentication. Specify this in trigger configuration.
 - `username` - Provide the username to be used for basic authentication.
 - `password` - Provide the password to be used for authentication. (Optional)
 
 **TLS authentication:**
+
 - `authMode` - It must be set to `tls` in case of TLS Authentication. Specify this in trigger configuration.
 - `ca` - Certificate authority file for TLS client authentication.
 - `cert` - Certificate for client authentication.
 - `key` - Key for client authentication. (Optional)
 
 **Bearer authentication:**
+
 - `authMode` - It must be set to `bearer` in case of Bearer Authentication. Specify this in trigger configuration.
 - `token` - Token that should be placed in the `Authorization` header. The header will be `Authorization: Bearer {token}`.
 
@@ -143,6 +151,7 @@ When checking current metric Metrics API scaler sends GET request to provided `u
 to access the value in response's payload.
 
 The above example expects that the API endpoint will return response similar to this one:
+
 ```json
 {
   "components": {
@@ -155,6 +164,7 @@ The above example expects that the API endpoint will return response similar to 
   ...
 }
 ```
+
 Assuming such response, Metrics API trigger will figure out that current metric value is 12.
 
 > 💡 **NOTE:**The value of the metric can either be an integral unquoted json number type (e.g. 123). Or a quantity (e.g. "123", "1.23", "10Mi").
@@ -296,7 +306,6 @@ spec:
       authenticationRef:
         name: keda-metric-api-creds
 ```
-
 
 Here is an example of a metric scaler with TLS Authentication, define the `Secret` and `TriggerAuthentication` as follows
 

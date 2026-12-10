@@ -38,9 +38,7 @@ Finally, a user inserts a query that returns the desired value.
 - `targetQueryValue` - A threshold that is used as `targetValue` or `targetAverageValue` (depending on the trigger metric type) in HPA. (This value can be a float)
 - `activationTargetQueryValue` - Target value for activating the scaler. Learn more about activation [here](./../concepts/scaling-deployments.md#activating-and-scaling-thresholds).(Default: `0`, Optional, This value can be a float)
 
-
 > Note that the query must return a single numeric value (integers and floats are both supported). If the query has a possibility of returning `null`, a default value can be set using the `COALESCE` function. For example, `SELECT COALESCE(column_name, 0) FROM table_name;`. See [PostgreSQL documentation](https://www.postgresql.org/docs/current/functions-conditional.html#FUNCTIONS-COALESCE-NVL-IFNULL) for more information on the `COALESCE` function.
-
 
 This is an example of using a full connection string with `AIRFLOW_CONN_AIRFLOW_DB` set as `postgresql://test@localhost`:
 
@@ -75,11 +73,11 @@ triggers:
 
 You can authenticate by using a password, or store the password within the connectionString, or leverage Azure Access Token authentication to connect to a Azure Postgres Flexible Server.
 
-**Connection String Authentication:**
+#### Connection String Authentication
 
 - `connection` - Connection string for PostgreSQL database.
 
-**Password Authentication:**
+#### Password Authentication
 
 - `host` - Service URL to PostgreSQL. Note that you should use a fully qualified URL (including the namespace) as KEDA will need to contact PostgreSQL from a different namespace.
 - `userName` - Username for PostgreSQL user.
@@ -88,7 +86,7 @@ You can authenticate by using a password, or store the password within the conne
 - `dbName` - PostgreSQL Database name.
 - `sslmode` - SSL policy for communicating with database.
 
-#### Example
+##### Example
 
 ```yaml
 apiVersion: keda.sh/v1alpha1
@@ -109,30 +107,30 @@ spec:
         targetQueryValue: 1
 ```
 
-**Azure Access Token authentication:**
+#### Azure Access Token authentication
 
-#### Prerequisites:
+##### Prerequisites
+
 - The UAMI should be able to access the Azure Postgres Flexible Server, [refer to this link for more info](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/how-to-connect-with-managed-identity#create-an-azure-database-for-postgresql-flexible-server-user-for-your-managed-identity).
 - The UAMI should be granted access to the table mentioned in the query performed by KEDA.  
-This can be achieved by:
+  This can be achieved by:
   - creating a group role to allow access to the particular schema where the table queried by KEDA is persisted, and then assign the newly created Postgres user identity from previous step to this group role.
   - granting permission on the table queried by KEDA to the newly created Postgres user from previous step, via a query that looks like  
-  `GRANT ALL ON <TABLE_REF> TO "<AZURE_UAMI_NAME>";`.
+    `GRANT ALL ON <TABLE_REF> TO "<AZURE_UAMI_NAME>";`.
 
 Next, a user can specify individual arguments (host, userName, password, etc.), and the scaler will form a connection string internally. An access token, which will act as a password, will be retrieved each time KEDA performs its process.
-  - `host` - FQDN of the Azure Postgres Flexible Server.
-  - `userName` - Name of the UAMI Azure identity (`<AZURE_UAMI_NAME>`).
-  - `port` - Postgresql port (the default value is `"5432"`, please have a look at the `Remarks` down below).
-  - `dbName` - Postgresql Database name.
-  - `sslmode` - SSL policy for communicating with database (the value should be `require`).
 
+- `host` - FQDN of the Azure Postgres Flexible Server.
+- `userName` - Name of the UAMI Azure identity (`<AZURE_UAMI_NAME>`).
+- `port` - Postgresql port (the default value is `"5432"`, please have a look at the `Remarks` down below).
+- `dbName` - Postgresql Database name.
+- `sslmode` - SSL policy for communicating with database (the value should be `require`).
 
-#### Remarks
+##### Remarks
 
 - While the Azure Postgres Flexible Server resource provides a [`PGBouncer`](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-pgbouncer) feature which opens a port `6432` to interact with the server, this access token authentication's feature was not working properly while using the `PGBouncer` port, but it worked without issues while using the default server's port. Therefore, KEDA should use the Postgres server's default port, but the other applications (i.e. Airflow, ...) deployed on the same Kubernetes cluster can use the `PGBouncer` port.
 
-
-#### Example
+##### Example
 
 ```yaml
 apiVersion: keda.sh/v1alpha1
