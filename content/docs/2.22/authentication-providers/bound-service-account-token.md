@@ -48,6 +48,8 @@ For externally managed RBAC, the low-level `KEDA_SERVICE_ACCOUNT_TOKEN_AUDIENCES
 
 Minting entries also approve their audiences for Vault file tokens. They are not per-scaler or per-destination isolation; see the [global audience policy](../../operate/security/#approved-audiences-and-token-minting).
 
+[Cloud workload service account authentication](../../concepts/workload-service-accounts/) (`podIdentity.provider: gcp-workload-service-account`) does not use `serviceAccountTokenCreationRoles` or `KEDA_SERVICE_ACCOUNT_TOKEN_AUDIENCES`. It uses a separate configuration (`permissions.operator.restrict.cloudWorkloadIdentityTokenCreationRoles` and `KEDA_CLOUD_WORKLOAD_IDENTITY_AUDIENCES`): a cloud approval never authorizes generic `boundServiceAccountToken` or Vault minting, and vice versa. This isolation holds only if the two configurations do not overlap. If the same service account is also mapped to a cloud federation audience in `serviceAccountTokenCreationRoles` or `KEDA_SERVICE_ACCOUNT_TOKEN_AUDIENCES`, generic `boundServiceAccountToken` can mint and export that assertion. Keep separate service accounts for generic BSAT and cloud workload identity federation, and never map a cloud federation audience in the generic settings.
+
 ## Receiver requirements
 
 Minting a token with a custom audience is only half of the configuration. The receiver must verify that audience.
