@@ -23,7 +23,7 @@
     "bulma": "1.0.4",
     "hugo-extended": "0.165.0",
     "markdownlint-cli2": "0.24.2",
-    "netlify-cli": "27.5.2",
+    "netlify-cli": "27.23.0",
     "prettier": "3.10.1",
     "sass-embedded": "1.104.0"
   }
