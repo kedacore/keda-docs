@@ -87,7 +87,6 @@ You can authenticate by using a password, storing the password within the connec
 - `port` - PostgreSQL port.
 - `dbName` - PostgreSQL Database name.
 - `sslmode` - SSL policy for communicating with database.
-- `sslrootcert` - (Optional) Path to a file in the KEDA operator container with the CA certificates used to verify the server certificate when `sslmode` is `verify-ca` or `verify-full`.
 
 #### Example
 
@@ -216,10 +215,9 @@ The trigger fails if none of these is set.
 - `dbName` - PostgreSQL Database name.
 - `sslmode` - SSL policy for communicating with database. Must be `verify-full`.
 - `awsRegion` - AWS Region of the database, used to sign the token.
-- `ca` - (Optional, mutex with `sslrootcert`) PEM-encoded CA certificates used to verify the server certificate, typically the [RDS CA bundle](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html#UsingWithRDS.SSL.CertificatesAllRegions) stored in a Secret. Only available in `TriggerAuthentication`.
-- `sslrootcert` - (Optional, mutex with `ca`, default: `/etc/keda/certs/rds-global-bundle.pem`) Path to a file in the KEDA operator container with the CA certificates used to verify the server certificate.
+- `ca` - (Optional) PEM-encoded CA certificates to trust in addition to the [CAs trusted by the KEDA operator](../../operate/security/#register-your-own-ca-in-keda-operator-trusted-store), typically the [RDS CA bundle](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html#UsingWithRDS.SSL.CertificatesAllRegions) stored in a Secret. Only available in `TriggerAuthentication`.
 
-If neither `ca` nor `sslrootcert` is set, the CA bundle has to be mounted into the KEDA operator container at `/etc/keda/certs/rds-global-bundle.pem`. The trigger fails if no CA bundle is found; KEDA does not fall back to the system certificates.
+RDS server certificates are signed by the Amazon RDS certificate authorities, which aren't publicly trusted. KEDA verifies the server certificate against the system CAs and the custom CAs registered in the KEDA operator, so either [register the RDS CA bundle as a custom CA](../../operate/security/#register-your-own-ca-in-keda-operator-trusted-store) or pass it in `ca`.
 
 Neither `connection` or `password` can be used with AWS RDS IAM authentication.
 
@@ -252,6 +250,7 @@ spec:
   podIdentity:
     provider: aws
     roleArn: <KEDA_RDS_ROLE_ARN>
+  # Not needed if the RDS CA bundle is registered as a custom CA in the KEDA operator
   secretTargetRef:
     - parameter: ca
       name: rds-ca-bundle
