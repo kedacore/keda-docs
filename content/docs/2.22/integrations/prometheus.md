@@ -43,7 +43,7 @@ The KEDA Operator exposes Prometheus metrics which can be scraped on port `8080`
 
 By default, `keda_scaler_http_request_duration_seconds` is emitted with low-cardinality labels such as `scaler` and `status_code`. You can add the high-cardinality `namespace`, `scaled_resource`, `trigger_name`, and `metric_name` labels with `--enable-high-cardinality-metrics-labels=true` on the `keda-operator` deployment.
 
-The external scaler gRPC client metrics include the `scaler`, `grpc_service`, `grpc_method`, and `grpc_type` labels. Completed calls also include `grpc_code`. When `--enable-high-cardinality-metrics-labels=true` is configured, they additionally include `namespace`, `scaled_resource`, `trigger_name`, and `metric_name`.
+The external scaler gRPC client metrics include the `scaler`, `grpc_service`, `grpc_method`, and `grpc_type` labels. The completed call counter also includes `grpc_code`. All external scaler gRPC client counters always include `namespace`, `scaled_resource`, `trigger_name`, and `metric_name`. The `keda_grpc_client_handling_seconds` histogram includes these four labels only when `--enable-high-cardinality-metrics-labels=true`.
 
 The message counters follow the upstream Prometheus gRPC middleware semantics: they include unary calls and count attempts, including errors and the final stream receive that returns EOF. For streaming calls, completion and duration are recorded when the stream ends; duration measures the full stream lifetime. The duration histogram uses the default Prometheus buckets (5 milliseconds through 10 seconds, plus the overflow bucket).
 
