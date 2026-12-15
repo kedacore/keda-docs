@@ -182,16 +182,19 @@ Allowed values are the names of the cipher suites returned by the Go `crypto/tls
 
 ## Service CA trust
 
-The gRPC connection between the KEDA Operator and the KEDA Metrics Server uses mutual TLS. Since KEDA v2.21.2, both sides trust only the CA bundle in `ca.crt` from the KEDA certificates directory (by default the `kedaorg-certs` secret). Earlier versions also trusted every CA in the container's system certificate store.
+The gRPC connection between the KEDA Operator and the KEDA Metrics Server uses mutual TLS. Since KEDA v2.21.2, both sides by default trust only the CA bundle in `ca.crt` from the KEDA certificates directory (by default the `kedaorg-certs` secret). Earlier versions also trusted every CA in the container's system certificate store.
 
 If you [use your own TLS certificates](./security#use-your-own-tls-certificates), make sure `ca.crt` contains the CA that issued `tls.crt` before you upgrade.
 
-The previous behavior can be restored with the environment variable `KEDA_SERVICE_TRUST_SYSTEM_CA_POOL`. It has to be set on both the KEDA Operator and the KEDA Metrics Server:
+The previous behavior can be restored with the environment variable `KEDA_SERVICE_TRUST_SYSTEM_CA_POOL`. It has to be set on the containers of both the KEDA Operator and the KEDA Metrics Server:
 
 ```yaml
-- env:
-    KEDA_SERVICE_TRUST_SYSTEM_CA_POOL: "true"
+env:
+  - name: KEDA_SERVICE_TRUST_SYSTEM_CA_POOL
+    value: "true"
 ```
+
+With the Helm chart, put the same entry in the top-level `env` value, which is applied to all KEDA components.
 
 This is not recommended: with it, a certificate issued by any CA in the system store is accepted on this connection. Allowed values are `true` and `false`. If not specified, defaults to `false`.
 

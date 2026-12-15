@@ -148,7 +148,7 @@ Example use case:
 
 All components inspect the folder `/certs` for any certificates inside it. Argument `--cert-dir` can be used to specify another folder to be used as a source for certificates, this argument can be patched in the manifests or using Helm values. Because these certificates are also used for internal communication between KEDA components, the CA is also required to be registered as a trusted CA inside KEDA components.
 
-> ℹ️ Since KEDA v2.21.2, the gRPC connection between the operator and the metrics server trusts only the CA bundle in `ca.crt` from this folder, not the system certificate store. When you provide your own certificates, `ca.crt` has to contain the CA that issued `tls.crt`. See [Service CA trust](./cluster#service-ca-trust).
+> ℹ️ Since KEDA v2.21.2, the gRPC connection between the operator and the metrics server by default trusts only the CA bundle in `ca.crt` from this folder, not the system certificate store. When you provide your own certificates, `ca.crt` has to contain the CA that issued `tls.crt`. See [Service CA trust](./cluster#service-ca-trust).
 
 ## Register your own CA in KEDA Operator Trusted Store
 
