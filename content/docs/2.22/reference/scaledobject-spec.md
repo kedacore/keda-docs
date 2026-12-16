@@ -1,4 +1,3 @@
-
 +++
 title = "ScaledObject specification"
 weight = 3000
@@ -62,15 +61,16 @@ The reference to the resource this ScaledObject is configured for. This is the r
 
 To scale Kubernetes Deployments only `name` need be specified. To scale a different resource such as StatefulSet or Custom Resource (that defines `/scale` subresource), appropriate `apiVersion` (following standard Kubernetes convention, ie. `{api}/{version}`) and `kind` need to be specified.
 
-`envSourceContainerName` is an optional property that specifies the name of container in the target resource, from which KEDA should try to get environment properties holding secrets etc.  If it is not defined, KEDA will try to get environment properties from the first Container, ie. from `.spec.template.spec.containers[0]`.
+`envSourceContainerName` is an optional property that specifies the name of container in the target resource, from which KEDA should try to get environment properties holding secrets etc. If it is not defined, KEDA will try to get environment properties from the first Container, ie. from `.spec.template.spec.containers[0]`.
 
 **Assumptions:** Resource referenced by `name` (and `apiVersion`, `kind`) is in the same namespace as the ScaledObject
 
-
 ## pollingInterval
+
 ```yaml
   pollingInterval: 30  # Optional. Default: 30 seconds
 ```
+
 This is the interval to check each trigger on. By default, KEDA will check each trigger source on every ScaledObject every 30 seconds, unless the interval is not relevant for scaling (see the note below).
 
 When scaling from 0 to 1, the polling interval is controlled by KEDA. For example, if this parameter is set to `60`, KEDA will poll for a metric value every 60 seconds while the number of replicas is 0.
@@ -84,13 +84,14 @@ If you want to respect the polling interval, the feature [`caching metrics`](../
 **Example:** in a queue scenario, KEDA will check the queueLength every `pollingInterval` while the number of replicas is 0, and scale the resource up an down accordingly.
 
 ## cooldownPeriod
+
 ```yaml
   cooldownPeriod:  300 # Optional. Default: 300 seconds
 ```
 
 The period to wait after KEDA first observes that active triggers have become inactive before scaling the resource back to 0, in seconds. By default, it's 300 (5 minutes).
 
-The `cooldownPeriod` only applies after a trigger occurs; when you first create your `Deployment` (or `StatefulSet`/`CustomResource`), KEDA will immediately scale it to `minReplicaCount`.  Additionally, the KEDA `cooldownPeriod` only applies when scaling to 0; scaling from 1 to N replicas is handled by the [Kubernetes Horizontal Pod Autoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/).
+The `cooldownPeriod` only applies after a trigger occurs; when you first create your `Deployment` (or `StatefulSet`/`CustomResource`), KEDA will immediately scale it to `minReplicaCount`. Additionally, the KEDA `cooldownPeriod` only applies when scaling to 0; scaling from 1 to N replicas is handled by the [Kubernetes Horizontal Pod Autoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/).
 
 **Example:** with `cooldownPeriod: 300`, when KEDA observes that active triggers have become inactive, it waits at least 5 minutes before scaling to zero. KEDA evaluates this condition at each `pollingInterval`.
 
@@ -98,23 +99,23 @@ The `cooldownPeriod` only applies after a trigger occurs; when you first create 
 
 KEDA uses `status.lastActiveTime` to enforce cooldown before scaling to zero or `idleReplicaCount`. This field is not a polling heartbeat. During active polling, KEDA refreshes it at most once per half of `cooldownPeriod`. When `minReplicaCount` is greater than zero and `idleReplicaCount` is unset, KEDA skips these periodic timestamp updates because cooldown does not apply. Activation from zero or idle and the transition from active to inactive still record a timestamp. The inactive transition starts a full cooldown, even if periodic timestamp updates were throttled.
 
-Cooldown starts when a poll first observes the active-to-inactive transition. This may be up to one `pollingInterval` after the triggers actually become inactive. For example, with `pollingInterval: 30` and `cooldownPeriod: 10`, the first inactive poll starts cooldown; the next inactive poll, about 30 seconds later, can scale down. With `cooldownPeriod: 0`, scale-down can happen on the first inactive poll. An operator restart or unpause that finds inactive triggers while `Active=True` remains recorded also starts a full cooldown.
+Cooldown starts when a poll first observes the active-to-inactive transition. During normal polling, KEDA observes inactivity on the next poll. If autoscaling is paused, KEDA may not observe inactivity until polling resumes, so the delay can be longer than one `pollingInterval`. For example, with `pollingInterval: 30` and `cooldownPeriod: 10`, the first inactive poll starts cooldown; the next inactive poll, about 30 seconds later, can scale down. With `cooldownPeriod: 0`, scale-down can happen on the first inactive poll. An operator restart or unpause that finds inactive triggers while `Active=True` remains recorded also starts a full cooldown.
 
 If the Active condition is `Unknown` and an activity timestamp exists, the next inactive evaluation also starts a full cooldown. This conservatively preserves cooldown when a reconciliation error resets the condition. An object without an activity timestamp continues to use `initialCooldownPeriod`.
 
 Changing `minReplicaCount` to zero or configuring `idleReplicaCount` while triggers are inactive does not start a new cooldown. KEDA uses the recorded timestamp, so it can scale down immediately if that cooldown has elapsed. If no activity has been recorded, KEDA uses `initialCooldownPeriod` from the ScaledObject's creation time.
 
-
 ## initialCooldownPeriod
+
 ```yaml
    initialCooldownPeriod:  120 # Optional. Default: 0 seconds
 ```
+
 The time to wait from the `ScaledObject`'s creation before scaling to zero or `idleReplicaCount` when `status.lastActiveTime` is unset, in seconds. The default is 0. This setting is independent of `pollingInterval`.
 
 Once KEDA records an activity timestamp, it uses `cooldownPeriod` measured from that timestamp instead. The two periods are not added together, and `initialCooldownPeriod` does not impose a minimum lifetime after activity has been recorded.
 
 **Example:** With `initialCooldownPeriod: 600` and `cooldownPeriod: 300`, a workload with no recorded activity timestamp becomes eligible to scale to zero 600 seconds after the `ScaledObject` was created. If KEDA records the transition from active to inactive 60 seconds after creation, the workload instead becomes eligible 300 seconds after that transition, around 360 seconds after creation. KEDA checks eligibility at each `pollingInterval`.
-
 
 ## idleReplicaCount
 
@@ -132,7 +133,6 @@ If this property is set, KEDA will scale the resource down to this number of rep
 
 **Example:** If there's no activity on triggers the target resource is scaled down to `idleReplicaCount` (0), once there is an activity the target resource is immediately scaled to `minReplicaCount` (10) and then up to `maxReplicaCount` (100) as needed. If there's no activity on triggers the resource is again scaled down to `idleReplicaCount` (0).
 
-
 ## minReplicaCount
 
 ```yaml
@@ -146,10 +146,11 @@ Minimum number of replicas KEDA will scale the resource down to. By default, it'
 ```yaml
   maxReplicaCount: 100 # Optional. Default: 100
 ```
+
 This setting is passed to the HPA definition that KEDA will create for a given resource and holds the maximum number of replicas of the target resource.
 
-
 ## fallback
+
 ```yaml
   fallback:                                          # Optional. Section to specify fallback options
     failureThreshold: 3                              # Mandatory if fallback section is included
@@ -162,11 +163,14 @@ The `fallback` section is optional. It defines a number of replicas to fall back
 Fallback is supported for all triggers of both `Value` and `AverageValue` metric types, except CPU & memory triggers. It's also only supported by `ScaledObjects`, not `ScaledJobs`.
 
 KEDA will keep track of the number of consecutive times each scaler has failed to get metrics from its source. Once that value passes the `failureThreshold`, instead of not propagating a metric to the HPA (the default error behavior), the scaler will, instead, return a normalised metric using the formula for `AverageValue` metrics:
-```
+
+```text
 target metric value * fallback replicas
 ```
+
 For `Value` metrics it's using the formula:
-```
+
+```text
 target metric value * fallback replicas / current ready replicas
 ```
 
@@ -177,26 +181,31 @@ These formulas offset the HPA's calculations and will cause it to scale the depl
 The `behavior` option can be used to configure the final replica count calculation on the target deployment when fallback is used.
 
 #### `static` behavior
+
 When `behavior` is not specified or when `behavior` is given with value `static`, the number of replicas `fallback.replicas` will be used.
 
 **Example:** When my Prometheus instance becomes unavailable 3 times in a row, KEDA changes the HPA metric to scale the deployment to 6 replicas when I have `fallback.replicas` set to 6 with a `behavior` 'static'.
 
 #### `currentReplicas` behavior
+
 When using `behavior` with value `currentReplicas`, the current number of replicas is determined. This value will be used as fallback replicas.
 
 **Example:** When my Prometheus instance becomes unavailable 3 times in a row, KEDA changes the HPA metric to scale the deployment to 6 replicas when the current replicas are 6, with a `behavior` 'currentReplicas'.
 
 #### `currentReplicasIfHigher` behavior
+
 When using `behavior` with value `currentReplicasIfHigher`, the current number of replicas is determined. If the current number of replicas is higher than `fallback.replicas`, this value will be used as fallback replicas. If the current number of replicas is lower, the value of `fallback.replicas` will be used.
 
 **Example:** When my Prometheus instance becomes unavailable 3 times in a row, KEDA changes the HPA metric to scale the deployment to 6 replicas when I have `fallback.replicas` set to 3, but the current replicas are 6, with a `behavior` 'currentReplicasIfHigher'.
 
 #### `currentReplicasIfLower` behavior
+
 When using `behavior` with value `currentReplicasIfLower`, the current number of replicas is determined. If the current number of replicas is lower than `fallback.replicas`, this value will be used as fallback replicas. If the current number of replicas is higher, the value of `fallback.replicas` will be used.
 
 **Example:** When my Prometheus instance becomes unavailable 3 times in a row, KEDA changes the HPA metric to scale the deployment to 3 replicas when I have `fallback.replicas` set to 6, but the current replicas are 3, with a `behavior` 'currentReplicasILower'.
 
 #### `scalingModifiers` behavior
+
 When `behavior` is set to `scalingModifiers`, fallback is evaluated at the individual trigger level rather than for the whole `ScaledObject`. Triggers that exceed `failureThreshold` are passed to the `scalingModifiers.formula` as `nil` so the formula can route around them using the `??` nil-coalescing operator. If the formula evaluates to `nil` (every trigger in the chain has failed and no static literal is provided as the final fallback), `fallback.replicas` is used as the ultimate fallback.
 
 This behavior requires `advanced.scalingModifiers.formula` to be defined. It does not require the trigger order in `triggers` to match the order in the formula; the formula expresses the preference order explicitly via `??`.
@@ -238,9 +247,9 @@ This property specifies whether the target resource (`Deployment`, `StatefulSet`
 Default behavior is to keep the replica count at the same number as it is in the moment of `ScaledObject's` deletion.
 
 For example a `Deployment` with `3 replicas` is created, then `ScaledObject` is created and the `Deployment` is scaled by KEDA to `10 replicas`. Then `ScaledObject` is deleted:
- 1. if `restoreToOriginalReplicaCount = false` (default behavior) then `Deployment` replicas count is `10`
- 2. if `restoreToOriginalReplicaCount = true` then `Deployment` replicas count is set back to `3` (the original value)
 
+1.  if `restoreToOriginalReplicaCount = false` (default behavior) then `Deployment` replicas count is `10`
+2.  if `restoreToOriginalReplicaCount = true` then `Deployment` replicas count is set back to `3` (the original value)
 
 ### horizontalPodAutoscalerConfig
 
@@ -301,12 +310,11 @@ There is one important exception to the activation target for scaling modifiers 
 
 #### scalingModifiers.formula
 
-  `formula` composes metrics together and allows them to be modified/manipulated. It accepts mathematical/conditional statements using [this external project](https://github.com/antonmedv/expr). Complete language definition of `expr` package can be found [here](https://expr.medv.io/docs/Language-Definition). Formula must return a single value (not boolean).
+`formula` composes metrics together and allows them to be modified/manipulated. It accepts mathematical/conditional statements using [this external project](https://github.com/antonmedv/expr). Complete language definition of `expr` package can be found [here](https://expr.medv.io/docs/Language-Definition). Formula must return a single value (not boolean).
 
 By default, when `fallback` is in effect for any trigger, the formula is not evaluated and the standard fallback path applies to the whole `ScaledObject`. Setting `fallback.behavior` to [`scalingModifiers`](#scalingmodifiers-behavior) opts into per-trigger fallback: failed triggers are passed to the formula as `nil`, allowing the formula to route around them using the `??` nil-coalescing operator.
 
 For examples of this feature see section [Scaling Modifiers](../concepts/scaling-deployments.md).
-
 
 ## triggers
 
@@ -318,6 +326,7 @@ For examples of this feature see section [Scaling Modifiers](../concepts/scaling
 > 💡 **NOTE:** You can find all supported triggers [here](../scalers).
 
 Trigger fields:
+
 - **type**: The type of trigger to use. (Mandatory)
 - **metadata**: The configuration parameters that the trigger requires. (Mandatory)
 - **name**: Name for this trigger. This value can be used to easily distinguish this specific trigger and its metrics when consuming [Prometheus metrics](../integrations/prometheus.md). By default, the name is generated from the trigger type. (Optional)

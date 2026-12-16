@@ -2,7 +2,6 @@
 title = "Azure Key Vault secret"
 +++
 
-
 You can pull secrets from Azure Key Vault into the trigger by using the `azureKeyVault` key.
 
 The `secrets` list defines the mapping between the key vault secret and the authentication parameter.

@@ -9,7 +9,7 @@ With the addition of Azure Piplines support in KEDA, it is now possible to autos
 Self-hosted Azure Pipelines agents are the perfect workload for this scaler. By autoscaling the agents you can create a scalable CI/CD environment.
 
 > 💡 The number of concurrent pipelines you can run is limited by your [parallel jobs](https://docs.microsoft.com/en-us/azure/devops/pipelines/agents/agents#parallel-jobs).
-> 
+>
 > KEDA will autoscale to the maximum defined in the ScaledObject and does not limit itself to the parallel jobs count defined for the Azure DevOps organization.
 
 ## What are Azure Pipelines self-hosted agents?
@@ -109,7 +109,7 @@ spec:
   scaleTargetRef:
     name: azdevops-deployment
   minReplicaCount: 1
-  maxReplicaCount: 5 
+  maxReplicaCount: 5
   triggers:
   - type: azure-pipelines
     metadata:
@@ -128,6 +128,7 @@ The default `targetPipelinesQueueLength` is `1`, so there will be one agent for 
 After deploying the agent and the KEDA `ScaledObject` it is time to see the autoscaling in action.
 
 First, check the current pods running in the deployment:
+
 ```sh
 $ kubectl get pods
 NAME                                   READY   STATUS    RESTARTS   AGE
@@ -194,9 +195,9 @@ spec:
   pollingInterval: 30
   successfulJobsHistoryLimit: 5
   failedJobsHistoryLimit: 5
-  maxReplicaCount: 10   
+  maxReplicaCount: 10
   scalingStrategy:
-    strategy: "default"               
+    strategy: "default"
   triggers:
   - type: azure-pipelines
     metadata:
@@ -214,7 +215,6 @@ When you try to do this you will encounter the following error:
 > ##[error]No agent found in pool keda-demo which satisfies the specified demands: Agent.Version -gtVersion 2.163.1
 
 You can, however, use a workaround to register an agent as a placeholder which allows you to queue jobs on an agent pool that has no agents that are online.
-
 
 Make sure you don't execute any cleanup code in your container to unregister the agent when removing it to keep the placeholder agent registered in the agent pool.
 

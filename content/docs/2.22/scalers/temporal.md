@@ -35,7 +35,7 @@ triggers:
 - `endpoint` - This parameter specifies the URL of the Temporal gRPC service. You need to provide the service address in the format `<hostname>:<port>`. (Required)
 - `endpointFromEnv` - Defines the endpoint, similar to the `endpoint` parameter, but the value is read from an environment variable. (Optional)
 - `namespace` - The namespace of the temporal service. (Default:`default`, Optional)
-- `activationTargetQueueSize` - This sets the target value for activating the scaler. More information about activation thresholds can be found  [here](./../concepts/scaling-deployments.md#activating-and-scaling-thresholds). (Default: `0`, Optional)
+- `activationTargetQueueSize` - This sets the target value for activating the scaler. More information about activation thresholds can be found [here](./../concepts/scaling-deployments.md#activating-and-scaling-thresholds). (Default: `0`, Optional)
 - `targetQueueSize` - Target value for queue length passed to the scaler. The scaler will cause the replicas to increase if the queue message count is greater than the target value per active replica. (Default: `5`, Optional)
 - `taskQueue` - This parameter specifies the task queue name. (Required)
 - `queueTypes` - Task Queue type can be configured as `workflow`, `activity`, or both, separated by a comma (,) if multiple types are needed. (Default: `workflow`, Optional)
@@ -50,12 +50,11 @@ triggers:
 - `enableTLS` - Whether to enable TLS when using `apiKey` authentication. Set to `false` only when connecting to a self-hosted Temporal server over plaintext gRPC (no TLS). Has no effect unless `apiKey` authentication is configured. (Default: `true`, Optional)
 
 > 💡 **NOTE:** Activation based on backlog may not be reliable when scaling to zero.
-  This approach fails to account for in-flight tasks or workloads with throughput too low to trigger a backlog.
-  Consequently, scaling to zero could result in undesirable behavior,
-  such as terminating resources and subsequently having to scale back up to handle queued tasks. To address these challenges, consider customizing the cooldownPeriod or scale-down behavior of the Horizontal Pod Autoscaler (HPA).
-  By fine-tuning the configurations, you can prevent premature scaling to zero,
-  ensuring that resources remain available for in-flight tasks or workloads with minimal throughput.
-
+> This approach fails to account for in-flight tasks or workloads with throughput too low to trigger a backlog.
+> Consequently, scaling to zero could result in undesirable behavior,
+> such as terminating resources and subsequently having to scale back up to handle queued tasks. To address these challenges, consider customizing the cooldownPeriod or scale-down behavior of the Horizontal Pod Autoscaler (HPA).
+> By fine-tuning the configurations, you can prevent premature scaling to zero,
+> ensuring that resources remain available for in-flight tasks or workloads with minimal throughput.
 
 **Authentication Parameters:**
 
@@ -193,4 +192,3 @@ The running-workflow-count signal is intentionally an approximation. It should n
 - **Visibility is eventually consistent.** Temporal's visibility store is updated asynchronously by the history service. A workflow that has just started may not appear in `CountWorkflow` results for a few seconds. There is no SLA on this delay; under load or during history-service backpressure it can be significantly longer.
 - **`CountWorkflow` is approximate.** The Temporal Visibility Count API is [documented as returning an approximate count](https://docs.temporal.io/visibility#count-workflow-by-executionstatus), not an exact one. Do not treat the returned count as authoritative.
 - **Visibility rate limiting.** All Visibility APIs, including `Count`, are subject to a per-namespace frontend rate limit (roughly ~10 RPS per namespace per frontend instance in default configurations). Scalers with very short polling intervals or many trigger instances against the same namespace can exhaust this budget, causing the check to fall back to backlog-only.
-

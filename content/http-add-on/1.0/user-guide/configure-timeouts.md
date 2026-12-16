@@ -8,11 +8,11 @@ For global timeout defaults, see [Configure the Interceptor](../operations/confi
 
 ## Timeout types
 
-| Timeout             | Description                                                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Request**         | Total deadline for the entire request lifecycle, from arrival to response completion.                                                |
+| Timeout | Description |
+| --- | --- |
+| **Request** | Total deadline for the entire request lifecycle, from arrival to response completion. |
 | **Response header** | Maximum time to wait for the backend to send response headers after the request is forwarded. Does not include cold-start wait time. |
-| **Readiness**       | Maximum time to wait for the backend to become ready during a cold start (scale from zero).                                          |
+| **Readiness** | Maximum time to wait for the backend to become ready during a cold start (scale from zero). |
 
 ## Per-route overrides
 
@@ -46,12 +46,12 @@ spec:
 
 When a timeout is exceeded, the interceptor returns one of these HTTP status codes:
 
-| Condition                                        | HTTP status           |
-| ------------------------------------------------ | --------------------- |
-| Request timeout exceeded                         | `504 Gateway Timeout` |
-| Response header timeout exceeded                 | `504 Gateway Timeout` |
-| Readiness timeout exceeded (no fallback)         | `504 Gateway Timeout` |
-| Backend error (non-timeout failure, no fallback) | `502 Bad Gateway`     |
+| Condition | HTTP status |
+| --- | --- |
+| Request timeout exceeded | `504 Gateway Timeout` |
+| Response header timeout exceeded | `504 Gateway Timeout` |
+| Readiness timeout exceeded (no fallback) | `504 Gateway Timeout` |
+| Backend error (non-timeout failure, no fallback) | `502 Bad Gateway` |
 
 ## What's Next
 

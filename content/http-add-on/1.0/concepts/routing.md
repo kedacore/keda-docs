@@ -71,11 +71,11 @@ When multiple InterceptorRoutes match a request, the interceptor selects the mos
 
 Consider three InterceptorRoutes:
 
-| Route | Host              | Path      | Headers        |
-| ----- | ----------------- | --------- | -------------- |
-| A     | `api.example.com` | `/api`    | (none)         |
-| B     | `*.example.com`   | `/api/v1` | `X-Version: 2` |
-| C     | `api.example.com` | `/api/v1` | (none)         |
+| Route | Host | Path | Headers |
+| --- | --- | --- | --- |
+| A | `api.example.com` | `/api` | (none) |
+| B | `*.example.com` | `/api/v1` | `X-Version: 2` |
+| C | `api.example.com` | `/api/v1` | (none) |
 
 A request to `api.example.com` with path `/api/v1/users` and header `X-Version: 2`:
 

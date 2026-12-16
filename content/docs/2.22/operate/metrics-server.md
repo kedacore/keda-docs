@@ -7,11 +7,13 @@ weight = 100
 ## Querying metrics exposed by KEDA Metrics Server
 
 The metrics exposed by KEDA Metrics Server can be queried directly using `kubectl`:
+
 ```bash
 kubectl get --raw "/apis/external.metrics.k8s.io/v1beta1"
 ```
 
 This will return a json with the list of metrics exposed by KEDA (external metrics only):
+
 ```json
 {
   "kind": "APIResourceList",
@@ -32,6 +34,7 @@ This will return a json with the list of metrics exposed by KEDA (external metri
 ```
 
 In order to query a specific metric value, you also can do it using `kubectl`:
+
 ```bash
 kubectl get --raw "/apis/external.metrics.k8s.io/v1beta1/namespaces/YOUR_NAMESPACE/YOUR_METRIC_NAME?labelSelector=scaledobject.keda.sh%2Fname%3D{SCALED_OBJECT_NAME}"
 ```
@@ -39,6 +42,7 @@ kubectl get --raw "/apis/external.metrics.k8s.io/v1beta1/namespaces/YOUR_NAMESPA
 At this point, you should take in consideration that KEDA metrics are namespaced, this means that you have to specify the namespace where the `ScaledObject` is placed inside.
 
 For example, if you want to get the value of the metric named `s1-rabbitmq-queueName2`, that is used by ScaledObject named `my-scaled-object` in namespace `sample-ns`, the query will be like this:
+
 ```bash
 kubectl get --raw "/apis/external.metrics.k8s.io/v1beta1/namespaces/sample-ns/s1-rabbitmq-queueName2?labelSelector=scaledobject.keda.sh%2Fname%3Dmy-scaled-object"
 ```
@@ -68,6 +72,7 @@ And it will show a json like this:
 During its work, KEDA updates each ScaledObject with some relevant information which it needs to work. Part of that information is metric names generated from the triggers inside the own ScaledObject.
 
 You can recover the metric names from a ScaledObject using `kubectl`:
+
 ```bash
  kubectl get scaledobject SCALEDOBJECT_NAME -n NAMESPACE -o jsonpath={.status.externalMetricNames}
 ```

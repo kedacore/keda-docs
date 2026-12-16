@@ -61,8 +61,10 @@ The rest is up to you! You can visualize the trend of prediction in, for example
 
 1. [Install KEDA](https://keda.sh/docs/latest/deploy/)
 2. Get PredictKube API Key
+
 - Go to the [PredictKube website](https://predictkube.com/)
 - Register to get the API key in your email
+
 3. Create PredictKube Credentials secret[​](https://docs.predictkube.com/quickstart-with-keda#create-predictkube-credentials-secret)
 
 ```bash
@@ -107,19 +109,18 @@ spec:
       name: keda-trigger-auth-predictkube-secret
 ```
 
-
 5. Check the status and get stats[​](https://docs.predictkube.com/quickstart-with-keda#get-stats)
 
 To check the configuration and status of the scaling created in the previous step, use the following command:
 
 ```bash
-$ kubectl get scaledobject example
+kubectl get scaledobject example
 ```
 
 To get stats to use for the scaling, use the following command:
 
 ```bash
-$ kubectl get hpa example
+kubectl get hpa example
 ```
 
 Now you can look at how scaling works at a graph in your visualization tool.

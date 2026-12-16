@@ -25,7 +25,7 @@ triggers:
     awsEndpoint: ""
     # DEPRECATED: This parameter is deprecated as of KEDA v2.13 and will be removed in v3. Optional # Optional. Default: pod
     identityOwner: pod | operator
-    
+
 ```
 
 **Parameter list:**
@@ -138,7 +138,6 @@ spec:
       awsRegion: "eu-west-1"
 ```
 
-
 #### Scaling a deployment using IAM Users
 
 ```yaml
@@ -187,6 +186,7 @@ spec:
 ```
 
 #### Scaling on ApproximateNumberOfMessages only
+
 ```yaml
 apiVersion: v1
 kind: Secret

@@ -41,13 +41,13 @@ triggers:
 
 ### Authentication Parameters
 
-The authentication is defined in `authModes`. The associated configuration parameters are specified in the `TriggerAuthentication` spec.  
+The authentication is defined in `authModes`. The associated configuration parameters are specified in the `TriggerAuthentication` spec.
 
 **Bearer Auth**
 
 When configuring Bearer Authentication (Token Auth), configure the following:
 
-- `bearerToken`: This token will be sent as a header in the form `Authorization: Bearer <token>`. 
+- `bearerToken`: This token will be sent as a header in the form `Authorization: Bearer <token>`.
 
 **Basic Auth**
 When configuring Basic Authentication, configure the following:
@@ -61,13 +61,14 @@ When configuring mutual TLS authentication, configure the following:
 
 - `ca`: The trusted root Certificate authority used to validate the server's certificate.
 - `cert`: Certificate for client authentication.
-- `key`: Key for client authentication. 
+- `key`: Key for client authentication.
 
 **OAuth 2**
 
 When configuring OAuth Authentication, configure the following:
+
 - `oauthTokenURI` - The OAuth Access Token URI for the OAuth provider. (Optional)
-- `scope` -  A comma separated lists of OAuth scopes. (Optional)
+- `scope` - A comma separated lists of OAuth scopes. (Optional)
 - `clientID`: Client ID for the OAuth provider. (Optional)
 - `clientSecret`: Client secret for the OAuth provider. (Optional)
 - `endpointParams`: Additional parameters as URL-encoded query string for requests to the token endpoint for the OAuth provider. (Optional)
@@ -260,6 +261,7 @@ spec:
 #### OAuth Authentication
 
 In order to enable Pulsar's OAuth Authentication feature, you can use the following example. Note that only client credentials flow is supported.
+
 ```yaml
 apiVersion: v1
 kind: Secret
@@ -316,6 +318,7 @@ spec:
     authenticationRef:
       name:  keda-trigger-auth-pulsar-credential
 ```
+
 You can also use the following example without `authenticationRef` if your OAuth provider supports.
 
 ```yaml

@@ -21,12 +21,12 @@ helm install http-add-on kedacore/keda-add-ons-http \
   --set interceptor.readinessTimeout=20s
 ```
 
-| Timeout         | Helm value                          | Env var                             | Default                                                            |
-| --------------- | ----------------------------------- | ----------------------------------- | ------------------------------------------------------------------ |
-| Request         | `interceptor.requestTimeout`        | `KEDA_HTTP_REQUEST_TIMEOUT`         | `0s` (disabled — no total deadline)                                |
-| Response header | `interceptor.responseHeaderTimeout` | `KEDA_HTTP_RESPONSE_HEADER_TIMEOUT` | `300s`                                                             |
-| Readiness       | `interceptor.readinessTimeout`      | `KEDA_HTTP_READINESS_TIMEOUT`       | `0s` (disabled — readiness wait is bounded by the request timeout) |
-| Connect         | `interceptor.tcpConnectTimeout`     | `KEDA_HTTP_CONNECT_TIMEOUT`         | `500ms`                                                            |
+| Timeout | Helm value | Env var | Default |
+| --- | --- | --- | --- |
+| Request | `interceptor.requestTimeout` | `KEDA_HTTP_REQUEST_TIMEOUT` | `0s` (disabled — no total deadline) |
+| Response header | `interceptor.responseHeaderTimeout` | `KEDA_HTTP_RESPONSE_HEADER_TIMEOUT` | `300s` |
+| Readiness | `interceptor.readinessTimeout` | `KEDA_HTTP_READINESS_TIMEOUT` | `0s` (disabled — readiness wait is bounded by the request timeout) |
+| Connect | `interceptor.tcpConnectTimeout` | `KEDA_HTTP_CONNECT_TIMEOUT` | `500ms` |
 
 ## Cold-start response header
 
@@ -46,9 +46,9 @@ While a backend has no ready endpoints (e.g. during scale-from-zero), the interc
 By default, the number of held requests per route is unlimited, so a request burst against a scaled-to-zero app can exhaust an interceptor pod's memory and file descriptors.
 Set a cluster-wide default limit to protect the interceptor:
 
-| Helm value                                | Env var                                     | Default | Description                                                                                      |
-| ------------------------------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------ |
-| `interceptor.coldStart.maxPendingRequests` | `KEDA_HTTP_COLD_START_MAX_PENDING_REQUESTS` | `0`     | Maximum requests held per route while the backend is not ready. `0` means unlimited.             |
+| Helm value | Env var | Default | Description |
+| --- | --- | --- | --- |
+| `interceptor.coldStart.maxPendingRequests` | `KEDA_HTTP_COLD_START_MAX_PENDING_REQUESTS` | `0` | Maximum requests held per route while the backend is not ready. `0` means unlimited. |
 
 The limit applies per interceptor replica, so the effective cluster-wide capacity scales with the replica count.
 Application developers can override it per route with `coldStart.maxPendingRequests` — see [Configure Cold-Start Behavior](../../user-guide/configure-cold-start/).
@@ -67,18 +67,18 @@ helm upgrade http-add-on kedacore/keda-add-ons-http \
   --set interceptor.extraEnvs.KEDA_HTTP_DIRECT_POD_ROUTING=false
 ```
 
-| Helm value | Env var                        | Default | Description                                                                                                                                      |
-| ---------- | ------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| —          | `KEDA_HTTP_DIRECT_POD_ROUTING` | `true`  | Route to a ready pod IP when `true`; forward through the Service ClusterIP when `false`.                                                         |
+| Helm value | Env var | Default | Description |
+| --- | --- | --- | --- |
+| — | `KEDA_HTTP_DIRECT_POD_ROUTING` | `true` | Route to a ready pod IP when `true`; forward through the Service ClusterIP when `false`. |
 
 ## Connection tuning
 
 Configure the interceptor's connection pool for backend services:
 
-| Helm value                        | Env var                             | Default | Description                                                                                                       |
-| --------------------------------- | ----------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
-| `interceptor.maxIdleConns`        | `KEDA_HTTP_MAX_IDLE_CONNS`          | `1000`  | Maximum idle connections across all backend services. Increase this if you proxy to many backends.                |
-| `interceptor.maxIdleConnsPerHost` | `KEDA_HTTP_MAX_IDLE_CONNS_PER_HOST` | `200`   | Maximum idle connections per backend. Increase this if you observe frequent connection establishments under load. |
+| Helm value | Env var | Default | Description |
+| --- | --- | --- | --- |
+| `interceptor.maxIdleConns` | `KEDA_HTTP_MAX_IDLE_CONNS` | `1000` | Maximum idle connections across all backend services. Increase this if you proxy to many backends. |
+| `interceptor.maxIdleConnsPerHost` | `KEDA_HTTP_MAX_IDLE_CONNS_PER_HOST` | `200` | Maximum idle connections per backend. Increase this if you observe frequent connection establishments under load. |
 
 ## Graceful shutdown
 
@@ -91,11 +91,11 @@ The interceptor's shutdown sequence on SIGTERM is:
 3. The proxy listener closes and the interceptor waits up to `drainTimeout` for in-flight requests (including WebSocket connections) to complete.
 4. Infrastructure components (admin server, metrics, routing table) shut down and the pod exits.
 
-| Helm value                                  | Env var                    | Default | Description                                                                                                    |
-| ------------------------------------------- | -------------------------- | ------- | -------------------------------------------------------------------------------------------------------------- |
-| `interceptor.shutdownDelay`                 | `KEDA_HTTP_SHUTDOWN_DELAY` | `5s`    | Time between SIGTERM and closing the proxy listener. Increase this if clients still hit the pod after SIGTERM. |
-| `interceptor.drainTimeout`                  | `KEDA_HTTP_DRAIN_TIMEOUT`  | `30s`   | Maximum time to wait for in-flight requests to complete. `0` waits indefinitely.                               |
-| `interceptor.terminationGracePeriodSeconds` | —                          | `45`    | Time Kubernetes waits before sending SIGKILL.                                                                  |
+| Helm value | Env var | Default | Description |
+| --- | --- | --- | --- |
+| `interceptor.shutdownDelay` | `KEDA_HTTP_SHUTDOWN_DELAY` | `5s` | Time between SIGTERM and closing the proxy listener. Increase this if clients still hit the pod after SIGTERM. |
+| `interceptor.drainTimeout` | `KEDA_HTTP_DRAIN_TIMEOUT` | `30s` | Maximum time to wait for in-flight requests to complete. `0` waits indefinitely. |
+| `interceptor.terminationGracePeriodSeconds` | — | `45` | Time Kubernetes waits before sending SIGKILL. |
 
 Ensure `terminationGracePeriodSeconds` is at least `shutdownDelay + drainTimeout` to avoid SIGKILL before drain completes.
 
@@ -112,10 +112,10 @@ helm upgrade http-add-on kedacore/keda-add-ons-http \
 The interceptor itself is auto-scaled by KEDA via a `ScaledObject` created by the Helm chart.
 Configure the interceptor's scaling bounds:
 
-| Helm value                 | Default | Description                   |
-| -------------------------- | ------- | ----------------------------- |
-| `interceptor.replicas.min` | `3`     | Minimum interceptor replicas. |
-| `interceptor.replicas.max` | `50`    | Maximum interceptor replicas. |
+| Helm value | Default | Description |
+| --- | --- | --- |
+| `interceptor.replicas.min` | `3` | Minimum interceptor replicas. |
+| `interceptor.replicas.max` | `50` | Maximum interceptor replicas. |
 
 ```shell
 helm upgrade http-add-on kedacore/keda-add-ons-http \

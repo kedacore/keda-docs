@@ -38,6 +38,7 @@ spec:
 ```
 
 **Assumptions:**
+
 - The path is relative to the `--filepath-auth-root-path` configured for the KEDA operator
 - The credential file exists at `{filepath-auth-root-path}/credentials/api-key`
 - The file contains the raw credential value (not JSON encoded)

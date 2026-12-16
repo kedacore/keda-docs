@@ -49,11 +49,11 @@ helm install keda kedacore/keda --namespace keda --create-namespace
 The following values are commonly configured at install time.
 Pass them with `--set` or in a values file (`-f values.yaml`).
 
-| Value                      | Description                                                                       | Default |
-| -------------------------- | --------------------------------------------------------------------------------- | ------- |
-| `interceptor.replicas.min` | Minimum number of interceptor replicas                                            | `3`     |
-| `interceptor.replicas.max` | Maximum number of interceptor replicas                                            | `50`    |
-| `operator.watchNamespace`  | Restrict the operator to a single namespace (empty string watches all namespaces) | `""`    |
+| Value | Description | Default |
+| --- | --- | --- |
+| `interceptor.replicas.min` | Minimum number of interceptor replicas | `3` |
+| `interceptor.replicas.max` | Maximum number of interceptor replicas | `50` |
+| `operator.watchNamespace` | Restrict the operator to a single namespace (empty string watches all namespaces) | `""` |
 
 For the full list of configuration options, see the [http-add-on chart](https://github.com/kedacore/charts/tree/main/http-add-on#configuration).
 
