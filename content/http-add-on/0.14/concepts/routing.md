@@ -43,6 +43,7 @@ All paths are normalized by trimming leading and trailing slashes.
 
 When multiple routes match on hostname, the route with the longest matching path prefix wins.
 For example, a request to `/api/v1/users` matches a rule with path `/api/v1` over a rule with path `/api`.
+In `0.14`, if a rule on a longer matching path prefix fails its header matchers, the interceptor does not try shorter prefixes on that same host pattern; it checks less-specific wildcard and catch-all host rules instead (shorter-prefix fallback on the same host was added in `0.16.1`).
 
 The routing table uses a radix tree internally, which makes longest-prefix lookups efficient regardless of the number of routes.
 
@@ -64,7 +65,7 @@ When multiple InterceptorRoutes match a request, the interceptor selects the mos
 1. **Most specific hostname** — Exact hostname wins over wildcard, which wins over catch-all. Among wildcards, more specific patterns (more labels) take priority.
 2. **Longest path prefix** — A longer matching prefix wins.
 3. **Most specific headers** — Routes with more header matchers take priority. Among routes with the same number of headers, routes with more exact-value matches (as opposed to presence-only matches) take priority.
-4. **Oldest creation timestamp** — The InterceptorRoute created first wins.
+4. **Oldest creation timestamp** — When rules have identical hostname, path prefix, and header specificity, the InterceptorRoute created first wins (Kubernetes records creation timestamps with one-second precision; same-second ties fall through to step 5).
 5. **Lexicographic namespace/name** — Final tiebreaker using the resource's namespace and name in descending lexicographic order.
 
 ### Example
@@ -94,6 +95,17 @@ Each rule independently specifies its own hosts, paths, and headers.
 A request that matches any one of these rules is routed to the InterceptorRoute's target service.
 
 This allows a single InterceptorRoute to serve traffic for multiple hostnames or path patterns without requiring separate resources for each.
+
+## Multiple InterceptorRoutes
+
+Similar to Kubernetes `Ingress` and Gateway API `HTTPRoute` resources, the interceptor merges rules from all reconciled `InterceptorRoute` resources across watched namespaces (all namespaces by default when `KEDA_HTTP_WATCH_NAMESPACE` is empty) into a shared routing table and evaluates matching rules using [Priority Order](#priority-order).
+
+Splitting rules across separate `InterceptorRoute` resources is useful when routes target different backend `Service`s or need distinct route-level settings — for example, delegating `/api` and `/web` on a shared hostname to separate services, routing canary traffic via header matchers (such as `X-Canary: true`) to a separate deployment, or layering an exact subdomain route (`auth.example.com`) over a wildcard route (`*.example.com`).
+
+Scaling metrics (`concurrency` and `requestRate`) and route-level settings (`timeouts` and `coldStart`) are scoped to each `InterceptorRoute` rather than aggregated across resources targeting the same `Service`.
+When multiple hostnames or path prefixes serve the same autoscaled backend with shared settings, define them together in `spec.rules` on a single `InterceptorRoute` so all traffic is measured under one metric (referencing multiple `InterceptorRoute` triggers in a single `ScaledObject` evaluates each trigger independently and scales to the highest individual recommendation rather than summing traffic across routes).
+
+In multi-tenant clusters where untrusted namespaces should not attach rules to arbitrary hostnames in a cluster-wide routing table (when not already filtered by an upstream Ingress or Gateway), administrators can scope the add-on to a single namespace (`KEDA_HTTP_WATCH_NAMESPACE` and `operator.watchNamespace`), restrict `InterceptorRoute` RBAC write permissions, or enforce hostname-to-namespace policies with Kubernetes `ValidatingAdmissionPolicy` or a policy engine.
 
 ## What's Next
 
