@@ -395,7 +395,7 @@ The flags are mutually exclusive, and KEDA refuses to start when both are set, w
 
 Set the same flag on both the KEDA operator and the admission webhooks:
 
-- The **operator** enforces the restriction. It does not build a restricted scaler, so it does not read the trigger's secrets or `TriggerAuthentication` and does not connect to the event source. The `ScaledObject` or `ScaledJob` gets a `KEDAScalerFailed` event with a message such as `scaler type "kafka" is disabled on this KEDA instance: it is listed in --disabled-scalers`.
+- The **operator** enforces the restriction. It does not build a restricted scaler, so it does not read the trigger's secrets or `TriggerAuthentication` and does not connect to the event source. The resource is marked as not ready and gets a warning event (`KEDAScalerFailed` for a `ScaledObject`, `ScaledJobCheckFailed` for a `ScaledJob`) with a message such as `scaler type "kafka" is disabled on this KEDA instance: it is listed in --disabled-scalers`.
 - The **admission webhooks** reject a new `ScaledObject` or `ScaledJob` that uses a restricted scaler type, and an update that adds one, so users get the same message when they apply the resource. An existing resource that already uses the scaler type can still be updated, for example to pause or delete it. The webhooks are a convenience, not the enforcement point: they can be disabled and are registered with `failurePolicy: Ignore` by default.
 
 If you use the Helm chart, set `enabledScalers` or `disabledScalers`. The chart passes the flag to both components:
