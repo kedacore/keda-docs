@@ -251,4 +251,4 @@ When a field is unset, the global interceptor timeout configuration (`KEDA_HTTP_
 
 | Type | Description |
 | --- | --- |
-| `Ready` | Whether the InterceptorRoute is fully reconciled and routing traffic. |
+| `Ready` | Whether the operator has reconciled the InterceptorRoute. `Ready` does not gate routing table inclusion: the interceptor independently merges rules from all InterceptorRoutes in the namespaces it watches (`KEDA_HTTP_WATCH_NAMESPACE`) and evaluates them by specificity at request time; see [Routing](../../concepts/routing/#multiple-interceptorroutes). |
