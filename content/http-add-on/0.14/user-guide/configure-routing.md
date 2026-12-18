@@ -141,7 +141,7 @@ When rules from different `InterceptorRoute` resources overlap, the interceptor 
 3. Longer path prefixes beat shorter ones (in `0.14`, if a longer prefix's header match fails, the interceptor does not try shorter prefixes on the same host pattern; it checks less-specific wildcard and catch-all host rules instead — shorter-prefix fallback on the same host was added in `0.16.1`).
 4. Rules with more header matches beat rules with fewer, including rules without headers.
    Among rules with the same number of headers, more exact-value matches beat presence-only matches.
-5. Oldest `creationTimestamp` wins when rules have identical specificity, followed by descending lexicographic `namespace/name`.
+5. Oldest `creationTimestamp` wins when rules have identical specificity. Otherwise, the interceptor compares `namespace` in descending lexicographic order, then `name` in descending lexicographic order.
 
 For a detailed explanation, see [How Routing Works](../concepts/routing/#multiple-interceptorroutes).
 

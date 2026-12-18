@@ -66,7 +66,7 @@ When multiple InterceptorRoutes match a request, the interceptor selects the mos
 2. **Longest path prefix** — A longer matching prefix wins.
 3. **Most specific headers** — Routes with more header matchers take priority. Among routes with the same number of headers, routes with more exact-value matches (as opposed to presence-only matches) take priority.
 4. **Oldest creation timestamp** — When rules have identical hostname, path prefix, and header specificity, the InterceptorRoute created first wins (Kubernetes records creation timestamps with one-second precision; same-second ties fall through to step 5).
-5. **Lexicographic namespace/name** — Final tiebreaker using the resource's namespace and name in descending lexicographic order.
+5. **Lexicographic namespace, then name** — Final tiebreaker comparing the resource's `namespace` in descending lexicographic order, then `name` in descending lexicographic order.
 
 ### Example
 
@@ -98,7 +98,7 @@ This allows a single InterceptorRoute to serve traffic for multiple hostnames or
 
 ## Multiple InterceptorRoutes
 
-Similar to Kubernetes `Ingress` and Gateway API `HTTPRoute` resources, the interceptor merges rules from all reconciled `InterceptorRoute` resources across watched namespaces (all namespaces by default when `KEDA_HTTP_WATCH_NAMESPACE` is empty) into a shared routing table and evaluates matching rules using [Priority Order](#priority-order).
+Similar to Kubernetes `Ingress` and Gateway API `HTTPRoute` resources, the interceptor merges rules from all `InterceptorRoute` resources across watched namespaces (all namespaces by default when `KEDA_HTTP_WATCH_NAMESPACE` is empty) into a shared routing table and evaluates matching rules using [Priority Order](#priority-order).
 
 Splitting rules across separate `InterceptorRoute` resources is useful when routes target different backend `Service`s or need distinct route-level settings — for example, delegating `/api` and `/web` on a shared hostname to separate services, routing canary traffic via header matchers (such as `X-Canary: true`) to a separate deployment, or layering an exact subdomain route (`auth.example.com`) over a wildcard route (`*.example.com`).
 
