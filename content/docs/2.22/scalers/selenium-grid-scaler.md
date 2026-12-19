@@ -19,7 +19,7 @@ The below is an example trigger configuration with default values represent.
 triggers:
   - type: selenium-grid
     metadata:
-      url: 'http://selenium-hub:4444/graphql' # Required. Can be ommitted if specified via TriggerAuthentication/ClusterTriggerAuthentication.
+      url: 'http://selenium-hub:4444/graphql' # Required. Can be omitted if specified via TriggerAuthentication/ClusterTriggerAuthentication.
       browserName: ''  # Optional. Required to be matched with the request in queue and Node stereotypes (Similarly for `browserVersion` and `platformName`).
       browserVersion: '' # Optional.
       platformName: '' # Optional.
