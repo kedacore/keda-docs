@@ -40,7 +40,8 @@ triggers:
 
   Some relevant aspects:
   - The selector should focus on a **single metric and dimension**: if multiple are found, a warning is issued and only the first one is considered
-  - The metric data points should be aggregated to produce a single output value (e.g., using the [fold transformation](https://docs.dynatrace.com/docs/shortlink/api-metrics-v2-selector#fold)): if multiple values are found, only the first one is considered
+  - Aggregate the metric data points to a single value, for example with the [fold transformation](https://docs.dynatrace.com/docs/shortlink/api-metrics-v2-selector#fold). If the selector returns multiple buckets, KEDA uses the oldest non-null value in the first series. If all values in that series are null, the scaler returns an error.
+  - To use the most recent reported value, append `:lastReal` to the selector and set a lookback window that covers your metric's reporting delay, for example `from: now-3m`.
   - If you need to use the entity selector, do it through the `:filter` transformation in the metric selector
 
 - `from` - How far back the metric selector should consider when fetching data points. [syntax supported](https://docs.dynatrace.com/docs/dynatrace-api/environment-api/metric-v2/get-data-points#parameters). (Optional, default `now-2h`, i.e., the last 2 hours, This only applies when `metricSelector` is used; with `query`, the time range must be included within the query)
