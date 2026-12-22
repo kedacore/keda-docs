@@ -134,14 +134,16 @@ In this example, requests to `api.example.com/api/*` and `admin.example.com/*` b
 
 ## Routing priority
 
-When rules from different `InterceptorRoute` resources overlap, the interceptor evaluates them in priority order:
+When rules from different `InterceptorRoute` resources overlap, the interceptor merges them across all watched namespaces and evaluates matching rules in priority order:
 
 1. Exact host matches beat wildcards.
 2. More specific wildcards beat less specific ones.
-3. Longer path prefixes beat shorter ones.
-4. Header-matching rules beat rules without headers.
+3. Longer path prefixes beat shorter ones (the interceptor checks all rules at the longest matching prefix in header-specificity order; in `0.14`, if none of the rules at that prefix match the request headers, it does not try shorter prefixes on the same host pattern and checks less-specific wildcard and catch-all host rules instead — shorter-prefix fallback on the same host was added in `0.16.1`).
+4. Rules with more header matches beat rules with fewer, including rules without headers.
+   Among rules with the same number of headers, more exact-value matches beat presence-only matches.
+5. Oldest `creationTimestamp` wins when rules have identical specificity. If the creation timestamps are equal, the interceptor compares `namespace` in descending lexicographic order, then `name` in descending lexicographic order.
 
-For a detailed explanation, see [How Routing Works](../concepts/routing/).
+For a detailed explanation, see [How Routing Works](../concepts/routing/#multiple-interceptorroutes).
 
 ## What's Next
 
