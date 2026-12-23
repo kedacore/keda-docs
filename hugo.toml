@@ -567,6 +567,10 @@ url = "https://www.intercept.cloud"
 logo = "intercept.png"
 
 [[params.users]]
+url = "https://internetdata.io/?utm_source=keda&utm_medium=referral&utm_campaign=listing"
+logo = "internetdata.svg"
+
+[[params.users]]
 url = "https://www.isomorphiclabs.com"
 logo = "isomorphic-labs.png"
 
@@ -705,6 +709,10 @@ logo = "unitary.png"
 [[params.users]]
 url = "https://vitc.gmbh"
 logo = "vitc.png"
+
+[[params.users]]
+url = "https://vpndetection.io/?utm_source=keda&utm_medium=referral&utm_campaign=listing"
+logo = "vpndetection.svg"
 
 [[params.users]]
 url = "https://www.wakacje.pl/"
