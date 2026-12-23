@@ -11,7 +11,7 @@ One of the reason for this can be due to CNI like Cilium or any other.
 
 - Make sure no network policies are blocking traffic and required CIDR's are added
 
-### Check the status:
+### Check the status
 
 Find the api service name for the service `keda/keda-metrics-apiserver`:
 
@@ -33,7 +33,7 @@ kubectl get apiservice v1beta1.external.metrics.k8s.io -o yaml
 
 If the status is `False`, then there seems to be an issue and network might be the primary reason for it.
 
-### Solution for managed Kubernetes services:
+### Solution for managed Kubernetes services
 
 In managed Kubernetes services you might solve the issue by updating deployment file of metric-apiserver as below.
 

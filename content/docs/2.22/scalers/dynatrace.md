@@ -175,7 +175,7 @@ If a successful DQL response contains a Grail notification with `notificationTyp
 
 You can test your DQL query directly as your token using the Dynatrace Swagger UI before configuring KEDA:
 
-```
+```text
 https://<your-environment-id>.apps.dynatrace.com/platform/swagger-ui/index.html?urls.primaryName=Grail+-+DQL+Query#/Query%20Execution/query%3Aexecute
 ```
 

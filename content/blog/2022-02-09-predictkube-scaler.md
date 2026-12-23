@@ -114,13 +114,13 @@ spec:
 To check the configuration and status of the scaling created in the previous step, use the following command:
 
 ```bash
-$ kubectl get scaledobject example
+kubectl get scaledobject example
 ```
 
 To get stats to use for the scaling, use the following command:
 
 ```bash
-$ kubectl get hpa example
+kubectl get hpa example
 ```
 
 Now you can look at how scaling works at a graph in your visualization tool.

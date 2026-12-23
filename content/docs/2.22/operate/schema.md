@@ -14,7 +14,7 @@ KEDA provides a separate scaler's schema for third-party usage ([scalers-schema.
 
 Here is a the schema of the scalers:
 
-```
+```yaml
 kedaVersion: main
 schemaVersion: 1
 scalers:
@@ -89,7 +89,7 @@ There are two ways to generate scaler schemas:
 
 1. Run the GO file in the schema folder directly
 
-```
+```text
 go run schema/generate_scaler_schema.go
 parameters:
   --keda-version string                Set the version of current KEDA in schema. (default "1.0")
@@ -102,7 +102,7 @@ parameters:
 
 2. Use makefile
 
-```
+```text
 make  generate-scaler-schemas
 env variables:
     OUTPUT_FILE_PATH          scaler-metadata-schemas.yaml output file path. (default "./")

@@ -5,14 +5,16 @@
 
     // Existing content does not follow these rules yet
     "heading-increment": false,
-    "fenced-code-language": false,
     "descriptive-link-text": false,
 
+    // Repeated headings such as "Prerequisites" are fine under different parents
+    "no-duplicate-heading": { "siblings_only": true },
+
+    // Headings may end with "?", "!" or "..."
+    "no-trailing-punctuation": { "punctuation": ":" },
+
     // Conflict with the conventions used in the docs
-    "commands-show-output": false,
-    "no-duplicate-heading": false,
     "single-title": false,
-    "no-trailing-punctuation": false,
     "no-emphasis-as-heading": false,
     "no-bare-urls": false,
     "first-line-heading": false,

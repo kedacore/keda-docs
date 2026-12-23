@@ -65,7 +65,7 @@ See the [InterceptorRoute reference](../../reference/interceptorroute/) for the 
 
 ## Request Flow
 
-```
+```text
 +---------+     +-------------+     +---------+
 | Ingress +---->| Interceptor +---->| Backend |
 +---------+     +------+------+     +---------+

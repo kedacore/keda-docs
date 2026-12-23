@@ -227,7 +227,7 @@ So, where are we going with KEDA next? One of the challenges to solve automatica
 
 We believe that is the next great KEDA challenge, so stay tuned for more!
 
-## Glossary:
+## Glossary
 
 _Add-on_
 

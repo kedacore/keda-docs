@@ -28,6 +28,7 @@ internally.
 - `port` - Postgresql port.
 - `dbName` - Postgresql Database name.
 - `sslmode` - SSL policy for communicating with database.
+- `targetSessionAttrs` - Value for the PostgreSQL `target_session_attrs` connection parameter, for example `read-write`. Only used when the connection string is built from the individual arguments. (Optional)
 
 It is also possible to leverage a `TriggerAuthentication` object having the `azure-workload`'s provider type to connect to an Azure Postgres Flexible Server resource through an UAMI Azure managed identity.  
 More details and an example are provided down below.
@@ -69,15 +70,41 @@ triggers:
     targetQueryValue: "2.2"
 ```
 
+#### Connecting to the primary through a failover
+
+If PostgreSQL runs with replication and failover, for example under Patroni, the scaler has to read from the current primary. There are two ways to set that up:
+
+- Point `host` (or the host in a full connection string) at a leader endpoint, such as the Service that Patroni maintains for the primary, so reconnects land on the new primary after a failover.
+- List the candidate hosts in `host`, separated by commas, and set `target_session_attrs` to `read-write`. With a full connection string the parameter goes into the string itself; with the individual arguments, use the `targetSessionAttrs` parameter. The connection is then only accepted on a node that accepts writes, so the scaler follows the primary after a failover.
+
+```yaml
+triggers:
+- type: postgresql
+  metadata:
+    userName: "kedaUser"
+    passwordFromEnv: PG_PASSWORD
+    host: postgres-0.postgres-headless.namespace.svc.cluster.local,postgres-1.postgres-headless.namespace.svc.cluster.local
+    port: "5432"
+    dbName: test_db_name
+    sslmode: disable
+    targetSessionAttrs: "read-write"
+    query: "SELECT ceil(COUNT(*)::decimal / 16) FROM task_instance WHERE state='running' OR state='queued';"
+    targetQueryValue: "2.2"
+```
+
+In the example, `postgres-headless` is a placeholder for the headless Service that governs the PostgreSQL StatefulSet; the per-pod names follow the `<pod>.<headless-service>.<namespace>.svc.cluster.local` pattern.
+
+If `host` points at one specific node, the scaler keeps reading from that node after a failover, even if it was demoted to a read-only replica, so its values are only as current as that replica. In that setup, `target_session_attrs=read-write` only turns those reads into errors.
+
 ### Authentication Parameters
 
 You can authenticate by using a password, or store the password within the connectionString, or leverage Azure Access Token authentication to connect to a Azure Postgres Flexible Server.
 
-**Connection String Authentication:**
+#### Connection String Authentication
 
 - `connection` - Connection string for PostgreSQL database.
 
-**Password Authentication:**
+#### Password Authentication
 
 - `host` - Service URL to PostgreSQL. Note that you should use a fully qualified URL (including the namespace) as KEDA will need to contact PostgreSQL from a different namespace.
 - `userName` - Username for PostgreSQL user.
@@ -86,7 +113,7 @@ You can authenticate by using a password, or store the password within the conne
 - `dbName` - PostgreSQL Database name.
 - `sslmode` - SSL policy for communicating with database.
 
-#### Example
+##### Example
 
 ```yaml
 apiVersion: keda.sh/v1alpha1
@@ -107,9 +134,9 @@ spec:
         targetQueryValue: 1
 ```
 
-**Azure Access Token authentication:**
+#### Azure Access Token authentication
 
-#### Prerequisites:
+##### Prerequisites
 
 - The UAMI should be able to access the Azure Postgres Flexible Server, [refer to this link for more info](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/how-to-connect-with-managed-identity#create-an-azure-database-for-postgresql-flexible-server-user-for-your-managed-identity).
 - The UAMI should be granted access to the table mentioned in the query performed by KEDA.  
@@ -126,11 +153,11 @@ Next, a user can specify individual arguments (host, userName, password, etc.), 
 - `dbName` - Postgresql Database name.
 - `sslmode` - SSL policy for communicating with database (the value should be `require`).
 
-#### Remarks
+##### Remarks
 
 - While the Azure Postgres Flexible Server resource provides a [`PGBouncer`](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-pgbouncer) feature which opens a port `6432` to interact with the server, this access token authentication's feature was not working properly while using the `PGBouncer` port, but it worked without issues while using the default server's port. Therefore, KEDA should use the Postgres server's default port, but the other applications (i.e. Airflow, ...) deployed on the same Kubernetes cluster can use the `PGBouncer` port.
 
-#### Example
+##### Example
 
 ```yaml
 apiVersion: keda.sh/v1alpha1

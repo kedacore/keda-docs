@@ -619,6 +619,10 @@ url = "https://opsworks.co"
 logo = "opsworks.png"
 
 [[params.users]]
+url = "https://www.oreonit.com/"
+logo = "oreon-it.png"
+
+[[params.users]]
 url = "https://www.playstudios.com"
 logo = "playstudios.jpg"
 

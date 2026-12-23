@@ -14,7 +14,7 @@ In particular, the admission webhooks for HPA ownership validation can be skippe
 
 When validation enforcement is enabled, it's possible to run into a race condition when `ScaledObject` is part of the same deployment artifact as the `scaleTargetRef` (see also issue: [#5973](https://github.com/kedacore/keda/issues/5973)). For this purpose it's possible to configure additional argument for the webhook `Deployment`:
 
-```
+```text
 --cache-miss-to-direct-client=true
 ```
 

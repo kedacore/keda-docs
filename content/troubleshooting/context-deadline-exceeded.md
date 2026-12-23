@@ -75,7 +75,7 @@ Ensure port 9443 is open between:
 
 This often involves configuring firewall rules or security groups to allow traffic from the control plane IP range to the node IP range on port 9443.
 
-### Final Test:
+### Final Test
 
 After opening port `9443`, try applying your ScaledObject again:
 

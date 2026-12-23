@@ -168,7 +168,7 @@ Please use the script in Step 5 as the entrypoint for your agent container.
 You will need to change this section of the shell script so that the agent will terminate and cleanup itself when the job is complete by using the `--once` switch.
 The if statement for cleanup is only required if you are using the auto-deployment parent template method.
 
-```
+```sh
 print_header "4. Running Azure Pipelines agent..."
 
 trap 'cleanup; exit 0' EXIT
@@ -184,7 +184,7 @@ chmod +x ./run-docker.sh
 
 to
 
-```
+```sh
 print_header "4. Running Azure Pipelines agent..."
 
 if ! grep -q "template" <<< "$AZP_AGENT_NAME"; then

@@ -25,8 +25,8 @@ In some scenarios, users might face issues with KEDA components failing discover
 
 `values.yaml` fragment for the [helm chart](https://github.com/kedacore/charts/blob/main/keda/values.yaml)
 
-```
-...
+```yaml
+# ...
 
 podAnnotations:
   # -- Pod annotations for KEDA operator
@@ -42,8 +42,7 @@ podAnnotations:
     traffic.sidecar.istio.io/excludeInboundPorts: "9443"
     traffic.sidecar.istio.io/excludeOutboundPorts: "9666,6443"
 
-...
-
+# ...
 ```
 
 _Check your respective ports set correctly for each component._

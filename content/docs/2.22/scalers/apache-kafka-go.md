@@ -140,7 +140,7 @@ Below are some examples of what the scaling decision would look like. Consider `
 
 ### Example
 
-#### Your kafka cluster has no SASL/TLS auth:
+#### Your kafka cluster has no SASL/TLS auth
 
 ```yaml
 apiVersion: keda.sh/v1alpha1
@@ -163,7 +163,7 @@ spec:
       offsetResetPolicy: latest
 ```
 
-#### Your kafka cluster turns on SASL/TLS auth:
+#### Your kafka cluster turns on SASL/TLS auth
 
 ##### Method 1: `tls` and `sasl` are in TriggerAuthentication
 
@@ -295,7 +295,7 @@ spec:
       name: keda-trigger-auth-kafka-credential
 ```
 
-#### Your AWS MSK has IAM auth:
+#### Your AWS MSK has IAM auth
 
 ```yaml
 apiVersion: v1

@@ -45,16 +45,16 @@ triggers:
 ### Options on how to set the scope (global, user, repo)
 
 1. If you set owner and repo KEDA forgejo scaler will retrieve jobs from that repository:
-   ```
+   ```yaml
    owner: "username"
    repo: "my_repo"
    ```
 2. If you set the organization will retrieve the organization jobs:
-   ```
+   ```yaml
    org: "my_org"
    ```
 3. If you set global: true will retrieve all the jobs from the instance
-   ```
+   ```yaml
    global: "true"
    ```
 4. And if you don't set any of this optional fields will retrieve the jobs from the user who creates the token

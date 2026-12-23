@@ -32,7 +32,7 @@ If you are using Helm to deploy the Cluster Agent, set:
 
 If you are using the Datadog Operator, add the following options to your `DatadogAgent` object:
 
-```
+```yaml
 apiVersion: datadoghq.com/v2alpha1
 kind: DatadogAgent
 metadata:
