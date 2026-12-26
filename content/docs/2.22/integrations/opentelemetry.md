@@ -75,7 +75,7 @@ By default, `keda.scaler.http.request.duration.seconds` is emitted with the low-
 - `triggerIndex` - Position of the trigger in the `triggers` list of a ScaledJob, starting at `0`. Only present for ScaledJobs.
 - `metric` - Name of the metric exposed for the trigger.
 
-When [scaling modifiers](../reference/scaledobject-spec.md#scalingmodifiers) are used, `keda.scaler.metrics.value` and `keda.scaler.active` also report the combined metric, with `scaler` set to `composite-metric`.
+When [scaling modifiers](../reference/scaledobject-spec.md#scalingmodifiers) are used, `keda.scaler.metrics.value` and `keda.scaler.active` also report the combined metric, with `scaler` set to `composite-metric`. For these samples `scalerIndex` is always `0` and does not identify a trigger, so filter on `scaler="composite-metric"` rather than on the index to tell them apart from the first trigger.
 
 #### Deprecated metrics
 

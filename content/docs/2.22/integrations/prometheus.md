@@ -60,7 +60,7 @@ The `keda_internal_metricsservice_grpc_server_*` metrics have the `grpc_type`, `
 - `metric` - Name of the metric exposed for the trigger.
 - `type` - `scaledobject` or `scaledjob`.
 
-When [scaling modifiers](../reference/scaledobject-spec.md#scalingmodifiers) are used, `keda_scaler_metrics_value` and `keda_scaler_active` also report the combined metric, with `scaler` set to `composite-metric`.
+When [scaling modifiers](../reference/scaledobject-spec.md#scalingmodifiers) are used, `keda_scaler_metrics_value` and `keda_scaler_active` also report the combined metric, with `scaler` set to `composite-metric`. For these samples `triggerIndex` is always `0` and does not identify a trigger, so filter on `scaler="composite-metric"` rather than on the index to tell them apart from the first trigger.
 
 ### Admission Webhooks
 
