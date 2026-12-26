@@ -1,0 +1,13 @@
+# Hugo templates are not valid HTML
+layouts/
+
+# Managed by npm
+package-lock.json
+
+# Released documentation versions, only the unreleased versions are formatted
+content/docs/1.*/
+content/docs/2.[0-9]/
+content/docs/2.1[0-9]/
+content/docs/2.2[0-1]/
+content/http-add-on/0.*/
+content/troubleshooting/2.*/

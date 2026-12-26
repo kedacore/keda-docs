@@ -15,6 +15,8 @@ This specification describes the `splunk-observability` trigger that scales base
 ```yaml
 triggers:
   - type: splunk-observability
+    # Optional: "AverageValue" or "Value". Default: "Value"
+    metricType: Value
     metadata:
       # Required: SignalFlow query to retrieve the desired metric time series
       query: "data('demo.trans.latency').max().publish()"
@@ -24,17 +26,17 @@ triggers:
       targetValue: "400.1"
       # Required: Target value for activating the scaler
       activationTargetValue: "1.1"
-      # Required: Specifies how the Metrics Time Series should be processed, options are "min" (minimum value), "max" (maximum value), and "avg" (average value)
+      # Optional: Specifies how the Metric Time Series should be processed. Options are "min" (minimum value), "max" (maximum value), "avg" (average value), "sum" (sum of values), "count" (number of datapoints), and "latest" (most recently received value). Default: "avg"
       queryAggregator: "avg"
 ```
 
 **Parameter list:**
-
+- `metricType` - The HPA metric target type, set on the trigger rather than in `metadata`. `Value` compares the query result directly with `targetValue`; `AverageValue` divides it by the current replica count, which scales to `ceil(result / targetValue)` replicas. (Values: `AverageValue`, `Value`, Default: `Value`, Optional). Note that the default differs from most other scalers, which default to `AverageValue`.
 - `query` - SignalFlow query for querying the desired metrics.
 - `duration` - Duration of the stream being created to query a Metric Time Series (MTS) from Splunk Observability Cloud. The specified duration is in seconds.
 - `targetValue` - Threshold to reach to start scaling.
 - `activationTargetValue` - Target value for activating the scaler. Learn more about activation [here](./../concepts/scaling-deployments.md#activating-and-scaling-thresholds).
-- `queryAggregator` - When querying metrics from Splunk Observability Cloud, initially a Metric Time Series (MTS) is returned, a list consisting of several datapoints. The 'queryAggregator' specifies how this series of metrics should be "rolled up". Valid values for this field are "avg", which returns the average, "min", which returns the minimum of the metrics in the series, and "max", which returns the maximum value.
+- `queryAggregator` - When querying metrics from Splunk Observability Cloud, initially a Metric Time Series (MTS) is returned, a list consisting of several datapoints. The `queryAggregator` specifies how this series of metrics should be "rolled up". (Values: `avg`, `min`, `max`, `sum`, `count`, `latest`, Default: `avg`, Optional)
 
 **Parameter list:**
 
@@ -121,7 +123,7 @@ spec:
         duration: "10"
         queryValue: "400.1"
         activationQueryValue: "1.1"
-        queryAggregator: "max" # 'min', 'max', or 'avg'
+        queryAggregator: "max" # 'min', 'max', 'avg', 'sum', 'count', or 'latest'
       authenticationRef:
         name: keda-trigger-auth-splunk-secret
 ```
