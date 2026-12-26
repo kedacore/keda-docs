@@ -33,15 +33,17 @@ triggers:
 - `maxBucketItemsToScan` - When to stop counting how many objects are in the bucket. (Default: `1000`, Optional)
 - `blobPrefix` - Prefix for the Blob. Use this to specify sub path for the blobs if required. (Default: `""`, Optional)
 - `blobDelimiter` - Delimiter for identifying the blob prefix. (Default: `""`, Optional)
-As counting the number of objects involves iterating over their metadata it is advised to set this number to the value of `targetObjectCount` * `maxReplicaCount`.
+  As counting the number of objects involves iterating over their metadata it is advised to set this number to the value of `targetObjectCount` * `maxReplicaCount`.
 
 The metric name will be generated automatically based on the trigger index and `bucketName`, for example: **s0-gcp-storage-bucketName**.
 
 You can provide in the metadata either `credentialsFromEnv` or `credentialsFromEnvFile`.
+
 - `credentialsFromEnv` - Set to the name of the environment variable that holds the credential information.
 - `credentialsFromEnvFile` - Set to the name of a json file that holds the credential information.
 
 ### Authentication Parameters
+
 You can use `TriggerAuthentication` CRD to configure the authenticate by providing the service account credentials in JSON.
 
 **Credential based authentication:**

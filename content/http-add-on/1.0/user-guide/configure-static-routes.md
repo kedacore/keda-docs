@@ -114,10 +114,10 @@ staticRoutes:
 
 The `responseMode` field controls when the static response is served:
 
-| Mode              | Behavior                                                                                                      |
-| ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| Mode | Behavior |
+| --- | --- |
 | `WhenUnavailable` | Forward to the backend when it has ready endpoints; return the static response only when the backend is down. |
-| `Always`          | Always return the static response, even when the backend is running.                                          |
+| `Always` | Always return the static response, even when the backend is running. |
 
 The default is `WhenUnavailable`, which suits health checks that should reach the real backend when it is available.
 Use `Always` for redirects or paths that should never reach the backend.

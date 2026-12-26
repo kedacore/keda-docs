@@ -77,7 +77,6 @@ The user will need access to read properties from the specified AWS SQS queue.
 
 #### Scaling a deployment using IAM Role
 
-
 ```yaml
 apiVersion: v1
 kind: Secret
@@ -117,7 +116,6 @@ spec:
       expressionAttributeValues: '{ ":key" : {"S":"scaling_event"}}'
       targetValue: "5"
 ```
-
 
 #### Scaling a deployment using IAM Users
 

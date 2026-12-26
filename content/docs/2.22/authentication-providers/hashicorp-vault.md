@@ -2,7 +2,6 @@
 title = "Hashicorp Vault secret"
 +++
 
-
 You can pull one or more Hashicorp Vault secrets into the trigger by defining the authentication metadata such as Vault `address` and the `authentication` method (token | kubernetes). If you choose kubernetes auth method you should provide `role` and `mount` as well.
 `credential` defines the Hashicorp Vault credentials depending on the authentication method. For Kubernetes authentication, omit it to use the operator's dedicated Vault token projection, provide `serviceAccount` with a token-file path, or provide `serviceAccountName` to mint a token in the referencing ScaledObject/ScaledJob namespace. Named-service-account minting requires a namespaced Role granting `create` on `serviceaccounts/token`, restricted to the intended service account through `resourceNames`; the default projected-token path requires no additional TokenRequest RBAC. For token authentication, provide the Vault token.
 `secrets` list defines the mapping between the path and the key of the secret in Vault to the parameter.
@@ -16,7 +15,7 @@ The default mode is `operator.serviceAccountTokens.mode: enforce-audience`. Its 
 
 The optional `operator.outboundFilter.hashiCorpVault` policy applies to all Vault authentication methods, including ordinary Vault tokens. It is independent of the audience policy and defaults to `off`.
 
-> Since version `1.5.0` Vault secrets backend **version 2** is supported. 
+> Since version `1.5.0` Vault secrets backend **version 2** is supported.
 > The support for Vault secrets backend **version 1** was added on version `2.10`.
 
 ```yaml
@@ -46,7 +45,9 @@ hashiCorpVault:                                               # Optional.
 ```
 
 ### Example
+
 Vault Secret can be used to provide authentication for a Scaler. If using the [Prometheus scaler](https://keda.sh/docs/2.3/scalers/prometheus/), mTls can be used by the `ScaledObject` to authenticate to the Prometheus server. The following example would request a certificate to Vault dynamically.
+
 ```yaml
 apiVersion: keda.sh/v1alpha1
 kind: TriggerAuthentication

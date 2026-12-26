@@ -14,8 +14,8 @@ KEDA provides a separate scaler's schema for third-party usage ([scalers-schema.
 
 Here is a the schema of the scalers:
 
-```
-kedaVersion: main 
+```yaml
+kedaVersion: main
 schemaVersion: 1
 scalers:
     - type: activemq
@@ -66,28 +66,30 @@ scalers:
 ```
 
 **Metadata field's property detail:**
-| Property  | Description 
-|--------------|------------
-| name         | the name of the field
-| type         | type is the variable type of the field
-| optional     | optional is a boolean that indicates if the field is optional
-| default      | default is the default value of the field 
-| allowedValue | allowedValue is a list of allowed values for the field
-| deprecated   | deprecated is a string that indicates if the field is deprecated
-| deprecatedAnnounce | deprecatedAnnounce is a string that indicates the deprecation message
-| separator | separator is the symbol that separates the value of the field if the value is a list string
-| exclusiveSet | exclusiveSet is a list of fields that are exclusive with the field
-| rangeSeparator | rangeSeparator is the symbol that indicates the range of the field
-| metadataVariableReadable | metadataVariableReadable is a boolean that indicates if the field can be read from the environment
-| envVariableReadable | envVariableReadable is a boolean that indicates if the field can be read from the environment
-| triggerAuthenticationVariableReadable | triggerAuthenticationVariableReadable is a boolean that indicates if the field can be read from the trigger authentication
+
+| Property | Description |
+| --- | --- |
+| name | the name of the field |
+| type | type is the variable type of the field |
+| optional | optional is a boolean that indicates if the field is optional |
+| default | default is the default value of the field |
+| allowedValue | allowedValue is a list of allowed values for the field |
+| deprecated | deprecated is a string that indicates if the field is deprecated |
+| deprecatedAnnounce | deprecatedAnnounce is a string that indicates the deprecation message |
+| separator | separator is the symbol that separates the value of the field if the value is a list string |
+| exclusiveSet | exclusiveSet is a list of fields that are exclusive with the field |
+| rangeSeparator | rangeSeparator is the symbol that indicates the range of the field |
+| metadataVariableReadable | metadataVariableReadable is a boolean that indicates if the field can be read from the environment |
+| envVariableReadable | envVariableReadable is a boolean that indicates if the field can be read from the environment |
+| triggerAuthenticationVariableReadable | triggerAuthenticationVariableReadable is a boolean that indicates if the field can be read from the trigger authentication |
 
 ## Generation
 
 There are two ways to generate scaler schemas:
 
 1. Run the GO file in the schema folder directly
-```
+
+```text
 go run schema/generate_scaler_schema.go
 parameters:
   --keda-version string                Set the version of current KEDA in schema. (default "1.0")
@@ -99,7 +101,8 @@ parameters:
 ```
 
 2. Use makefile
-```
+
+```text
 make  generate-scaler-schemas
 env variables:
     OUTPUT_FILE_PATH          scaler-metadata-schemas.yaml output file path. (default "./")
@@ -107,6 +110,6 @@ env variables:
     SCALERS_FILES_DIR           The directory that exists all scalers' files. (default "../pkg/scalers")
 ```
 
- SCALERS_BUILDER_FILE ?= "pkg/scaling/scalers_builder.go" 
- SCALERS_FILES_DIR ?= "pkg/scalers" 
- OUTPUT_FILE_PATH ?= "schema/"
+SCALERS_BUILDER_FILE ?= "pkg/scaling/scalers_builder.go"
+SCALERS_FILES_DIR ?= "pkg/scalers"
+OUTPUT_FILE_PATH ?= "schema/"

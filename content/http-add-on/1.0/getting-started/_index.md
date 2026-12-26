@@ -52,7 +52,7 @@ kubectl get pods -n keda
 
 We will see pods for the operator, interceptor, and scaler — all with a `Running` status:
 
-```
+```text
 NAME                                                   READY   STATUS    RESTARTS   AGE
 keda-add-ons-http-interceptor-...                      1/1     Running   0          30s
 keda-add-ons-http-operator-...                         1/1     Running   0          30s
@@ -117,7 +117,7 @@ kubectl get deployment -n demo
 
 We will see the Deployment with 1 replica running (the Kubernetes default):
 
-```
+```text
 NAME         READY   UP-TO-DATE   AVAILABLE   AGE
 sample-app   1/1     1            1           10s
 ```
@@ -161,7 +161,7 @@ kubectl get interceptorroute -n demo
 
 We will see:
 
-```
+```text
 NAME         TARGETSERVICE   READY   AGE
 sample-app   sample-app      True    10s
 ```
@@ -203,7 +203,7 @@ kubectl get scaledobject -n demo
 
 We will see:
 
-```
+```text
 NAME         SCALETARGETKIND      SCALETARGETNAME   MIN   MAX   TRIGGERS        ...
 sample-app   apps/v1.Deployment   sample-app        0     10    external-push   ...
 ```
@@ -218,7 +218,7 @@ We verify this:
 kubectl get deployment sample-app -n demo
 ```
 
-```
+```text
 NAME         READY   UP-TO-DATE   AVAILABLE   AGE
 sample-app   0/0     0            0           2m
 ```
@@ -248,7 +248,7 @@ kubectl get deployment sample-app -n demo
 
 We will see 1 replica running:
 
-```
+```text
 NAME         READY   UP-TO-DATE   AVAILABLE   AGE
 sample-app   1/1     1            1           3m
 ```
@@ -270,7 +270,7 @@ kubectl get deployment sample-app -n demo
 
 We will see the replica count has increased:
 
-```
+```text
 NAME         READY   UP-TO-DATE   AVAILABLE   AGE
 sample-app   2/2     2            2           5m
 ```
@@ -286,7 +286,7 @@ kubectl get deployment sample-app -n demo -w
 
 We will see replicas decrease to 0:
 
-```
+```text
 NAME         READY   UP-TO-DATE   AVAILABLE   AGE
 sample-app   2/2     2            2           5m
 sample-app   1/1     1            1           6m

@@ -40,7 +40,7 @@ triggers:
 
 ### Authentication Parameters
 
- You can use `TriggerAuthentication` CRD to configure the `username` and `password` to connect to the management endpoint.
+You can use `TriggerAuthentication` CRD to configure the `username` and `password` to connect to the management endpoint.
 
 **Username and Password based authentication:**
 

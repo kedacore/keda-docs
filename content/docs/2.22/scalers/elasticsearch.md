@@ -108,6 +108,7 @@ spec:
       authenticationRef:
         name: keda-trigger-auth-elasticsearch-secret
 ```
+
 Here is an example of how to deploy a scaled object with the `elasticsearch` scale trigger which uses `query`. In this example the transactions will be count that the application has to process based on APM.
 
 ```yaml

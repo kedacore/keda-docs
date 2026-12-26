@@ -81,10 +81,9 @@ Or provide more detailed connection parameters explicitly (a connection string w
 
 When configuring with a connection string, you can use this URL format:
 
-```
+```text
 mongodb[+srv]://<username>:<password>@mongodb-svc.<namespace>.svc.cluster.local:27017/<database_name>
 ```
-
 
 ### Authentication Parameters
 

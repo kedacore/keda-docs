@@ -8,6 +8,7 @@ go_file = "cpu_memory_scaler"
 +++
 
 > **Notice:**
+>
 > - This scaler **requires prerequisites**. See the 'Prerequisites' section.
 > - This scaler can scale to 0 only when user defines at least one additional scaler which is not CPU or Memory (eg. Kafka + Memory, or Prometheus + Memory) and `minReplicaCount` is 0.
 > - This scaler only applies to ScaledObject, not to Scaling Jobs.
@@ -48,8 +49,8 @@ triggers:
 
 - `type` - Type of metric to use. Options are `Utilization`, or `AverageValue`.
 - `value` - Value to trigger scaling actions for:
-	- When using `Utilization`, the target value is the average of the resource metric across all relevant pods, represented as a percentage of the requested value of the resource for the pods.
-	- When using `AverageValue`, the target value is the target value of the average of the metric across all relevant pods (quantity).
+  - When using `Utilization`, the target value is the average of the resource metric across all relevant pods, represented as a percentage of the requested value of the resource for the pods.
+  - When using `AverageValue`, the target value is the target value of the average of the metric across all relevant pods (quantity).
 - `containerName` - Name of the specific container to scale based on its memory, rather than the entire pod. Defaults to empty if not specified.
 
 > 💡 **NOTE:** `containerName` parameter requires Kubernetes cluster version 1.20 or higher with `HPAContainerMetrics` feature enabled. Please see [container resource metrics](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#container-resource-metrics) for more information.

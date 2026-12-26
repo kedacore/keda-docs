@@ -567,6 +567,10 @@ url = "https://www.intercept.cloud"
 logo = "intercept.png"
 
 [[params.users]]
+url = "https://internetdata.io/?utm_source=keda&utm_medium=referral&utm_campaign=listing"
+logo = "internetdata.svg"
+
+[[params.users]]
 url = "https://www.isomorphiclabs.com"
 logo = "isomorphic-labs.png"
 
@@ -617,6 +621,10 @@ logo = "openchoreo.png"
 [[params.users]]
 url = "https://opsworks.co"
 logo = "opsworks.png"
+
+[[params.users]]
+url = "https://www.oreonit.com/"
+logo = "oreon-it.png"
 
 [[params.users]]
 url = "https://www.playstudios.com"
@@ -675,6 +683,10 @@ url = "https://sharry.tech/"
 logo = "sharry.png"
 
 [[params.users]]
+url = "https://www.simafri.com/en/"
+logo = "simafri.png"
+
+[[params.users]]
 url = "https://stilingue.com.br"
 logo = "stilingue.png"
 
@@ -691,12 +703,20 @@ url = "https://www.teamleader.eu"
 logo = "teamleader.png"
 
 [[params.users]]
+url = "https://todea.co.kr/"
+logo = "todea.svg"
+
+[[params.users]]
 url = "https://www.unitary.ai/"
 logo = "unitary.png"
 
 [[params.users]]
 url = "https://vitc.gmbh"
 logo = "vitc.png"
+
+[[params.users]]
+url = "https://vpndetection.io/?utm_source=keda&utm_medium=referral&utm_campaign=listing"
+logo = "vpndetection.svg"
 
 [[params.users]]
 url = "https://www.wakacje.pl/"

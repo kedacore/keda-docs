@@ -22,9 +22,8 @@ if (!packageName) {
 
 const packageDir = join(projectDir, "node_modules", packageName);
 const compilerDir = join(packageDir, "dart-sass");
-const compilerCandidates = process.platform === "win32"
-  ? ["sass.bat", "sass.exe", "sass"]
-  : ["sass"];
+const compilerCandidates =
+  process.platform === "win32" ? ["sass.bat", "sass.exe", "sass"] : ["sass"];
 const compiler = compilerCandidates
   .map((name) => join(compilerDir, name))
   .find((path) => existsSync(path));
@@ -33,9 +32,8 @@ if (!compiler) {
   throw new Error(`Dart Sass binary was not installed for ${platform}`);
 }
 
-const hugoCandidates = process.platform === "win32"
-  ? ["hugo.exe", "hugo"]
-  : ["hugo"];
+const hugoCandidates =
+  process.platform === "win32" ? ["hugo.exe", "hugo"] : ["hugo"];
 const hugo = hugoCandidates
   .map((name) => join(projectDir, "node_modules", "hugo-extended", "bin", name))
   .find((path) => existsSync(path));

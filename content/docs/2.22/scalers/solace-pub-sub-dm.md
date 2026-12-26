@@ -12,7 +12,7 @@ go_file = "solace_dm_scaler"
 This specification describes the `solace-direct-messaging` trigger that scales based on a Solace PubSub+ Event Broker direct messaging rates for all the clients in a message vpn that matches a common client name prefix.
 
 > &#128161; **Note:**
-This trigger is for **Direct messaging** only, it provides the ability to scale the number of client instances automatically based upon transient metrics for shared subscriptions (transmitted message rate, transmitted bytes rate, D-1 queue length), all this metrics exists as long as the clients are connected.
+> This trigger is for **Direct messaging** only, it provides the ability to scale the number of client instances automatically based upon transient metrics for shared subscriptions (transmitted message rate, transmitted bytes rate, D-1 queue length), all this metrics exists as long as the clients are connected.
 
 If you need to use **Guaranteed messaging** (Solace PubSub+ Event Broker queue) you should use the `solace-event-queue` trigger.
 
@@ -26,7 +26,7 @@ If you need to use **Guaranteed messaging** (Solace PubSub+ Event Broker queue) 
       clientNamePattern: "client-name-pattern"
       unsafeSSL: "true"
       queuedMessagesFactor: '3'
-      aggregatedClientTxMsgRateTarget: '600'      
+      aggregatedClientTxMsgRateTarget: '600'
       aggregatedClientTxByteRateTarget: '0'
       aggregatedClientAverageTxByteRateTarget: '0'
       aggregatedClientAverageTxMsgRateTarget: '0'
@@ -44,9 +44,9 @@ If you need to use **Guaranteed messaging** (Solace PubSub+ Event Broker queue) 
 
 - `clientNamePattern` - Client name pattern that will be used to identify the clients that are consuming from a shared subscription. (Required). It will be used to match all the client names that match the expression: **' \*client-name-pattern\* '**
 
-- `unsafeSSL` - Flag to enable unsafe host urls (self signed certificates). (Default:  `false`, Optional)
+- `unsafeSSL` - Flag to enable unsafe host urls (self signed certificates). (Default: `false`, Optional)
 
-- `queuedMessagesFactor` - Flag to increase weight on queued messages (D-1) and scale faster to avoid discarding messages. (Default:  `3`, Optional)
+- `queuedMessagesFactor` - Flag to increase weight on queued messages (D-1) and scale faster to avoid discarding messages. (Default: `3`, Optional)
 
 - `aggregatedClientTxMsgRateTarget` - Target number messages per second the clients in the shared subscription are expected to consume, if the actual aggregated messages per second number is greater the number of replicas will be increased. (Default: `0`, Optional)
 
@@ -64,28 +64,32 @@ If you need to use **Guaranteed messaging** (Solace PubSub+ Event Broker queue) 
 
 - Parameters resolving the target host and shared subscription are all **required:** `solaceSempBaseURL`, `messageVpn`, `clientNamePattern`
 
-- **At least** one of `aggregatedClientTxMsgRateTarget`, `aggregatedClientTxByteRateTarget`, `aggregatedClientAverageTxByteRateTarget` or  `aggregatedClientAverageTxMsgRateTarget` is **required**.
+- **At least** one of `aggregatedClientTxMsgRateTarget`, `aggregatedClientTxByteRateTarget`, `aggregatedClientAverageTxByteRateTarget` or `aggregatedClientAverageTxMsgRateTarget` is **required**.
 
 If more than one target values are present, calculation is done for each metric and the metric value resulting in the highest desired replicas will be used. (Standard KEDA/HPA behavior)
 
 For more details please see [Horizontal Pod Autoscaling - Algorithm details](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#algorithm-details)
 
-The `solace-direct-messaging` Scaler polls the Solace SEMP REST API to get transient metrics from connected clients. Currently, the scaler supports basic authentication. `username` and `password` are **required** for the  trigger to function. 
+The `solace-direct-messaging` Scaler polls the Solace SEMP REST API to get transient metrics from connected clients. Currently, the scaler supports basic authentication. `username` and `password` are **required** for the trigger to function.
 
 These values can be set in several different ways:
-  - Use TriggerAuthentication record. See [Authentication Parameters](#authentication-parameters) below.
-  - Alternatively, credentials may be passed from environment variables identified by `usernameFromEnv` and `passwordFromEnv` metadata fields. The values of these fields are the names of environment variables that must be available to the scaler at run-time.
+
+- Use TriggerAuthentication record. See [Authentication Parameters](#authentication-parameters) below.
+- Alternatively, credentials may be passed from environment variables identified by `usernameFromEnv` and `passwordFromEnv` metadata fields. The values of these fields are the names of environment variables that must be available to the scaler at run-time.
 
 ### Authentication Parameters
+
 You can use `TriggerAuthentication` CRD to configure the authenticate by providing a set of IAM credentials.
 
 **Username and Password based authentication:**
+
 - `username` - Required. The username to use to connect to the Solace PubSub+ Event Broker's SEMP endpoint.
 - `password` - Required. The password to use to connect to the Solace PubSub+ Event Broker's SEMP endpoint.
 
 ### Example
-The objects in the example below are declared in `namespace=solace`. It is not required to 
-do so. If you do define a namespace for the configuration objects, then they should all be declared 
+
+The objects in the example below are declared in `namespace=solace`. It is not required to
+do so. If you do define a namespace for the configuration objects, then they should all be declared
 in the same namespace.
 
 ```yaml
@@ -152,7 +156,7 @@ spec:
       #if there are messages queued means we are behind
       queuedMessagesFactor: '3'
       #Metrics
-      aggregatedClientTxMsgRateTarget: '600'      
+      aggregatedClientTxMsgRateTarget: '600'
       aggregatedClientTxByteRateTarget: '0'
       aggregatedClientAverageTxByteRateTarget: '0'
       aggregatedClientAverageTxMsgRateTarget: '0'
@@ -171,5 +175,5 @@ spec:
       key:         SEMP_USER
     - parameter:   password
       name:        solace-secret
-      key:         SEMP_PASSWORD      
+      key:         SEMP_PASSWORD
 ```

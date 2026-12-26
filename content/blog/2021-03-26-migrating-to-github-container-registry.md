@@ -44,10 +44,10 @@ Our container images are being published on [GitHub Container Registry](https://
 
 Because of this, the names of our container images are changing:
 
-| Component      | New Image (GitHub Container Registry)     | Legacy Image (Docker Hub)         |
-| :------------- | :---------------------------------------- | --------------------------------- |
+| Component | New Image (GitHub Container Registry) | Legacy Image (Docker Hub) |
+| :--- | :--- | --- |
 | Metrics Server | `ghcr.io/kedacore/keda-metrics-apiserver` | `kedacore/keda-metrics-apiserver` |
-| Operator       | `ghcr.io/kedacore/keda`                   | `kedacore/keda`                   |
+| Operator | `ghcr.io/kedacore/keda` | `kedacore/keda` |
 
 ## When is this taking place?
 
