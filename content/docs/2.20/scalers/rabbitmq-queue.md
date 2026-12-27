@@ -484,7 +484,7 @@ spec:
       mode: DeliverGetRate
       value: "30"
     authenticationRef:
-      name: rabbitmq-trigger-auth
+      name: keda-trigger-auth-rabbitmq-conn
 ```
 
 #### HTTP protocol (with `PublishedToDeliveredRatio` trigger)
@@ -525,7 +525,7 @@ spec:
       mode: PublishedToDeliveredRatio
       value: "1.1"
     authenticationRef:
-      name: rabbitmq-trigger-auth
+      name: keda-trigger-auth-rabbitmq-conn
 ```
 
 #### HTTP protocol (with `PublishedToDeliveredRatio` trigger used together with `scalingModifiers`)
@@ -567,7 +567,7 @@ spec:
       mode: PublishedToDeliveredRatio
       value: "1"
     authenticationRef:
-      name: rabbitmq-trigger-auth
+      name: keda-trigger-auth-rabbitmq-conn
   - type: rabbitmq
     name: qlen
     metadata:
@@ -576,7 +576,7 @@ spec:
       mode: QueueLength
       value: "100"
     authenticationRef:
-      name: rabbitmq-trigger-auth
+      name: keda-trigger-auth-rabbitmq-conn
   advanced:
     # Bind QueueLength and PublishedToDeliveredRatio together to control trigger value
     scalingModifiers:
@@ -628,5 +628,5 @@ spec:
       mode: ExpectedQueueConsumptionTime
       value: "20"
     authenticationRef:
-      name: rabbitmq-trigger-auth
+      name: keda-trigger-auth-rabbitmq-conn
 ```
