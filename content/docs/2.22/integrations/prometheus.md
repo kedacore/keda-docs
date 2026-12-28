@@ -7,6 +7,10 @@ project = "Prometheus"
 
 ## Prometheus Exporter Metrics
 
+The HTTP and gRPC duration histograms listed below expose `_bucket`, `_sum` and `_count` series. Each `_bucket` series has an additional `le` label specifying the inclusive upper bound of that bucket in seconds, including `+Inf` for the bucket containing all observations. The `_sum` and `_count` series retain the metric's other labels but do not have an `le` label.
+
+When aggregating `_bucket` series for `histogram_quantile()`, keep `le` in the grouping labels so the bucket boundaries are preserved. This applies to both the Operator and Metrics Adapter histograms.
+
 ### Operator
 
 The KEDA Operator exposes Prometheus metrics which can be scraped on port `8080` at `/metrics`. The following metrics are being gathered:
