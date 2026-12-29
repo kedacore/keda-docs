@@ -20,6 +20,10 @@ When validation enforcement is enabled, it's possible to run into a race conditi
 
 This will ensure that if getting the `scaleTargetRef` from the cached client returns `IsNotFound` error, the webhook will attempt to get the object directly from Kubernetes API.
 
+## Restricted Scalers
+
+When the admission webhooks are started with `--enabled-scalers` or `--disabled-scalers`, they reject a new `ScaledObject` or `ScaledJob` that uses a restricted scaler type, and an update that adds one. Updates to a resource that already uses the scaler type are still accepted, so it can be paused or deleted. Set the same flag on the KEDA operator, which is the component that enforces the restriction. See [Restrict the Scalers That Can Be Used](../cluster/#restrict-the-scalers-that-can-be-used).
+
 ## Custom Validations using Kubernetes ValidatingAdmissionPolicy
 
 > ⚠️ FEATURE STATE: Kubernetes v1.30 [stable]
