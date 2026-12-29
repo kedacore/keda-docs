@@ -4,6 +4,12 @@ description = "Details on KEDA Metrics Server"
 weight = 100
 +++
 
+## Checking the operator metrics gRPC endpoint
+
+The KEDA operator exposes the standard `grpc.health.v1.Health` service on its metrics gRPC listener (port `9666` by default). Send `Health/Check` with an empty service name and use the same mutual TLS settings as the metrics client. When probing a Pod by IP, use a server name from the operator's TLS certificate. A serving operator returns `SERVING`.
+
+When leader election is enabled, only the elected operator opens this listener. Standby Pods may pass Kubernetes readiness checks while refusing connections to port `9666`. A proxy that routes metrics traffic can probe each operator endpoint and route only to endpoints that return `SERVING`.
+
 ## Querying metrics exposed by KEDA Metrics Server
 
 The metrics exposed by KEDA Metrics Server can be queried directly using `kubectl`:
