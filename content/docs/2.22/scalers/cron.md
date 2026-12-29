@@ -86,6 +86,14 @@ end: H(0-29) 18 * * *    # between 18:00 and 18:29
 - In day of month, `H` and `H/n` without a range use 1–28. `H/1` is the same as `H`. The step can't be larger than the range.
 - Schedules have minute precision; widen the range to spread them further.
 
+> **Notice:** Be careful when mixing `H` with a fixed time. If `H` resolves to a time after `end`, the window wraps around to the next day:
+>
+> ```yaml
+> start: H 8 * * *   # 8:57 for default/api
+> end: 30 8 * * *    # 8:30, so the window stays open until 8:30 the next day
+> ```
+>
+> Use the same `H` token in `start` and `end`, or ranges that can't overlap, e.g. `start: H(0-14) 8 * * *` with `end: H(30-44) 8 * * *`.
 ### Scale to 0 during off hours
 
 If you want to scale your deployment to 0 outside office hours / working hours,
