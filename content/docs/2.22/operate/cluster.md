@@ -89,6 +89,20 @@ Each loop receives a deterministic delay based on the object's UID. The delay is
 
 The delay applies whenever a polling loop starts or restarts, including object creation, operator restarts, specification changes, and resuming a paused ScaledObject. It can delay the first scale-from-zero evaluation or ScaledJob evaluation by this amount. Subsequent polls use the configured polling interval, and the HPA controller's synchronization interval is unchanged. External push scaler notifications are handled independently of this polling delay.
 
+## External Metrics Authorization Cache
+
+Each HPA requests its metric with a label selector identifying its ScaledObject. Kubernetes includes selectors in delegated authorization reviews and their cache keys, so requests from different HPAs can require separate SubjectAccessReviews even when they use the same identity, namespace, and metric name.
+
+For clusters whose authorization policies do not depend on selectors, the KEDA Metrics Server supports the following command-line flag:
+
+| Metrics Server Flag | Default Value | Description |
+| ------------------- | ------------- | ----------- |
+| `authorization-ignore-selectors` | `false` | Omit label and field selectors from authorization reviews for `list` requests in `external.metrics.k8s.io`, allowing requests with different selectors to share cached reviews. |
+
+Add `--authorization-ignore-selectors=true` to the KEDA Metrics Server deployment's container arguments to enable this optimization. Kubernetes RBAC does not evaluate selectors. If your cluster uses authorization webhooks or other policies that evaluate label or field selectors, leave this flag disabled to preserve those checks.
+
+The flag changes only the attributes sent for authorization. The original selectors still reach the metrics provider to select the requested ScaledObject. User identity, namespace, metric name, and other authorization attributes remain part of each review and its cache key. Authorization for other API groups, non-resource requests, and verbs other than `list` is unchanged. The flag does not change the authorization cache's size or lifetime.
+
 ## HTTP Timeouts
 
 Some scalers issue HTTP requests to external servers (i.e. cloud services). Each applicable scaler uses an HTTP client with its own request timeout, and clients with the same TLS verification mode share a connection pool. By default, each client times out HTTP requests after 3 seconds.
