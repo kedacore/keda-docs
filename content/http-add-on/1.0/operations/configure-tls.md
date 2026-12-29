@@ -66,6 +66,45 @@ The interceptor loads all PEM files from each directory and adds them to the sys
 
 If proper CA trust is not possible, `interceptor.tls.skipVerify` disables certificate verification entirely.
 
+## Backend certificates
+
+When TLS is enabled on the interceptor, it also connects to backends over HTTPS.
+It addresses a backend as `<service>.<namespace>.svc`, which is also the server name sent via SNI and the name the backend certificate is verified against.
+Backend certificates must therefore include `<service>.<namespace>.svc` as a DNS name, as OpenShift service-serving certificates do.
+
+For example, a cert-manager `Certificate` for the Service `my-app` in the namespace `my-ns`:
+
+```yaml
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: my-app-tls
+  namespace: my-ns
+spec:
+  secretName: my-app-tls
+  dnsNames:
+    - my-app.my-ns.svc
+  issuerRef:
+    name: my-issuer
+    kind: Issuer
+```
+
+Keep the following in mind:
+
+- With [direct pod routing](../configure-interceptor/#direct-pod-routing), the interceptor connects to a pod IP but still uses `<service>.<namespace>.svc` for SNI and certificate verification, unless the connection goes through an HTTP proxy, in which case the pod IP is used instead.
+- Cold-start fallback services follow the same rule.
+- If the interceptor uses an HTTP proxy (`HTTPS_PROXY`), `NO_PROXY` is matched against the pod IP when direct pod routing is active (the default), and against `<service>.<namespace>.svc` for Service-hostname connections (such as cold-start fallbacks or when `KEDA_HTTP_DIRECT_POD_ROUTING=false`).
+  Include both `.svc` and the cluster pod CIDR in `NO_PROXY` to keep backend traffic off the proxy.
+- Plain HTTP backends are addressed as `<service>.<namespace>`.
+
+### Upgrading to 1.0
+
+Before 1.0, the interceptor addressed HTTPS backends as `<service>.<namespace>`.
+Before upgrading, make sure every HTTPS backend certificate includes `<service>.<namespace>.svc`.
+Certificates that only list `<service>.<namespace>` fail verification after the upgrade, and requests to those backends return `502 Bad Gateway`.
+A certificate can list both names during the transition.
+If the interceptor uses an HTTP proxy and `NO_PROXY` lists `<service>.<namespace>` entries for HTTPS backends, add `.svc` or the matching `<service>.<namespace>.svc` names so that traffic to those backends keeps bypassing the proxy.
+
 ## SNI-based certificate selection
 
 The interceptor supports serving different TLS certificates from a single TLS listener using Server Name Indication (SNI).
