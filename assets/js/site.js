@@ -18,12 +18,15 @@ function copyPermalink(id) {
     console.error("Clipboard API not available");
     return;
   }
-  navigator.clipboard.writeText(url).then(() => {
-    container.classList.add("copy-text-active");
-    setTimeout(() => container.classList.remove("copy-text-active"), 2500);
-  }, (err) => {
-    console.error("Could not copy text:", err);
-  });
+  navigator.clipboard.writeText(url).then(
+    () => {
+      container.classList.add("copy-text-active");
+      setTimeout(() => container.classList.remove("copy-text-active"), 2500);
+    },
+    (err) => {
+      console.error("Could not copy text:", err);
+    },
+  );
 }
 
 const copyBtns = document.querySelectorAll(".copyBtn");

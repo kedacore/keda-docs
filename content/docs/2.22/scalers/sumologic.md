@@ -12,12 +12,13 @@ go_file = "sumologic_scaler"
 This specification describes the `sumologic` trigger that scales based on Sumo Logic logs searches and metrics queries. The scaler supports three different query types:
 
 - **`logs`** - Scale based on Sumo Logic logs query results
-- **`metrics`** - Scale based on single Sumo Logic metrics query results  
+- **`metrics`** - Scale based on single Sumo Logic metrics query results
 - **`metrics` (multi-query)** - Scale based on multiple combined Sumo Logic metrics queries
 
 Here are examples of the different trigger configurations:
 
 **Logs Query Example:**
+
 ```yaml
 triggers:
 - type: sumologic
@@ -35,6 +36,7 @@ triggers:
 ```
 
 **Single Metrics Query Example:**
+
 ```yaml
 triggers:
 - type: sumologic
@@ -55,6 +57,7 @@ triggers:
 ```
 
 **Multi-Metrics Query Example:**
+
 ```yaml
 triggers:
 - type: sumologic
@@ -109,6 +112,7 @@ triggers:
 You must configure a `TriggerAuthentication` resource to authenticate with Sumo Logic.
 
 **Prerequisites:**
+
 - A Sumo Logic Access ID and Access Key
 
 Authentication is handled through a Kubernetes `Secret` combined with a `TriggerAuthentication`:
@@ -170,4 +174,3 @@ spec:
 - `cooldownPeriod` controls how long KEDA waits before scaling down.
 - `MetricType:` The scaler supports both `AverageValue` and `Value` metric types.
 - Ensure that the Sumo Logic user has **appropriate access** to the queries being executed.
-

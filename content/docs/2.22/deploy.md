@@ -24,37 +24,38 @@ If you’re new to Helm, start by familiarizing yourself with basic Helm command
 
 1. To deploy KEDA using Helm, first add the official KEDA Helm repository:
 
-    ```sh
-   helm repo add kedacore https://kedacore.github.io/charts  
+   ```sh
+   helm repo add kedacore https://kedacore.github.io/charts
    helm repo update
-    ```
+   ```
 
 2. Install `keda` by running:
 
-    **Helm 3**
+   **Helm 3**
 
-    ```sh
-    helm install keda kedacore/keda --namespace keda --create-namespace
-    ```
+   ```sh
+   helm install keda kedacore/keda --namespace keda --create-namespace
+   ```
 
-    This command installs KEDA in a dedicated namespace (keda). You can customize the installation by passing additional configuration values with `--set`, allowing you to adjust parameters like replica counts, scaling metrics, or logging levels. Once installed, verify the deployment by checking the KEDA namespace for running pods:
+   This command installs KEDA in a dedicated namespace (keda). You can customize the installation by passing additional configuration values with `--set`, allowing you to adjust parameters like replica counts, scaling metrics, or logging levels. Once installed, verify the deployment by checking the KEDA namespace for running pods:
 
-    ```sh
-    kubectl get pods -n keda
-    ```
+   ```sh
+   kubectl get pods -n keda
+   ```
 
 To deploy KEDA's Custom Resource Definitions (CRDs) separately from the Helm chart, follow these steps:
 
 1. **Download the CRD YAML File**: Visit the [KEDA GitHub releases page](https://github.com/kedacore/keda/releases) and locate the `keda-2.xx.x-crds.yaml` file corresponding to your desired version.
 2. **Apply the CRDs to Your Cluster**: Use `kubectl` to apply the CRD definitions:
 
-    ```sh
-    kubectl apply -f keda-2.xx.x-crds.yaml
-    ```
+   ```sh
+   kubectl apply -f keda-2.xx.x-crds.yaml
+   ```
 
-    Replace `2.xx.x` with the specific version number you downloaded.
+   Replace `2.xx.x` with the specific version number you downloaded.
 
 By deploying the CRDs separately, you can manage them independently of the Helm chart, providing flexibility in your deployment process.
+
 > 💡 **NOTE:** When upgrading to KEDA version 2.2.1 or later, it's important to address potential issues with CRDs. Starting with v2.2.1, KEDA's Helm chart manages CRDs automatically, which can lead to upgrade failures if you previously installed KEDA using an earlier version. To prevent errors during the upgrade process, such as conflicts or failed deployments, consult KEDA's [troubleshooting guide](https://keda.sh/docs/2.0/troubleshooting/) for detailed instructions on resolving CRD-related issues.
 
 Deploying KEDA with Helm is straightforward and allows easy updates and configuration adjustments, making it a flexible choice for most environments.
@@ -82,7 +83,7 @@ kubectl patch scaledobject <resource-name> -p '{"metadata":{"finalizers":null}}'
 kubectl patch scaledjob <resource-name> -p '{"metadata":{"finalizers":null}}' --type=merge
 ```
 
-Replace \<*resource-name*\> with the specific name of each resource. Removing finalizers ensures that these resources are fully removed, preventing any unintended orphaned resources in your cluster.
+Replace \<_resource-name_\> with the specific name of each resource. Removing finalizers ensures that these resources are fully removed, preventing any unintended orphaned resources in your cluster.
 
 ## Deploying with Operator Hub {#operatorhub}
 
@@ -100,21 +101,21 @@ Search for "KEDA" in Operator Hub, select the KEDA Operator, and click **Install
 
 1. On Operator Hub Marketplace locate and install KEDA operator to namespace `keda`
 2. Create `KedaController` resource named `keda` in namespace `keda`
-![Operator Hub installation](https://raw.githubusercontent.com/kedacore/keda-olm-operator/main/images/keda-olm-install.gif)
-Using Operator Hub simplifies KEDA deployment, offering easy setup and automated lifecycle management within your Kubernetes environment.
+   ![Operator Hub installation](https://raw.githubusercontent.com/kedacore/keda-olm-operator/main/images/keda-olm-install.gif)
+   Using Operator Hub simplifies KEDA deployment, offering easy setup and automated lifecycle management within your Kubernetes environment.
 
 > 💡 **NOTE:** For more details on deploying KEDA with the Operator Hub installation method, refer to the official repository:
-> 
+>
 > [KEDA Operator Hub Repository](https://github.com/kedacore/keda-olm-operator)
-> 
+>
 > This repository provides additional guidance, configuration options, and troubleshooting tips for installing KEDA via Operator Hub in various Kubernetes environments.
-> 
+>
 > For beginners exploring the [`keda-olm-operator repository`](https://github.com/kedacore/keda-olm-operator), the following files and directories are particularly helpful:
 >
 > \- **`README.md`:** This file provides an overview of the project, including installation instructions and usage examples. It's a great starting point to understand the purpose and functionality of the operator.
-> 
+>
 > \- **`config/samples/`**: This directory contains sample YAML files that demonstrate how to configure KEDA resources. Reviewing these samples can help you learn how to define and apply custom resources in your Kubernetes cluster.
-> 
+>
 > \- **`Makefile`**: The `Makefile` includes commands for building and deploying the operator. Examining this file can give you insights into the development and deployment processes used in the project.
 
 ### Uninstalling
@@ -151,11 +152,11 @@ kubectl apply --server-side -f keda-2.22.0-core.yaml
 
 The `--server-side` flag allows Kubernetes to manage complex resources, like CRDs and admission webhooks, directly on the server. This approach reduces conflicts and ensures configurations are efficiently merged. For more information, see [this issue](https://github.com/kedacore/keda/issues/4740).
 
-> 💡 **NOTE:**  If you prefer working directly from the [KEDA GitHub repository](https://github.com/kedacore/keda), you can find the necessary YAML files in the `/config` directory. Cloning the repository allows you to manage and deploy KEDA configurations locally:
+> 💡 **NOTE:** If you prefer working directly from the [KEDA GitHub repository](https://github.com/kedacore/keda), you can find the necessary YAML files in the `/config` directory. Cloning the repository allows you to manage and deploy KEDA configurations locally:
 >
 > ```sh
 > git clone https://github.com/kedacore/keda && cd keda
-> 
+>
 > VERSION=2.22.0 make deploy
 > ```
 >
@@ -203,8 +204,8 @@ Before deploying KEDA on [**MicroK8s**](https://microk8s.io/), ensure that you h
 
 Additionally, confirm that your MicroK8s setup includes the **Helm 3** and **DNS** add-ons:
 
-* **Helm 3**: KEDA utilizes Helm charts for deployment, making Helm 3 essential for managing KEDA's installation and configuration.
-* **DNS**: Kubernetes services rely on DNS for internal communication. Enabling the DNS add-on ensures that KEDA components can resolve service names within the cluster, facilitating proper operation.
+- **Helm 3**: KEDA utilizes Helm charts for deployment, making Helm 3 essential for managing KEDA's installation and configuration.
+- **DNS**: Kubernetes services rely on DNS for internal communication. Enabling the DNS add-on ensures that KEDA components can resolve service names within the cluster, facilitating proper operation.
 
 ### Installing
 
@@ -220,7 +221,7 @@ To install KEDA on MicroK8s, start by enabling necessary add-ons and then deploy
 
    ```sh
    microk8s helm3 repo add kedacore https://kedacore.github.io/charts
-   
+
    microk8s helm3 repo update
    ```
 
@@ -265,9 +266,9 @@ To help you begin with KEDA, we'll walk through a straightforward example that d
 
 Before starting, ensure you have the following:
 
-* **Kubernetes Cluster**: A running Kubernetes cluster. You can use Minikube, Kind, or any cloud-based Kubernetes service.
-* **kubectl**: The Kubernetes command-line tool, configured to interact with your cluster.
-* **KEDA Installed**: KEDA should be installed in your cluster.
+- **Kubernetes Cluster**: A running Kubernetes cluster. You can use Minikube, Kind, or any cloud-based Kubernetes service.
+- **kubectl**: The Kubernetes command-line tool, configured to interact with your cluster.
+- **KEDA Installed**: KEDA should be installed in your cluster.
 
 ### Step 1: Deploy a Sample Application
 
@@ -297,7 +298,7 @@ We'll deploy a simple application that responds to HTTP requests. For this examp
                  - "-text=Hello, KEDA!"
               ports:
                  - containerPort: 5678
-      ```
+   ```
 
 2. **Apply the Deployment**: Run the following command to create the deployment:
 
@@ -359,14 +360,15 @@ We'll create a `ScaledObject` to enable KEDA to scale our deployment based on HT
            metadata:
               serverAddress: http://prometheus-server.default.svc.cluster.local:9090
               threshold: '5'
-              query: sum(rate(http_requests_total[1m])) 
+              query: sum(rate(http_requests_total[1m]))
    ```
 
    > 💡 **NOTE:** This example assumes you have Prometheus installed in your cluster and scraping metrics from your application. Adjust the `serverAddress` and `query` as needed.
+
 2. **Apply the ScaledObject**: Run the following command to create the ScaledObject:
 
    ```sh
-   kubectl apply -f scaledobject.yaml   
+   kubectl apply -f scaledobject.yaml
    ```
 
 ### Step 4: Test the Scaling Behavior
@@ -381,6 +383,7 @@ To observe KEDA's scaling in action:
    ```
 
    Replace `<EXTERNAL-IP>` with the external IP address obtained earlier.
+
 2. **Monitor Scaling:** Run the following command to watch the scaling behavior:
 
    ```sh
@@ -393,10 +396,10 @@ To observe KEDA's scaling in action:
 
 After completing the exercise, clean up the resources:
 
-   ```sh
-   kubectl delete -f scaledobject.yaml
-   kubectl delete -f service.yaml
-   kubectl delete -f deployment.yaml
-   ```
+```sh
+kubectl delete -f scaledobject.yaml
+kubectl delete -f service.yaml
+kubectl delete -f deployment.yaml
+```
 
 This example provides a hands-on introduction to KEDA's event-driven scaling capabilities. By following these steps, you can see how KEDA integrates with Kubernetes to scale applications based on external events.

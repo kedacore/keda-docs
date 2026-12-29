@@ -45,16 +45,16 @@ triggers:
 - `eventHubNameFromEnv` - Name of the environment variable that provides the name of the Event Hub, containing the messages. (Optional)
 - `storageAccountName` - Account name for blob storage used for checkpoints. (Required when `storageConnectionFromEnv` is not specified. The storage account name is the first part in the hostname of a Blob Storage endpoint. E.g.: for `examplename.blob.core.windows.net` the account name is `examplename`.)
 - `checkpointStrategy` - configure the checkpoint behaviour of different Event Hub SDKs. (Values: `azureFunction`, `blobMetadata`, `goSdk`, default: `""`, Optional)
-    - `azureFunction` - Suitable for Azure Functions & Azure WebJobs SDK. This is the default setting, when `blobcontainer` is not specified.
-    - `blobMetadata` - For all implementations that store checkpoint information on blob metadata such as current C#, Python, Java and JavaScript Event Hub SDKs.
-    - `goSdk` - For all implementations using the [Golang SDK](https://github.com/Azure/azure-event-hubs-go)'s checkpointing.
-    - `dapr` - Suitable for older Dapr pubsub and bindings
-      - Compatible Dapr versions:
-        - pubsub components: 1.6, 1.7, 1.8, 1.9
-        - bindings: 1.9
-      - For newer Dapr versions, use the `blobMetadata` strategy.
-      - For older Dapr versions, use the `goSdk` strategy.
-    - When no checkpoint strategy is specified, the Event Hub scaler will use backwards compatibility and able to scale older implementations of C#, Python or Java Event Hub SDKs. (see "Legacy checkpointing"). If this behaviour should be used, `blobContainer` is also required.
+  - `azureFunction` - Suitable for Azure Functions & Azure WebJobs SDK. This is the default setting, when `blobcontainer` is not specified.
+  - `blobMetadata` - For all implementations that store checkpoint information on blob metadata such as current C#, Python, Java and JavaScript Event Hub SDKs.
+  - `goSdk` - For all implementations using the [Golang SDK](https://github.com/Azure/azure-event-hubs-go)'s checkpointing.
+  - `dapr` - Suitable for older Dapr pubsub and bindings
+    - Compatible Dapr versions:
+      - pubsub components: 1.6, 1.7, 1.8, 1.9
+      - bindings: 1.9
+    - For newer Dapr versions, use the `blobMetadata` strategy.
+    - For older Dapr versions, use the `goSdk` strategy.
+  - When no checkpoint strategy is specified, the Event Hub scaler will use backwards compatibility and able to scale older implementations of C#, Python or Java Event Hub SDKs. (see "Legacy checkpointing"). If this behaviour should be used, `blobContainer` is also required.
 - `cloud` - Name of the cloud environment that the Event Hub belongs to. (Values: `AzurePublicCloud`, `AzureUSGovernmentCloud`, `AzureChinaCloud`, `AzureGermanCloud`, `Private`, Default: `AzurePublicCloud`, Optional)
 - `endpointSuffix` - Service Bus endpoint suffix of the cloud environment. (Required when `cloud` is set to `Private`, e.g. `servicebus.cloudapi.de` for `AzureGermanCloud`).
 - `storageEndpointSuffix` - Blob Storage endpoint of the cloud environment. (Required when `cloud` is set to `Private`, e.g. `airgap.example`. Do not include the `blob` part of the endpoint.)
@@ -72,9 +72,9 @@ You can authenticate by using pod identity or connection string authentication.
 **Connection String Authentication:**
 
 - `connection` - Connection string for the Azure Event Hubs Namespace.
-  
+
   The following formats are supported.
-  
+
   - With **SharedAccessKey** - `Endpoint=sb://<sb>.servicebus.windows.net/;SharedAccessKeyName=<key name>;SharedAccessKey=<key value>;EntityPath=<hub-name>`.
 
 - `storageConnection` - Connection string for the Azure Storage Account used to store checkpoint information.
@@ -105,16 +105,16 @@ When you do so, the Event Hub scaler will depend on the existence of two configu
 The list of available checkpointing strategies can be found in the trigger specification [section](#trigger-specification). The way checkpoints are stored
 has changed with updates to the EventHub SDKs.
 
-* **Legacy behaviour:** The older implementations are based on the `EventProcessorHost` client, which stores the checkpoint information as contents of
-the storage blob. This is the default behaviour when no `checkpointStrategy` is specified.
-This is applicable for the following scenarios:
+- **Legacy behaviour:** The older implementations are based on the `EventProcessorHost` client, which stores the checkpoint information as contents of
+  the storage blob. This is the default behaviour when no `checkpointStrategy` is specified.
+  This is applicable for the following scenarios:
   - .NET applications using `Microsoft.Azure.EventHubs` NuGet package.
   - Java applications using `azure-eventhubs-eph` package.
   - Python applications using `azure-eventhub` package below v5.
 
-* **Current behaviour:** The newer implementations are based on the `EventProcessorClient`, which stores the checkpoint information as metadata on
-the storage blob. This is the behaviour when `checkpointStrategy` is set to `blobMetadata`.
-This is applicable for the following scenarios:
+- **Current behaviour:** The newer implementations are based on the `EventProcessorClient`, which stores the checkpoint information as metadata on
+  the storage blob. This is the behaviour when `checkpointStrategy` is set to `blobMetadata`.
+  This is applicable for the following scenarios:
   - .NET applications using `Azure.Messaging.EventHubs` NuGet package.
   - Python applications using `azure-eventhub` v5.
   - .NET Azure Functions using `Microsoft.Azure.WebJobs.Extensions.EventHubs` v5.

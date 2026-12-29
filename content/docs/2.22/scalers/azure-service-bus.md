@@ -56,11 +56,11 @@ You can authenticate by using pod identity or connection string authentication.
 
 **Connection String Authentication:**
 
-- `connection` - Connection string for the Azure Service Bus Namespace. 
-  
+- `connection` - Connection string for the Azure Service Bus Namespace.
+
   The following formats are supported.
-  
-  - With **SharedAccessKey** - 
+
+  - With **SharedAccessKey** -
     `Endpoint=sb://<sb>.servicebus.windows.net/;SharedAccessKeyName=<key name>;SharedAccessKey=<key value>`
   - With **SharedAccessSignature** -  
     `Endpoint=sb://<sb>.servicebus.windows.net/;SharedAccessSignature=SharedAccessSignature sig=<signature-string>&se=<expiry>&skn=<keyName>&sr=<URL-encoded-resourceURI>`  
@@ -116,6 +116,7 @@ spec:
 When KEDA logs show errors similar to `invalid queue runtime properties: no CountDetails element` it usually is caused because of throttling by Azure Service Bus.
 
 Consider applying one of the following mitigations:
+
 - Scaling the Azure Service Bus namespace to a higher SKU, or use premium
 - Increase the polling interval of the ScaledObject/ScaledJob
 - Use [caching of metrics](../concepts/scaling-deployments/#caching-metrics)

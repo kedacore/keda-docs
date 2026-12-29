@@ -31,7 +31,7 @@ triggers:
     appInsightsResourceURL: https://api.applicationinsights.airgap.io/
     # Required when cloud = Private.
     activeDirectoryEndpoint: https://login.airgap.example/
-    ignoreNullValues: true # Default is `false`. Set to `true` to ignore any errors with data extraction from a successful query. Set to `false` the scaler will return error when null values are discovered 
+    ignoreNullValues: true # Default is `false`. Set to `true` to ignore any errors with data extraction from a successful query. Set to `false` the scaler will return error when null values are discovered
 ```
 
 This scaler is backed by the Azure Application Insights REST API. Please see [this](https://docs.microsoft.com/en-us/rest/api/application-insights/metrics/get) page
@@ -81,6 +81,7 @@ The principal will need `Monitoring Reader` access to query metrics from the App
 ### Example
 
 The following example illustrates the use of a TriggerAuthentication to connect to Application Insights.
+
 ```yaml
 apiVersion: v1
 kind: Secret
@@ -136,6 +137,7 @@ spec:
 ```
 
 The following example illustrates the use of environment variables to connect to Application Insights.
+
 ```yaml
 apiVersion: v1
 kind: Secret

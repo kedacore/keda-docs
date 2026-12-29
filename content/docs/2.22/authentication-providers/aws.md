@@ -9,7 +9,7 @@ You can tell KEDA to use AWS Pod Identity Webhook via `podIdentity.provider`.
 ```yaml
 podIdentity:
   provider: aws
-  roleArn: <role-arn> # Optional. 
+  roleArn: <role-arn> # Optional.
   identityOwner: keda|workload # Optional. If not set, 'keda' is default value. Mutually exclusive with 'roleArn' (if set)
 ```
 
@@ -20,11 +20,11 @@ podIdentity:
 
 > ⚠️ **NOTE:** `podIdentity.roleArn` and `podIdentity.identityOwner` are mutually exclusive, setting both is not supported.
 
-## How to use 
+## How to use
 
 AWS IRSA will give access to pods with service accounts having appropriate annotations. ([official docs](https://aws.amazon.com/es/blogs/opensource/introducing-fine-grained-iam-roles-service-accounts/)) You can set these annotations on the KEDA Operator service account.
 
-This can be done for you during deployment with Helm with the following flags: 
+This can be done for you during deployment with Helm with the following flags:
 
 1. `--set podIdentity.aws.irsa.enabled=true`
 2. `--set podIdentity.aws.irsa.roleArn={aws-arn-role}`
@@ -35,7 +35,7 @@ If you would like to use the same IAM credentials as your workload is currently 
 
 **Regional STS endpoints**
 
-- If you’re using **`identityOwner: keda`** (the operator’s IRSA role), annotate the **`keda-operator`** ServiceAccount in the `keda` namespace.  
+- If you’re using **`identityOwner: keda`** (the operator’s IRSA role), annotate the **`keda-operator`** ServiceAccount in the `keda` namespace.
 - If you’re using **`identityOwner: workload`** (the default), annotate **your workload’s** ServiceAccount (the one your Deployment uses).
 
 ```yaml
@@ -48,16 +48,16 @@ metadata:
     eks.amazonaws.com/role-arn: <YOUR_IRSA_ROLE_ARN>
     # Required for regional STS endpoints (e.g. eu-west-1)
     eks.amazonaws.com/sts-regional-endpoints: "true"
- ```
+```
 
 ### When do you need regional STS endpoints?
 
 By default, AWS STS calls go to the global endpoint (`sts.amazonaws.com`).  
-Some regions (for example **eu-west-1**, **ap-northeast-1**, **ap-southeast-2**) require or strongly recommend using their **regional STS endpoint** (e.g. `sts.eu-west-1.amazonaws.com`).  
+Some regions (for example **eu-west-1**, **ap-northeast-1**, **ap-southeast-2**) require or strongly recommend using their **regional STS endpoint** (e.g. `sts.eu-west-1.amazonaws.com`).
 
 If you see errors like:
 
-```
+```text
 AccessDenied: Not authorized to perform sts:AssumeRoleWithWebIdentity
 ```
 
@@ -96,6 +96,7 @@ Attach the desired policies to KEDA's role, granting the access permissions that
 ```
 
 ### Using KEDA role to assume workload role using AssumeRoleWithWebIdentity
+
 In this case, KEDA will use its own (k8s) service account to assume workload role (and to use workload's role attached policies). This scenario requires that KEDA service account is trusted for requesting the role using AssumeRoleWithWebIdentity.
 
 This is an example of how role policy could look like:
@@ -151,6 +152,7 @@ This is an example of how KEDA's role policy could look like:
   ]
 }
 ```
+
 This can be extended so that KEDA can assume multiple workload roles, either as an explicit array of role ARNs, or with a wildcard.
 This policy attached to KEDA's role will allow KEDA to assume other roles, now you have to allow the workload roles you want to use all allow to being assumed by the KEDA operator role. To achieve this, you have to add a trusted relation to the workload role:
 

@@ -9,13 +9,13 @@ description = "How you can get involved with the KEDA ecosystem"
 
 ## End-Users
 
- A variety of users are autoscaling applications with KEDA:
+A variety of users are autoscaling applications with KEDA:
 
 {{< user-icons >}}
 
 ## Partners
 
- KEDA is community-supported and built by our community, including the following companies:
+KEDA is community-supported and built by our community, including the following companies:
 
 {{< partners-icons >}}
 

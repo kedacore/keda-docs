@@ -227,38 +227,38 @@ NAMESPACE=default
 
 ### HTTPScaledObject → InterceptorRoute
 
-| HTTPScaledObject field                            | InterceptorRoute field                                  |
-| ------------------------------------------------- | ------------------------------------------------------- |
-| `spec.hosts`                                      | `spec.rules[].hosts`                                    |
-| `spec.pathPrefixes`                               | `spec.rules[].paths[].value`                            |
-| `spec.headers`                                    | `spec.rules[].headers`                                  |
-| `spec.scaleTargetRef.service`                     | `spec.target.service`                                   |
-| `spec.scaleTargetRef.port`                        | `spec.target.port`                                      |
-| `spec.scaleTargetRef.portName`                    | `spec.target.portName`                                  |
-| `spec.coldStartTimeoutFailoverRef.service`        | `spec.coldStart.fallback.service.name`                  |
-| `spec.coldStartTimeoutFailoverRef.port`           | `spec.coldStart.fallback.service.port`                  |
-| `spec.coldStartTimeoutFailoverRef.portName`       | `spec.coldStart.fallback.service.portName`              |
+| HTTPScaledObject field | InterceptorRoute field |
+| --- | --- |
+| `spec.hosts` | `spec.rules[].hosts` |
+| `spec.pathPrefixes` | `spec.rules[].paths[].value` |
+| `spec.headers` | `spec.rules[].headers` |
+| `spec.scaleTargetRef.service` | `spec.target.service` |
+| `spec.scaleTargetRef.port` | `spec.target.port` |
+| `spec.scaleTargetRef.portName` | `spec.target.portName` |
+| `spec.coldStartTimeoutFailoverRef.service` | `spec.coldStart.fallback.service.name` |
+| `spec.coldStartTimeoutFailoverRef.port` | `spec.coldStart.fallback.service.port` |
+| `spec.coldStartTimeoutFailoverRef.portName` | `spec.coldStart.fallback.service.portName` |
 | `spec.coldStartTimeoutFailoverRef.timeoutSeconds` | `spec.timeouts.readiness` (as `Duration`, e.g. `"30s"`) |
-| `spec.scalingMetric.concurrency.targetValue`      | `spec.scalingMetric.concurrency.targetValue`            |
-| `spec.scalingMetric.requestRate.targetValue`      | `spec.scalingMetric.requestRate.targetValue`            |
-| `spec.scalingMetric.requestRate.window`           | `spec.scalingMetric.requestRate.window`                 |
-| `spec.scalingMetric.requestRate.granularity`      | `spec.scalingMetric.requestRate.granularity`            |
-| `spec.targetPendingRequests`                      | `spec.scalingMetric`                                    |
-| `spec.timeouts.conditionWait`                     | `spec.timeouts.readiness`                               |
-| `spec.timeouts.responseHeader`                    | `spec.timeouts.responseHeader`                          |
-| _(new)_                                           | `spec.timeouts.request`                                 |
+| `spec.scalingMetric.concurrency.targetValue` | `spec.scalingMetric.concurrency.targetValue` |
+| `spec.scalingMetric.requestRate.targetValue` | `spec.scalingMetric.requestRate.targetValue` |
+| `spec.scalingMetric.requestRate.window` | `spec.scalingMetric.requestRate.window` |
+| `spec.scalingMetric.requestRate.granularity` | `spec.scalingMetric.requestRate.granularity` |
+| `spec.targetPendingRequests` | `spec.scalingMetric` |
+| `spec.timeouts.conditionWait` | `spec.timeouts.readiness` |
+| `spec.timeouts.responseHeader` | `spec.timeouts.responseHeader` |
+| _(new)_ | `spec.timeouts.request` |
 
 ### HTTPScaledObject → ScaledObject
 
-| HTTPScaledObject field           | ScaledObject field               |
-| -------------------------------- | -------------------------------- |
-| `spec.scaleTargetRef.name`       | `spec.scaleTargetRef.name`       |
+| HTTPScaledObject field | ScaledObject field |
+| --- | --- |
+| `spec.scaleTargetRef.name` | `spec.scaleTargetRef.name` |
 | `spec.scaleTargetRef.apiVersion` | `spec.scaleTargetRef.apiVersion` |
-| `spec.scaleTargetRef.kind`       | `spec.scaleTargetRef.kind`       |
-| `spec.replicas.min`              | `spec.minReplicaCount`           |
-| `spec.replicas.max`              | `spec.maxReplicaCount`           |
-| `spec.scaledownPeriod`           | `spec.cooldownPeriod`            |
-| `spec.initialCooldownPeriod`     | `spec.initialCooldownPeriod`     |
+| `spec.scaleTargetRef.kind` | `spec.scaleTargetRef.kind` |
+| `spec.replicas.min` | `spec.minReplicaCount` |
+| `spec.replicas.max` | `spec.maxReplicaCount` |
+| `spec.scaledownPeriod` | `spec.cooldownPeriod` |
+| `spec.initialCooldownPeriod` | `spec.initialCooldownPeriod` |
 
 ## What's Next
 

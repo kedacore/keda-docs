@@ -36,6 +36,7 @@ triggers:
 The metric name will be generated automatically based on the trigger index and the resource identifiers, for example: **s0-gcp-spanner-instanceId-databaseId-projectId**.
 
 You can provide in the metadata either `credentialsFromEnv` or `credentialsFromEnvFile`.
+
 - `credentialsFromEnv` - Set to the name of the environment variable that holds the credential information.
 - `credentialsFromEnvFile` - Set to the name of a json file that holds the credential information.
 

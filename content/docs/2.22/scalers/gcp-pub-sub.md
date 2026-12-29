@@ -39,12 +39,11 @@ The Google Cloud Platform (GCP) Pub/Sub trigger allows you to scale based on any
 
 - `aggregation` - The aggregation function used to aggregate the metric. (Values: mean, median, variance, stddev, sum, count, percentileX (X: an integer in the range 0 to 100), Required for metrics with value type `DISTRIBUTION`)
 
-
 - `activationValue` - Target value for activating the scaler. Learn more about activation [here](./../concepts/scaling-deployments.md#activating-and-scaling-thresholds).(Default: `0`, Optional, This value can be a float)
 
 - `timeHorizon` - Time range for which you want to retrieve the metrics. (Default: `2m` and Default with aggregation field: `5m`)
 
-- `valueIfNull` - Value returned if request returns no timeseries.(Default: `""`, Optional, This value can be a float) 
+- `valueIfNull` - Value returned if request returns no timeseries.(Default: `""`, Optional, This value can be a float)
 
 - `subscriptionName` defines the subscription that should be monitored. You can use different formulas:
   - Just the subscription name, in which case you will reference a subscription from the current project or the one specified in the credentials file used.
@@ -61,8 +60,8 @@ The Google Cloud Platform (GCP) Pub/Sub trigger allows you to scale based on any
 Here's an [example](https://github.com/kedacore/sample-go-gcppubsub).
 
 ### Authentication Parameters
-You can use `TriggerAuthentication` CRD to configure the authenticate by providing the service account credentials in JSON.
 
+You can use `TriggerAuthentication` CRD to configure the authenticate by providing the service account credentials in JSON.
 
 **Credential based authentication:**
 

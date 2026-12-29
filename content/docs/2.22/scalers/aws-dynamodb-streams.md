@@ -62,7 +62,6 @@ The user will need access to read properties from the specified AWS DynamoDB and
 
 #### Scaling a deployment using IAM Role
 
-
 ```yaml
 apiVersion: v1
 kind: Secret
@@ -100,7 +99,6 @@ spec:
       tableName: keda-events
       shardCount: "2"
 ```
-
 
 #### Scaling a deployment using IAM Users
 

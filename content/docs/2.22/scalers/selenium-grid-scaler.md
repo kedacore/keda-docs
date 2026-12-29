@@ -35,7 +35,7 @@ triggers:
 
 - `url` - Graphql url of your Selenium Grid. Refer to the Selenium Grid's documentation [here](https://www.selenium.dev/documentation/en/grid/grid_4/graphql_support/) to for more info. If endpoint requires authentication, you can use `TriggerAuthentication` to provide the credentials instead of embedding in the URL.
 - `browserName` - Name of browser that usually gets passed in the browser capability. Refer to the [Selenium Grid's](https://www.selenium.dev/documentation/en/getting_started_with_webdriver/browsers/) and [WebdriverIO's](https://webdriver.io/docs/options/#capabilities) documentation for more info. (Optional)
-- `sessionBrowserName` -  Name of the browser when it is an active session, only set if `BrowserName` changes between the queue and the active session. See the Edge example below for further detail. (Optional)
+- `sessionBrowserName` - Name of the browser when it is an active session, only set if `BrowserName` changes between the queue and the active session. See the Edge example below for further detail. (Optional)
 - `browserVersion` - Version of browser that usually gets passed in the browser capability. Refer to the [Selenium Grid's](https://www.selenium.dev/documentation/en/getting_started_with_webdriver/browsers/) and [WebdriverIO's](https://webdriver.io/docs/options/#capabilities) documentation for more info. (Optional)
 - `unsafeSsl` - Skip certificate validation when connecting over HTTPS. (Values: `true`, `false`, Default: `false`, Optional)
 - `activationThreshold` - Target value for activating the scaler. Learn more about activation [here](./../concepts/scaling-deployments.md#activating-and-scaling-thresholds). (Default: `0`, Optional)
@@ -46,6 +46,7 @@ triggers:
 - `includeOngoingSessions` - Whether on-going sessions are counted towards the metric, in addition to the requests waiting in the session queue. Must be set to `false` when used with a `ScaledJob` that uses the `accurate` or `eager` scaling strategy, see [Scaling with `ScaledJob`](#scaling-with-scaledjob) below. (Values: `true`, `false`, Default: `true`, Optional)
 
 **Trigger Authentication**
+
 - `username` - Username for basic authentication in GraphQL endpoint instead of embedding in the URL. (Optional)
 - `password` - Password for basic authentication in GraphQL endpoint instead of embedding in the URL. (Optional)
 - `authType` - Type of authentication to be used. This can be set to `Bearer` or `OAuth2` in case Selenium Grid behind an Ingress proxy with other authentication types. (Optional)
@@ -54,6 +55,7 @@ triggers:
 ### Example
 
 ---
+
 #### Selenium Grid scaler trigger metadata for Chrome browser with `platformNane` and empty `browserVersion`
 
 Here is a full example of scaled object definition using Selenium Grid trigger:
@@ -102,6 +104,7 @@ spec:
 ```
 
 Noted:
+
 - From `v2.16.1+`, the trigger metadata `browserVersion`, `platformName` is recommended to be set explicitly to have the correct scaling behavior (especially when your Grid includes autoscaling Nodes, non-autoscaling Nodes, relay Nodes, etc.). Besides that, in client binding, it is also recommended to set the `browserVersion`, `platformName` to align with the trigger metadata. Please see below examples for more details.
 
 The above example will create Chrome browser nodes equal to the requests pending in session queue for Chrome browser, which is created from client. For example in Python binding
@@ -171,6 +174,7 @@ When the request capabilities match with scaler trigger metadata, the scaler wil
 Now, the request can be picked up by the Node and the session is created. Session queue will be cleared and the scaler will not create a new Node until the next request comes in.
 
 ---
+
 #### Selenium Grid scaler trigger metadata for Chrome browser with `browserVersion` and `platformName`
 
 Moreover, at the same time, you can create one more scaled object for Chrome browser request with specific `browserVersion`. For example
@@ -293,6 +297,7 @@ driver = webdriver.Remote(options=options, command_executor=SELENIUM_GRID_URL)
 ```
 
 ---
+
 #### Selenium Grid scaler trigger metadata with extra `capabilities`
 
 For an advanced use case, you also can set custom capabilities for matching specific Nodes in the scaler trigger metadata. For example
@@ -359,6 +364,7 @@ driver = webdriver.Remote(options=options, command_executor=SELENIUM_GRID_URL)
 ```
 
 ---
+
 #### Selenium Grid scaler trigger metadata for Firefox browser
 
 ```yaml
@@ -413,6 +419,7 @@ driver = webdriver.Remote(options=options, command_executor=SELENIUM_GRID_URL)
 ```
 
 ---
+
 #### Selenium Grid scaler trigger metadata for Edge browser
 
 Similarly, for Edge. Note that for Edge you must set the `sessionBrowserName` to `msedge` inorder for scaling to work properly.
@@ -470,6 +477,7 @@ driver = webdriver.Remote(options=options, command_executor=SELENIUM_GRID_URL)
 ```
 
 ---
+
 #### Selenium Grid scaler trigger metadata for Chrome browser with `nodeMaxSessions`
 
 In case you want to scale from 0 (`minReplicaCount: 0`), and browser nodes are configured different `--max-sessions` greater than 1, you can set `nodeMaxSessions` for scaler align with number of slots available per node to have the correct scaling behavior.
@@ -523,6 +531,7 @@ spec:
 ```
 
 ---
+
 #### Scaling with `ScaledJob`
 
 Browser Nodes can also be scaled as Kubernetes Jobs with a `ScaledJob`, so that every Node serves exactly one session and is then torn down. In that setup, the value of `includeOngoingSessions` has to match the `scalingStrategy` of the `ScaledJob`.
@@ -530,7 +539,7 @@ Browser Nodes can also be scaled as Kubernetes Jobs with a `ScaledJob`, so that 
 By default (`includeOngoingSessions: true`), the scaler reports the number of requests waiting in the session queue **plus** the on-going sessions, which is the total number of Nodes the Grid needs. That total is only correct when the consumer deducts the work already running:
 
 - A `ScaledObject` (via the HPA) deducts running replicas, and a `ScaledJob` with the `default` or `custom` strategy deducts the running Job count. On-going sessions are served by those running Nodes, so they cancel out in the subtraction and the result is the number of **new** Nodes to create.
-- A `ScaledJob` with the `accurate` strategy deducts only the *pending* Job count, and the `eager` strategy deducts running plus pending Jobs bounded by `maxScale`. Neither re-adds the running work, so on-going sessions would be counted again on every polling cycle, creating Nodes that are never needed and never scale back down (see [SeleniumHQ/docker-selenium#3167](https://github.com/SeleniumHQ/docker-selenium/issues/3167)). Set `includeOngoingSessions: "false"` for these strategies, so that the scaler only reports the requests waiting in the session queue.
+- A `ScaledJob` with the `accurate` strategy deducts only the _pending_ Job count, and the `eager` strategy deducts running plus pending Jobs bounded by `maxScale`. Neither re-adds the running work, so on-going sessions would be counted again on every polling cycle, creating Nodes that are never needed and never scale back down (see [SeleniumHQ/docker-selenium#3167](https://github.com/SeleniumHQ/docker-selenium/issues/3167)). Set `includeOngoingSessions: "false"` for these strategies, so that the scaler only reports the requests waiting in the session queue.
 
 | Scaled resource | `scalingStrategy` | Recommended `includeOngoingSessions` | Metric reported by the scaler |
 | --- | --- | --- | --- |

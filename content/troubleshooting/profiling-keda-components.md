@@ -25,9 +25,11 @@ profiling:
 
 If not using the Helm chart then you can enable the profiling on each on of components by specifying the
 following argument in the respective container
+
 ```bash
 --profiling-bind-address=":8082"
 ```
+
 and it will be exposed on the port you specified.
 
 After enabling it you can port-forward or expose the service and use tool like go tool pprof in order to get profiling data.

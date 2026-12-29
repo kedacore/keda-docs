@@ -1,0 +1,5 @@
+{
+  "embeddedLanguageFormatting": "off",
+  "proseWrap": "preserve",
+  "plugins": ["./scripts/prettier-plugin-compact-tables.mjs"]
+}

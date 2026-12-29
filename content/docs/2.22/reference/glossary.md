@@ -17,7 +17,7 @@ A primary role held by the KEDA operator. The Agent activates and deactivates Ku
 
 [In Kubernetes](https://kubernetes.io/docs/reference/glossary/?fundamental=true#term-cluster), a set of one or more nodes that run containerized applications.
 
-## CRD 
+## CRD
 
 Custom Resource Definition. [In Kubernetes](https://kubernetes.io/docs/reference/glossary/?fundamental=true#term-CustomResourceDefinition), a custom resource that extends the Kubernetes API with custom resources like ScaledObjects that have custom fields and behavior.
 
@@ -37,11 +37,11 @@ An open-source monitoring platform that can visualize metrics collected by KEDA.
 
 gRPC Remote Procedure Calls (gRPC). An open-source remote procedure call framework used by KEDA components to communicate.
 
-## HPA 
+## HPA
 
 Horizontal Pod Autoscaler. Kubernetes autoscaler. By default, scales based on CPU/memory usage. KEDA uses HPA to scale Kubernetes clusters and deployments.
 
-## KEDA 
+## KEDA
 
 Kubernetes Event-Driven Autoscaling. A single-purpose, lightweight autoscaler that can scale a Kubernetes workload based on event metrics.
 
@@ -49,7 +49,7 @@ Kubernetes Event-Driven Autoscaling. A single-purpose, lightweight autoscaler th
 
 Measurement of an event source such as queue length or response lag that KEDA uses to determine scaling.
 
-## OpenTelemetry 
+## OpenTelemetry
 
 An observability framework used by KEDA to instrument applications and collect metrics.
 

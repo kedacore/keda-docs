@@ -67,7 +67,7 @@ You can use the `TriggerAuthentication` CRD to configure the authentication by p
 
 The AD identity that will be used requires `DatabaseViewer` role to query metrics from the Data Explorer Cluster.
 
-💡You can use [this guide ](https://docs.microsoft.com/en-us/cli/azure/kusto/database?view=azure-cli-latest#az-kusto-database-add-principal) to assign your principal with the right access permissions through the Azure CLI.
+💡You can use [this guide](https://docs.microsoft.com/en-us/cli/azure/kusto/database?view=azure-cli-latest#az-kusto-database-add-principal) to assign your principal with the right access permissions through the Azure CLI.
 
 **Credential based authentication:**
 

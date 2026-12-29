@@ -88,7 +88,6 @@ Parameters used for configuring TLS authentication. Note this can not be used to
 - `key` - Key for client authentication. (Optional)
 - `keyPassword` - If set the `keyPassword` is used to decrypt the provided `key`. (Optional)
 
-
 ### Example
 
 Here is an example of how to deploy a scaled object with the `redis-sentinel` scale trigger which uses `TriggerAuthentication`.

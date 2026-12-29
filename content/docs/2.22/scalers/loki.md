@@ -16,7 +16,7 @@ triggers:
 - type: loki
   metadata:
     # Required fields:
-    serverAddress: http://<loki-host>:3100 # Note: loki server URL 
+    serverAddress: http://<loki-host>:3100 # Note: loki server URL
     query: sum(rate({filename="/var/log/syslog"}[1m])) # Note: query must return a vector/scalar single element response
     threshold: '0.7'
     # Optional fields:
@@ -54,10 +54,12 @@ Loki doesn't provide any kind of authentication out of the box. However, most co
 You can use `TriggerAuthentication` CRD to configure the authentication. Specify `authModes` and other trigger parameters along with secret credentials in `TriggerAuthentication` as mentioned below:
 
 **Bearer authentication:**
+
 - `authModes`: It must contain `bearer` in case of Bearer Authentication. Specify this in trigger configuration.
 - `bearerToken`: The token needed for authentication.
 
 **Basic authentication:**
+
 - `authModes`: It must contain `basic` in case of Basic Authentication. Specify this in trigger configuration.
 - `username` - Provide the username to be used for basic authentication.
 - `password` - Provide the password to be used for authentication. (Optional, For convenience this has been marked optional as many applications implement basic auth with a username as apikey and password as empty.)

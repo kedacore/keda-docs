@@ -39,15 +39,17 @@ triggers:
 - `metricSelector` - The metric selector query and any transformations that should be applied to it ([transformations docs](https://docs.dynatrace.com/docs/dynatrace-api/environment-api/metric-v2/metric-selector)). (Optional, Mutually exclusive with `query`)
 
   Some relevant aspects:
-    - The selector should focus on a **single metric and dimension**: if multiple are found, a warning is issued and only the first one is considered
-    - The metric data points should be aggregated to produce a single output value (e.g., using the [fold transformation](https://docs.dynatrace.com/docs/shortlink/api-metrics-v2-selector#fold)): if multiple values are found, only the first one is considered
-    - If you need to use the entity selector, do it through the `:filter` transformation in the metric selector
+  - The selector should focus on a **single metric and dimension**: if multiple are found, a warning is issued and only the first one is considered
+  - The metric data points should be aggregated to produce a single output value (e.g., using the [fold transformation](https://docs.dynatrace.com/docs/shortlink/api-metrics-v2-selector#fold)): if multiple values are found, only the first one is considered
+  - If you need to use the entity selector, do it through the `:filter` transformation in the metric selector
+
 - `from` - How far back the metric selector should consider when fetching data points. [syntax supported](https://docs.dynatrace.com/docs/dynatrace-api/environment-api/metric-v2/get-data-points#parameters). (Optional, default `now-2h`, i.e., the last 2 hours, This only applies when `metricSelector` is used; with `query`, the time range must be included within the query)
 - `query` - [DQL](https://docs.dynatrace.com/docs/discover-dynatrace/platform/grail/dynatrace-query-language) query to be executed. (Optional, Mutually exclusive with `metricSelector`)
 
   Some relevant aspects:
-    - Query must return a single scalar named `r` that KEDA will use as metric, other fields will be ignored.
-    - KEDA will poll 5 times the value with a second between tries, so the query needs to have a result within that window.
+  - Query must return a single scalar named `r` that KEDA will use as metric, other fields will be ignored.
+  - KEDA will poll 5 times the value with a second between tries, so the query needs to have a result within that window.
+
 - `queryTimeoutSeconds` - Timeout in seconds passed to fetch data on Dynatrace side (Default: `10`, Optional, Only applies with `query`)
 - `queryPollingWait` - Time between result polling tries (Default: `1s`, Optional, Only applies with `query`)
 - `queryPollingTries` - Total polling tries (Default: `5`, Optional, Only applies with `query`)
@@ -64,7 +66,6 @@ You can use `TriggerAuthentication` CRD to configure authentication for the `hos
 
 - `host` - The Dynatrace instance to query against (This value can be different when using `metricSelector` than when using `query`)
 - `token` - The API key that will be leveraged to connect to Dynatrace and make requests. For `metricSelector`, token requires the `metrics.read` scope ([official documentation](https://docs.dynatrace.com/docs/dynatrace-api/basics/dynatrace-api-authentication)). For `query`, token **[has to be a platform token](https://docs.dynatrace.com/docs/manage/identity-access-management/access-tokens-and-oauth-clients/platform-tokens)** with enough permissions for the table that you want to use (OIDC client isn't supported).
-
 
 ### Example
 
@@ -156,6 +157,7 @@ spec:
       authenticationRef:
         name: keda-trigger-auth-dynatrace
 ```
+
 ### Troubleshooting & Tips
 
 #### Required Token Permissions for `query` Parameter
@@ -167,10 +169,13 @@ When using the `query` parameter (DQL-based queries), your platform token must h
 
 > **Note:** This is different from `metricSelector`, which only requires `metrics.read`.
 
+If a successful DQL response contains a Grail notification with `notificationType: MISSING_BUCKET_PERMISSIONS`, KEDA treats the query as failed instead of accepting the returned metric value. This allows the configured fallback behavior to take effect.
+
 #### Testing Your Query with Dynatrace Swagger UI
 
 You can test your DQL query directly as your token using the Dynatrace Swagger UI before configuring KEDA:
-```
+
+```text
 https://<your-environment-id>.apps.dynatrace.com/platform/swagger-ui/index.html?urls.primaryName=Grail+-+DQL+Query#/Query%20Execution/query%3Aexecute
 ```
 
@@ -179,6 +184,7 @@ Click the **Authorize** button (top right) and enter your platform token to auth
 #### Example: Scaling Based on GCP Pub/Sub via Dynatrace
 
 If your GCP project is onboarded into Dynatrace, you can scale based on Pub/Sub metrics using a DQL query like this:
+
 ```yaml
 triggers:
   - type: dynatrace

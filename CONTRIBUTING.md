@@ -56,6 +56,13 @@ For any issues with the product you can [create an issue](https://github.com/ked
    ```console
    npm run check:links
    ```
+7. To format files with [Prettier](https://prettier.io/) and lint Markdown with [markdownlint](https://github.com/DavidAnson/markdownlint), which CI checks for every pull request:
+   ```console
+   npm run format
+   npm run check:markdown
+   ```
+   Prettier does not reformat the contents of code blocks, and it only formats the unreleased documentation versions.
+   See [publishing a new version](#publishing-a-new-version) for keeping that list up to date.
 
 ## Contributing New Documentation
 
@@ -186,7 +193,8 @@ Update the new version in the `params.unreleased.docs` list in [hugo.toml](hugo.
 ### Publishing a new version
 
 Once a version is ready to be published, we must add the version to the
-`params.versions.docs` list in [hugo.toml](hugo.toml).
+`params.versions.docs` list in [hugo.toml](hugo.toml), and to the ignore lists in
+[.prettierignore](.prettierignore) and [.markdownlint-cli2.jsonc](.markdownlint-cli2.jsonc), so that only the unreleased versions are formatted and linted.
 
 More recent versions should be placed first in the list (ordering _does_ matter
 because the first element in that list is considered the latest version).
@@ -256,7 +264,7 @@ Follow these steps:
    ```
 3. In `layouts/partials/scaler-layout.html`, locate the div with class `filter-options` and add a new checkbox block.
    The checkbox `value` must use the format `FILTER_NAME:{{ . }}` — the search JS automatically parses this convention:
-   ```html
+   ```gotmpl
    <div class="has-extra-top-margin">
      <h6>FILTER_NAME</h6>
      {{ $FILTER_NAME := slice }}

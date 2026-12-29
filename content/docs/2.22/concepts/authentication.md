@@ -7,19 +7,19 @@ Often a scaler will require authentication or secrets and config to check for ev
 
 KEDA provides a few secure patterns to manage authentication flows:
 
-* Configure authentication per `ScaledObject`
-* Re-use per-namespace credentials or delegate authentication with `TriggerAuthentication`
-* Re-use global credentials with `ClusterTriggerAuthentication`
+- Configure authentication per `ScaledObject`
+- Re-use per-namespace credentials or delegate authentication with `TriggerAuthentication`
+- Re-use global credentials with `ClusterTriggerAuthentication`
 
 ## Defining secrets and config maps on ScaledObject
 
 Some metadata parameters will not allow resolving from a literal value, and will instead require a reference to a secret, config map, or environment variable defined on the target container.
 
-> 💡 ***TIP:*** *If creating a deployment yaml that references a secret, be sure the secret is created before the deployment that references it, and the scaledObject after both of them to avoid invalid references.*
+> 💡 _**TIP:**_ _If creating a deployment yaml that references a secret, be sure the secret is created before the deployment that references it, and the scaledObject after both of them to avoid invalid references._
 
 ### Example
 
-If using the [RabbitMQ scaler](https://keda.sh/docs/2.1/scalers/rabbitmq-queue/), the `host` parameter may include passwords so is required to be a reference.  You can create a secret with the value of the `host` string, reference that secret in the deployment, and map it to the `ScaledObject` metadata parameter like below:
+If using the [RabbitMQ scaler](https://keda.sh/docs/2.1/scalers/rabbitmq-queue/), the `host` parameter may include passwords so is required to be a reference. You can create a secret with the value of the `host` string, reference that secret in the deployment, and map it to the `ScaledObject` metadata parameter like below:
 
 ```yaml
 apiVersion: v1
@@ -68,21 +68,21 @@ spec:
       queueLength  : '5'
 ```
 
-If you have multiple containers in a deployment, you will need to include the name of the container that has the references in the `ScaledObject`.  If you do not include a `envSourceContainerName` it will default to the first container.  KEDA will attempt to resolve references from secrets, config maps, and environment variables of the container.
+If you have multiple containers in a deployment, you will need to include the name of the container that has the references in the `ScaledObject`. If you do not include a `envSourceContainerName` it will default to the first container. KEDA will attempt to resolve references from secrets, config maps, and environment variables of the container.
 
 ### The downsides
 
 While this method works for many scenarios, there are some downsides:
 
-* **Difficult to efficiently share auth** config across `ScaledObjects`
-* **No support for referencing a secret directly**, only secrets that are referenced by the container
-* **No support for other types of authentication flows** such as *pod identity* where access to a source could be acquired with no secrets or connection strings
+- **Difficult to efficiently share auth** config across `ScaledObjects`
+- **No support for referencing a secret directly**, only secrets that are referenced by the container
+- **No support for other types of authentication flows** such as _pod identity_ where access to a source could be acquired with no secrets or connection strings
 
 For these and other reasons, we also provide a `TriggerAuthentication` resource to define authentication as a separate resource to a `ScaledObject`. This allows you to reference secrets directly, configure to use pod identity or use authentication object managed by a different team.
 
 ## Re-use credentials and delegate auth with TriggerAuthentication
 
-`TriggerAuthentication` allows you to describe authentication parameters separate from the `ScaledObject` and the deployment containers.  It also enables more advanced methods of authentication like "pod identity", authentication re-use or allowing IT to configure the authentication.
+`TriggerAuthentication` allows you to describe authentication parameters separate from the `ScaledObject` and the deployment containers. It also enables more advanced methods of authentication like "pod identity", authentication re-use or allowing IT to configure the authentication.
 
 ```yaml
 apiVersion: keda.sh/v1alpha1
@@ -279,11 +279,13 @@ filePath:                                 # Optional.
 ```
 
 **Security constraints:**
+
 - The path is validated to ensure it resolves within the configured `--filepath-auth-root-path`
 - Access to sensitive paths like `/var/run/secrets/kubernetes.io/serviceaccount/` is blocked
 - Only `ClusterTriggerAuthentication` can use this authentication method
 
 **Assumptions:**
+
 - The KEDA operator must be started with `--filepath-auth-root-path=/path/to/allowed/files`
 - The credential file exists at `{filepath-auth-root-path}/{path}`
 - The file contains the raw credential value
@@ -402,7 +404,7 @@ podIdentity:
 
 [**Azure AD Workload Identity**](https://github.com/Azure/azure-workload-identity) is the newer version of [**Azure AD Pod Identity**](https://github.com/Azure/aad-pod-identity). It lets your Kubernetes workloads access Azure resources using an
 [**Azure AD Application**](https://docs.microsoft.com/en-us/azure/active-directory/develop/app-objects-and-service-principals)
-without having to specify secrets, using [federated identity credentials](https://azure.github.io/azure-workload-identity/docs/topics/federated-identity-credential.html) - *Don't manage secrets, let Azure AD do the hard work*.
+without having to specify secrets, using [federated identity credentials](https://azure.github.io/azure-workload-identity/docs/topics/federated-identity-credential.html) - _Don't manage secrets, let Azure AD do the hard work_.
 
 You can tell KEDA to use Azure AD Workload Identity via `podIdentity.provider`.
 
@@ -471,7 +473,7 @@ You can tell KEDA to use EKS Pod Identity Webhook via `podIdentity.provider`.
 ```yaml
 podIdentity:
   provider: aws # Optional. Default: none
-  roleArn: <role-arn> # Optional. 
+  roleArn: <role-arn> # Optional.
   identityOwner: keda|workload # Optional.
 ```
 

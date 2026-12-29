@@ -52,13 +52,13 @@ triggers:
 - `labels` - The list of runner labels to scale on, separated by comma. (Optional)
 - `noDefaultLabels` - Not scale on default runner labels ("self-hosted", "linux", "x64"). (Values: `true`,`false`, Default: "false", Optional)
 - `matchUnlabeledJobsWithUnlabeledRunners` - When enabled unlabeled jobs will not match unlabeled runners. (Values: `true`,`false`, Default: "false", Optional)
-- `enableEtags` -  Enable etag headers to make conditional requests to the Github API. Requests do not count against your rate limit if a 304 response is returned. (Values: `true`,`false`, Default: "false", Optional)
+- `enableEtags` - Enable etag headers to make conditional requests to the Github API. Requests do not count against your rate limit if a 304 response is returned. (Values: `true`,`false`, Default: "false", Optional)
 - `targetWorkflowQueueLength` - The target number of queued jobs to scale on. (Optional, Default: 1)
 - `maxPages` - The maximum number of pages (of up to 100 jobs each) to fetch per workflow run when counting a run's queued jobs. Must be greater than or equal to 1. (Optional, Default: 50)
 - `applicationID` - The name of the application ID from the GitHub App. (Optional, Required if installationID set)
 - `installationID` - The name of the installation ID from the GitHub App once installed into Org or repo. (Optional, Required if applicationID set)
 
-*Parameters from Environment Variables*
+_Parameters from Environment Variables_
 
 You can access each parameter from above using environment variables. When you specify the parameter in metadata with a suffix of `FromEnv`,
 the scaler will use the value from the environment variable. The environment variable must be available to the manifest. e.g. `labelsFromEnv: "RUNNER_LABELS"` will use the environment variable `RUNNER_LABELS` as the source fo the `labels` parameter.
@@ -92,21 +92,22 @@ You can use the GitHub App to authenticate with GitHub. This is useful if you wa
 2. Make a note of the Application ID. You will need these to configure the scaler.
 3. Disable Webhooks on your GitHub App.
 4. Set the permissions for your GitHub App. The following permissions are required:
-    - **Repository permissions**
-        - Actions - Read-only
-        - Administration - Read & Write
-        - Metadata - Read-only
-    - **Organization permissions**
-        - Self-hosted Runners - Read & write
+   - **Repository permissions**
+     - Actions - Read-only
+     - Administration - Read & Write
+     - Metadata - Read-only
+   - **Organization permissions**
+     - Self-hosted Runners - Read & write
 5. Download the private key for the GitHub App. ([docs](https://docs.github.com/en/developers/apps/authenticating-with-github-apps#generating-a-private-key))
 6. Install the GitHub App on your organization or repository. ([docs](https://docs.github.com/en/developers/apps/installing-github-apps))
 7. Make a note of the Installation ID. You will need these to configure the scaler.
 
 ### How does it work?
 
-The scaler will query the GitHub API to get the number of queued jobs in the specified repositories, subject to filters. If the number of queued jobs is equal to or greater than the `targetWorkflowQueueLength`,  the scaler will scale up.
+The scaler will query the GitHub API to get the number of queued jobs in the specified repositories, subject to filters. If the number of queued jobs is equal to or greater than the `targetWorkflowQueueLength`, the scaler will scale up.
 
 We provide various options to have granular control over what runners to scale:
+
 - **Repository Filtering** - If no `repos` are specified, the scaler will query all repositories in the specified `owner`. This is useful if you want to scale on all repositories in an organization, but will result in a lot of API calls which can affect the Rate Limit. By setting `enableEtags` to `true` this can reduce the impact on the rate limit as this would make [conditional requests](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api?apiVersion=2022-11-28#use-conditional-requests-if-appropriate) against the Github API. In this case if the request response is `304: Not modified` this will not count against the rate limit and the previously found repositories will be used.
 - **Label-based Filtering** - The `labels` parameter is used to filter the runners that the scaler will scale. It uses the minimum applicable label for the runner. For example, if you have a runner with the labels `golang` and `helm`, and you specify `helm` in the `labels` field on the GitHub Action, the scaler will scale up that runner. By default the scaler will always scale on default labels (`self-hosted`, `linux`, `x64`) in addition to the ones defined in `labels` parameter, scaling on default labels can be disabled by setting `noDefaultLabels` parameter to `true`.
 
@@ -124,7 +125,7 @@ The scaler will query the GitHub API in the following order:
 GitHub Documentation on Rate Limiting [https://docs.github.com/en/rest/overview/resources-in-the-rest-api?apiVersion=2022-11-28#rate-limiting](https://docs.github.com/en/rest/overview/resources-in-the-rest-api?apiVersion=2022-11-28#rate-limiting)
 
 | Authentication Method | Rate Limit (per hour) | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Personal Access Token | 5000 | Standard rate limit |
 | GitHub App | 15000 | Higher rate limit |
 | Hosted Appliance | Unlimited | No rate limits apply |
@@ -147,7 +148,7 @@ The current GitHub API design does not facilitate determining the number of pend
 
 For example, the scaler response time and bandwidth can be fine-tuned by adjusting the `pollingInterval` parameter. In theory, setting `pollingInterval` to `1` second, could result in starting up to 600,000 (100 runs x 100 jobs x 60 seconds) runners per minute for each repository (assuming eligible pending jobs are found). However, having so many pending jobs and setting `pollingInterval` to `1` results in at least 6,000 calls (100 runs * 60 seconds), reaching the API rate limit very quickly.
 
-*Starting KEDA version 2.17, this scaler can fetch up to 100 workflow runs per repository and 100 jobs per run during each polling cycle. Previous versions can fetch only 30 workflow runs per repository and 30 jobs per run during each polling cycle. More details are available on this [thread](https://github.com/kedacore/keda/pull/6519).*
+_Starting KEDA version 2.17, this scaler can fetch up to 100 workflow runs per repository and 100 jobs per run during each polling cycle. Previous versions can fetch only 30 workflow runs per repository and 30 jobs per run during each polling cycle. More details are available on this [thread](https://github.com/kedacore/keda/pull/6519)._
 
 At the moment, there's no elegant way to overcome this limit for this particular scaler, unless GitHub introduces a new API or enhances existing ones to allow fetching pending jobs filtered by labels and status in a single call.
 
@@ -201,7 +202,9 @@ spec:
     authenticationRef:
      name: github-trigger-auth
 ```
+
 Alternate example using ScaledJobs and using myoung34's work on containerised runners:
+
 ```yaml
 apiVersion: keda.sh/v1alpha1
 kind: ScaledJob
@@ -249,7 +252,9 @@ spec:
     authenticationRef:
      name: github-trigger-auth
 ```
+
 GitHub App example using ScaledJobs and using myoung34's work on containerised runners:
+
 ```yaml
 apiVersion: v1
 kind: Secret

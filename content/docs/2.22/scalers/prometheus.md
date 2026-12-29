@@ -25,7 +25,7 @@ triggers:
     customHeaders: X-Client-Id=cid,X-Tenant-Id=tid,X-Organization-Id=oid # Optional. Custom headers to include in query. In case of auth header, use the custom authentication or relevant authModes.
     ignoreNullValues: "false" # Default is `true`, which means ignoring the empty value list from Prometheus. Set to `false` the scaler will return error when Prometheus target is lost
     queryParameters: key-1=value-1,key-2=value-2
-    unsafeSsl: "false" #  Default is `false`, Used for skipping certificate check when having self-signed certs for Prometheus endpoint    
+    unsafeSsl: "false" #  Default is `false`, Used for skipping certificate check when having self-signed certs for Prometheus endpoint
     timeout: "1000" # Optional. Custom timeout for the HTTP client used in this scaler
 ```
 
@@ -39,7 +39,7 @@ triggers:
 - `customHeaders` - Custom headers to include while querying the prometheus endpoint. In case of authentication headers, use custom authentication or relevant `authModes` instead. (Optional)
 - `ignoreNullValues` - Value to reporting error when Prometheus target is lost (Values: `true`,`false`, Default: `true`, Optional)
 - `queryParameters` - A comma-separated list of query Parameters to include while querying the Prometheus endpoint. (Optional)
-- `unsafeSsl` - Used for skipping certificate check e.g: using self-signed certs  (Values: `true`,`false`, Default: `false`, Optional)
+- `unsafeSsl` - Used for skipping certificate check e.g: using self-signed certs (Values: `true`,`false`, Default: `false`, Optional)
 - `timeout` - Timeout **for this specific trigger**. Can be given as a number (in milliseconds) or in a human-readable format like "30s". This value will override the value defined in `KEDA_HTTP_DEFAULT_TIMEOUT`. (Optional)
 
 ### Authentication Parameters
@@ -59,21 +59,25 @@ Prometheus Scaler supports various types of authentication to help you integrate
 You can use `TriggerAuthentication` CRD to configure the authentication. It is possible to specify multiple authentication types i.e. `authModes: "tls,basic"` Specify `authModes` and other trigger parameters along with secret credentials in `TriggerAuthentication` as mentioned below:
 
 **Bearer authentication:**
+
 - `authModes`: It must contain `bearer` in case of Bearer Authentication. Specify this in trigger configuration.
 - `bearerToken`: The token needed for authentication. This is a required field.
 
 **Basic authentication:**
+
 - `authModes`: It must contain `basic` in case of Basic Authentication. Specify this in trigger configuration.
 - `username` - This is a required field. Provide the username to be used for basic authentication.
 - `password` - Provide the password to be used for authentication. For convenience, this has been marked optional, because many applications implement basic auth with a username as apikey and password as empty.
 
 **TLS authentication:**
+
 - `authModes`: It must contain `tls` in case of TLS Authentication. Specify this in trigger configuration.
 - `ca` - Certificate authority file for TLS client authentication.
 - `cert` - Certificate for client authentication. This is a required field.
 - `key` - Key for client authentication. This is a required field.
 
 **Custom authentication:**
+
 - `authModes`: It must contain `custom` in case of Custom Authentication. Specify this in trigger configuration.
 - `customAuthHeader`: Custom Authorization Header name to be used. This is required field.
 - `customAuthValue`: Custom Authorization Header value. This is required field.
@@ -98,6 +102,7 @@ To gain a better understanding of creating a Prometheus trigger for Amazon Manag
 #### Azure Monitor Managed Service for Prometheus
 
 Azure has a [managed service for Prometheus](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/prometheus-metrics-overview) and Prometheus scaler can be used to run prometheus query against that.
+
 - [Azure AD Workload Identity](https://azure.github.io/azure-workload-identity/docs/) provider can be used in `authenticationRef` - see later in example.
 - `Monitoring Data Reader` role needs to be assigned to workload identity (or pod identity) on the `Azure Monitor Workspace`.
 - No other auth (via `authModes`) can be provided with Azure Pod/Workload Identity Auth.
@@ -439,6 +444,7 @@ spec:
     authenticationRef:
       name: azure-managed-prometheus-trigger-auth
 ```
+
 #### Example: Amazon Managed Service for Prometheus (AMP)
 
 Below is an example showcasing the use of Prometheus scaler with AWS EKS Pod Identity. Please note that in this particular example, the Deployment is named as `keda-deploy`. Also replace the AwsRegion and AMP WorkspaceId for your requirements.

@@ -70,7 +70,7 @@ metadata:
   name: solr-scaledobject
 spec:
   scaleTargetRef:
-    name: nginx-deploy        
+    name: nginx-deploy
   triggers:
   - type: solr
     metadata:

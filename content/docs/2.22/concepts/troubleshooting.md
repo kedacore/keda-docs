@@ -5,7 +5,7 @@ weight = 600
 
 ## KEDA logging and telemetry
 
-The first place to look if something isn't behaving correctly is the logs generated from KEDA.  After deploying you should have a pod with two containers running within the namespace (by default: `keda`).
+The first place to look if something isn't behaving correctly is the logs generated from KEDA. After deploying you should have a pod with two containers running within the namespace (by default: `keda`).
 
 You can view the KEDA operator pod via kubectl:
 

@@ -8,6 +8,7 @@ go_file = "elastic_forecast_scaler"
 +++
 
 > **Notice:**
+>
 > - This is an experimental Elastic Forecast scaler [issue #7494](https://github.com/kedacore/keda/issues/7494).
 > - Its future is not guaranteed and depends on real-world usage.
 > - If you use this scaler, share your experience in the linked issue.
@@ -82,7 +83,7 @@ The ML job must be in the `opened` state when the scaler runs. If the job is clo
 **Example with `lookAhead: 10m`:**
 
 | Time | Event |
-|------|-------|
+| --- | --- |
 | t=0m | First forecast created, covers `[t+0m .. t+20m]`, target = `t+10m` |
 | t=10m | Renewal triggered, new forecast covers `[t+10m .. t+20m]` |
 | t=10m–t+10m30s | Previous forecast used as fallback while new one is indexed |
@@ -92,7 +93,7 @@ The ML job must be in the `opened` state when the scaler runs. If the job is clo
 
 **Lifecycle Diagram**
 
-![](/img/scalers/elastic-forecast/elastic-forecast-scaler.png)
+![Elastic Forecast lifecycle with a lookAhead of 10 minutes: each forecast covers twice the lookAhead and the next forecast is created while the previous one is still used](/img/scalers/elastic-forecast/elastic-forecast-scaler.png)
 
 ### Prerequisites
 

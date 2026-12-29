@@ -8,10 +8,10 @@ go_file = "datadog_scaler"
 +++
 
 > 💡 **NOTE:** Take into account [API Datadog endpoints rate
-limits](https://docs.datadoghq.com/api/latest/rate-limits/) when defining
-polling interval. For more detailed information about polling intervals check
-[the Polling intervals and Datadog rate limiting
-section](#polling-intervals-and-datadog-rate-limiting).
+> limits](https://docs.datadoghq.com/api/latest/rate-limits/) when defining
+> polling interval. For more detailed information about polling intervals check
+> [the Polling intervals and Datadog rate limiting
+> section](#polling-intervals-and-datadog-rate-limiting).
 
 There are two ways to poll Datadog for a query value using the Datadog scaler: using the REST API endpoints, or using the [Datadog Cluster Agent](https://docs.datadoghq.com/containers/cluster_agent/) as proxy. Using the Datadog Cluster Agent as proxy reduces the chance of reaching rate limits. As both types are different in terms of usage and authentication, this documentation handles them separately.
 
@@ -25,14 +25,14 @@ First, deploy the Datadog Cluster Agent enabling the external metrics provider, 
 
 If you are using Helm to deploy the Cluster Agent, set:
 
-* `clusterAgent.metricsProvider.enabled` to `true`
-* `clusterAgent.metricsProvider.registerAPIService` to `false`
-* `clusterAgent.metricsProvider.useDatadogMetrics` to `true`
-* `clusterAgent.env` to `[{name: DD_EXTERNAL_METRICS_PROVIDER_ENABLE_DATADOGMETRIC_AUTOGEN, value: "false"}]`
+- `clusterAgent.metricsProvider.enabled` to `true`
+- `clusterAgent.metricsProvider.registerAPIService` to `false`
+- `clusterAgent.metricsProvider.useDatadogMetrics` to `true`
+- `clusterAgent.env` to `[{name: DD_EXTERNAL_METRICS_PROVIDER_ENABLE_DATADOGMETRIC_AUTOGEN, value: "false"}]`
 
 If you are using the Datadog Operator, add the following options to your `DatadogAgent` object:
 
-```
+```yaml
 apiVersion: datadoghq.com/v2alpha1
 kind: DatadogAgent
 metadata:
@@ -108,6 +108,7 @@ The Datadog scaler with Cluster Agent supports one type of authentication - Bear
 You can use `TriggerAuthentication` CRD to configure the authentication. Specify `authMode` and other trigger parameters in `TriggerAuthentication` as mentioned below:
 
 **Common to all authentication types**
+
 - `authMode` - The authentication mode to connect to the Cluster Agent. (Values: bearer, Default: bearer, Optional)
 - `datadogNamespace` - The namespace where the Datadog Cluster Agent is deployed.
 - `datadogMetricsService` - The service name for the Cluster Agent metrics server. To find the name of the service, check the available services in the Datadog namespace and look for the `*-cluster-agent-metrics*` name pattern.
@@ -115,6 +116,7 @@ You can use `TriggerAuthentication` CRD to configure the authentication. Specify
 - `unsafeSsl` - Skip certificate validation when connecting over HTTPS. (Values: true, false, Default: false, Optional)
 
 **Bearer authentication:**
+
 - `token` - The ServiceAccount token to connect to the Datadog Cluster Agent. The service account needs permission to read the required `external.metrics.k8s.io` resources. Short-lived `boundServiceAccountToken` credentials require a compatible receiver; see the audience compatibility warning below before using this source with KEDA 2.21+.
 
 ### Audience compatibility
@@ -463,7 +465,7 @@ spec:
 
 The example above looks at the `http.requests` value for a service; taking two views of the same metric (max vs avg, and different time windows), and then uses a scale value which is the average of them both.
 
-This works particularly well when scaling against the same metric, but with slightly different parameters, or methods like ```week_before()``` for example.
+This works particularly well when scaling against the same metric, but with slightly different parameters, or methods like `week_before()` for example.
 
 #### Example 2 - Driving scale directly
 
@@ -531,6 +533,7 @@ spec:
     authenticationRef:
       name: keda-trigger-auth-datadog-secret
 ```
+
 Check [here](https://github.com/kedacore/keda/pull/3954#discussion_r1042820206) for the details of this issue
 
 #### The value of last data point is inaccurate
