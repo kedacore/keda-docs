@@ -54,6 +54,10 @@ You can authenticate by using an authorization token.
 
 - `authToken` - Authorization token for InfluxDB server.
 
+### Client metrics
+
+When `influxVersion: '3'` is configured, the scaler queries InfluxDB over Arrow Flight and reports gRPC client metrics through the enabled [Prometheus](../integrations/prometheus.md) and [OpenTelemetry](../integrations/opentelemetry.md) integrations. Filter on `scaler="influxdb"` to find these metrics.
+
 ### Example (InfluxDB v2)
 
 Below is an example of how to deploy a scaled object with the `InfluxDB` (v2) scale trigger.
