@@ -45,7 +45,7 @@ If you’re new to Helm, start by familiarizing yourself with basic Helm command
 
 To deploy KEDA's Custom Resource Definitions (CRDs) separately from the Helm chart, follow these steps:
 
-1. **Download the CRD YAML File**: Visit the [KEDA GitHub releases page](https://github.com/kedacore/keda/releases) and locate the `keda-2.xx.x-crds.yaml` file corresponding to your desired version.
+1. **Download the CRD YAML File**: Visit the [KEDA GitHub releases page](https://github.com/kedacore/keda/releases), open the release that matches your desired KEDA version, expand the **Assets** section at the bottom of that release, and download the `keda-2.xx.x-crds.yaml` file listed there (for example, `keda-2.18.0-crds.yaml` for KEDA 2.18.0).
 2. **Apply the CRDs to Your Cluster**: Use `kubectl` to apply the CRD definitions:
 
    ```sh
