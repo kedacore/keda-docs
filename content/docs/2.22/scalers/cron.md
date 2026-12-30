@@ -39,7 +39,7 @@ triggers:
 > ```yaml
 > start: 0 6 * * *        # At 6:00 AM
 > end: 0 6 * * *          # also at 6:00 AM
->```
+> ```
 >
 > This also applies after `H` is resolved, e.g. `start: H 6 * * *` with `end: H/60 6 * * *`.
 
@@ -68,17 +68,17 @@ start: H(0-29) 8 * * *   # between 8:00 and 8:29
 end: H(0-29) 18 * * *    # between 18:00 and 18:29
 ```
 
-| ScaledObject     | `start: 0 8 * * *` | `start: H(0-29) 8 * * *` | `end: H(0-29) 18 * * *` |
-|------------------|--------------------|--------------------------|-------------------------|
-| `default/api`    | 8:00               | 8:27                     | 18:27                   |
-| `default/web`    | 8:00               | 8:23                     | 18:23                   |
-| `default/worker` | 8:00               | 8:19                     | 18:19                   |
+| ScaledObject | `start: 0 8 * * *` | `start: H(0-29) 8 * * *` | `end: H(0-29) 18 * * *` |
+| --- | --- | --- | --- |
+| `default/api` | 8:00 | 8:27 | 18:27 |
+| `default/web` | 8:00 | 8:23 | 18:23 |
+| `default/worker` | 8:00 | 8:19 | 18:19 |
 
-| Form       | Meaning                                         | Example (`default/api`)                  |
-|------------|-------------------------------------------------|------------------------------------------|
-| `H`        | One value in the field's full range             | `H 8 * * *` → `57 8 * * *`               |
-| `H(a-b)`   | One value from `a` to `b`                       | `H(0-29) 8 * * *` → `27 8 * * *`         |
-| `H/n`      | Every `n`, from a hashed offset                 | `H/15 * * * *` → `12-59/15 * * * *`      |
+| Form | Meaning | Example (`default/api`) |
+| --- | --- | --- |
+| `H` | One value in the field's full range | `H 8 * * *` → `57 8 * * *` |
+| `H(a-b)` | One value from `a` to `b` | `H(0-29) 8 * * *` → `27 8 * * *` |
+| `H/n` | Every `n`, from a hashed offset | `H/15 * * * *` → `12-59/15 * * * *` |
 | `H(a-b)/n` | Every `n` from `a` to `b`, from a hashed offset | `H(0-29)/10 * * * *` → `7-29/10 * * * *` |
 
 - The value comes from the ScaledObject's or ScaledJob's namespace, name and trigger index. It stays the same across restarts; renaming it or reordering its triggers can change it.
@@ -94,6 +94,7 @@ end: H(0-29) 18 * * *    # between 18:00 and 18:29
 > ```
 >
 > Use the same `H` token in `start` and `end`, or ranges that can't overlap, e.g. `start: H(0-14) 8 * * *` with `end: H(30-44) 8 * * *`.
+
 ### Scale to 0 during off hours
 
 If you want to scale your deployment to 0 outside office hours / working hours,
