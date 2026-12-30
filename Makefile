@@ -36,5 +36,9 @@ get-link-checker:
 	rm -rf $(HTMLTEST_DIR)/bin
 	./scripts/install-htmltest.sh "$(HTMLTEST_DIR)/bin"
 
+# Run manually after changing the version in scripts/install-htmltest.sh
+update-link-checker-checksums:
+	./scripts/update-htmltest-checksums.sh
+
 clean:
 	rm -rf $(HTMLTEST_DIR) public/* resources

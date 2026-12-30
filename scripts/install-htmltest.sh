@@ -4,7 +4,7 @@ set -eu
 version=0.17.0
 bindir=${1:-./bin}
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-checksums="$script_dir/htmltest_${version}_checksums.txt"
+checksums="$script_dir/htmltest_checksums.txt"
 
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
 arch=$(uname -m)

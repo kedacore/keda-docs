@@ -8,12 +8,30 @@
     ":gitSignOff",
     ":prHourlyLimitNone",
   ],
+  customManagers: [
+    {
+      customType: "regex",
+      description: "Update the pinned htmltest version",
+      managerFilePatterns: ["/^scripts\\/install-htmltest\\.sh$/"],
+      matchStrings: ["version=(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      depNameTemplate: "wjdp/htmltest",
+      datasourceTemplate: "github-releases",
+      versioningTemplate: "semver",
+      extractVersionTemplate: "^v(?<version>\\d+\\.\\d+\\.\\d+)$",
+    },
+  ],
   commitBodyTable: true,
   labels: ["dependencies"],
   // Experimental: OSV-based vulnerability alerts for direct dependencies
   osvVulnerabilityAlerts: true,
   postUpdateOptions: ["npmDedupe"],
   packageRules: [
+    {
+      matchDepNames: ["wjdp/htmltest"],
+      prBodyNotes: [
+        "Manual step: run `make update-link-checker-checksums` on this branch and commit the result before merging.",
+      ],
+    },
     {
       matchManagers: ["github-actions"],
       groupName: "GitHub Actions",
