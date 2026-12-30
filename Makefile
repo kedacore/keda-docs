@@ -33,8 +33,12 @@ make-redirects-for-checking:
 	(cd public/http-add-on && rm -f latest && ln -s $(HTTP_ADDON_LATEST_VERSION) latest)
 
 get-link-checker:
-	rm -Rf $(HTMLTEST_DIR)/bin
-	curl https://htmltest.wjdp.uk | bash -s -- -b $(HTMLTEST_DIR)/bin
+	rm -rf $(HTMLTEST_DIR)/bin
+	./scripts/install-htmltest.sh "$(HTMLTEST_DIR)/bin"
+
+# Run manually after changing the version in scripts/install-htmltest.sh
+update-link-checker-checksums:
+	./scripts/update-htmltest-checksums.sh
 
 clean:
 	rm -rf $(HTMLTEST_DIR) public/* resources
