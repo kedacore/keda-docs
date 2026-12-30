@@ -388,7 +388,7 @@ spec:
       ## This example returns "http.requests" @ 180 requests-per-second per-pod,
       ## and "http.backlog" size of 30 per-pod
       query: "per_second(sum:http.requests{service:myservice1}).rollup(max, 300))/180,per_second(sum:http.backlog{service:myservice1}).rollup(max, 300)/30"
-      # Setting query value to 1 and metricType to "AverageValue" allows the metric to dictate the number of pods from it's own arthimetic.
+      # Setting query value to 1 and metricType to "AverageValue" allows the metric to dictate the number of pods from its own arithmetic.
       queryValue: "1"
       # How to aggregate results from multi-query queries. Default: 'max'
       queryAggregator: "max"

@@ -19,7 +19,7 @@ The below is an example trigger configuration for chrome node.
 triggers:
   - type: selenium-grid
     metadata:
-      url: 'http://selenium-hub:4444/graphql' # Required. Can be ommitted if specified via TriggerAuthentication/ClusterTriggerAuthentication.
+      url: 'http://selenium-hub:4444/graphql' # Required. Can be omitted if specified via TriggerAuthentication/ClusterTriggerAuthentication.
       browserName: 'chrome'  # Required
       browserVersion: '91.0' # Optional. Only required when supporting multiple versions of browser in your Selenium Grid.
       unsafeSsl : 'true' # Optional

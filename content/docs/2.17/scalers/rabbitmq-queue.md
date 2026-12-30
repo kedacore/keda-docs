@@ -21,7 +21,7 @@ triggers:
     value: "100.50" # message backlog or publish/sec. target per instance
     activationValue: "10.5" # Optional. Activation threshold
     queueName: testqueue
-    vhostName: / # Optional. If not specified, use the vhost in the `host` connection string. Required for Azure AD Workload Identity authorization (see bellow)
+    vhostName: / # Optional. If not specified, use the vhost in the `host` connection string. Required for Azure AD Workload Identity authorization (see below)
     # Alternatively, you can use existing environment variables to read configuration from:
     # See details in "Parameter list" section
     hostFromEnv: RABBITMQ_HOST # Optional. You can use this instead of `host` parameter
