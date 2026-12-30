@@ -70,6 +70,9 @@ triggers:
 - `streamLength` - Threshold for stream length, alternative average target value to scale workload. (Default: `5`, Optional)
 - `lagCount` - Threshold for the consumer group lag number, alternative average target value to scale workload. (Default: `5`, Optional)
 - `activationLagCount` - Lag count threshold at which to start scaling. Any average lag count below this value will not trigger the scaler. (Default: `0`, Optional)
+
+> If Redis can't report the lag of the consumer group (the lag is `nil`, or `XINFO GROUPS` fails), the scaler returns an error instead of a metric value. KEDA can't scale the workload on this trigger while the error lasts, so configure [`fallback`](../reference/scaledobject-spec/#fallback) to set the number of replicas for this case.
+
 - `enableTLS` - Allow a connection to Redis using tls. (Values: `true`, `false`, Default: `false`, Optional)
 - `unsafeSsl` - Used for skipping certificate check e.g: using self-signed certs. (Values: `true`,`false`, Default: `false`, Optional, This requires `enableTLS: true`)
 - `databaseIndex` - Index of Redis database to use. If not specified, the default value is 0.
