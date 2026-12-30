@@ -46,8 +46,9 @@ triggers:
 - `unsafeSsl` - Skip certificate validation when connecting over HTTPS. (Values: `true`, `false`, Default: `false`, Optional)
 - `timeout` - Timeout for this specific trigger. Can be given as a number (in milliseconds) or in a human-readable format like "30s". This value will override the value defined in KEDA_HTTP_DEFAULT_TIMEOUT. (Optional)
 - `aggregateFromKubeServiceEndpoints` - Whether to treat `url` as a kubernetes service and scrape/aggregate metrics for all of this service's endpoints. (Values: `true`, `false`, Default: `false`, Optional)
+- `includeUnreadyEndpoints` - Include unready Service endpoints when aggregating metrics. When enabled, endpoints with `Conditions.Terminating: true` are excluded regardless of readiness. When disabled, endpoints explicitly marked unready are skipped. Useful with `sum`/`max` when pods fail readiness to stop new connections while serving existing ones. (Values: `true`, `false`, Default: `false`, Optional, Requires `aggregateFromKubeServiceEndpoints: "true"`)
 - `aggregationType` - How to aggregate metrics when `aggregateFromKubeServiceEndpoints` is set to `true`, ignored otherwise. (Values: `average`, `sum`, `max`, `min`, Default: `average`, Optional)
-- `zeroOnNoReadyEndpoints` - Return a metric value of `0` instead of an error when the target Service has no ready endpoints, including when all endpoints are not ready. (Values: `true`, `false`, Default: `false`, Optional, Requires `aggregateFromKubeServiceEndpoints: "true"`)
+- `zeroOnNoReadyEndpoints` - Return a metric value of `0` instead of an error when the target Service has no endpoints eligible for scraping. With `includeUnreadyEndpoints: "true"`, unready, non-terminating endpoints are eligible. (Values: `true`, `false`, Default: `false`, Optional, Requires `aggregateFromKubeServiceEndpoints: "true"`)
 
 ### Note on aggregation from kubernetes service
 
@@ -55,7 +56,7 @@ when setting `aggregateFromKubeServiceEndpoints: true` in metadata, Metrics API 
 
 This specific behavior comes from the fact that querying a kubernetes service directly (= setting `aggregateFromKubeServiceEndpoints: false`) would return the metric from a single replica randomly, depending on the load-balancing configuration for the service, and lead to inconsistent HPA average metric computation and eventually to scaling issues as metrics from all replicas won't be taken into account
 
-For workloads that can scale to zero, `zeroOnNoReadyEndpoints: "true"` treats the absence of ready endpoints as a metric value of `0`. Errors querying Kubernetes or fetching metrics from all available endpoints still produce an error; aggregation of successful responses is unchanged.
+For workloads that can scale to zero, `zeroOnNoReadyEndpoints: "true"` treats the absence of eligible endpoints as a metric value of `0`. Errors querying Kubernetes or fetching metrics from all available endpoints still produce an error; aggregation of successful responses is unchanged.
 
 Here is an example of a ScaledObject using `aggregateFromKubeServiceEndpoints`:
 
