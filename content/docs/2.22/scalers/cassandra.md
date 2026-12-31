@@ -116,15 +116,16 @@ If you use YAML declarations to deploy KEDA, add below volume mount and volume t
 If you use Helm Charts to deploy KEDA, add below volume mount and volume to supply writable location for required gssapi configurations.
 
 ```yaml
-volumes.keda.extraVolumeMounts
-- mountPath: /tmp/cassandra
-  name: temp-cassandra-vol
-  readOnly: false
-
-volumes.keda.extraVolumes
-- name: temp-cassandra-vol
-  emptyDir:
-    medium: Memory
+volumes:
+  keda:
+    extraVolumeMounts:
+      - mountPath: /tmp/cassandra
+        name: temp-cassandra-vol
+        readOnly: false
+    extraVolumes:
+      - name: temp-cassandra-vol
+        emptyDir:
+          medium: Memory
 ```
 
 Once we have the writable mount path set up for the certificates and keys.
