@@ -494,15 +494,16 @@ If you use YAML declarations to deploy KEDA, add below volume mount and volume t
 If you use Helm Charts to deploy KEDA, add below volume mount and volume to supply writable location for required gssapi configurations.
 
 ```yaml
-volumes.keda.extraVolumeMounts
-- mountPath: /tmp/kerberos
-  name: temp-kerberos-vol
-  readOnly: false
-
-volumes.keda.extraVolumes
-- name: temp-kerberos-vol
-  emptyDir:
-    medium: Memory
+volumes:
+  keda:
+    extraVolumeMounts:
+      - mountPath: /tmp/kerberos
+        name: temp-kerberos-vol
+        readOnly: false
+    extraVolumes:
+      - name: temp-kerberos-vol
+        emptyDir:
+          medium: Memory
 ```
 
 ##### `sasl/gssapi` in TriggerAuthentication
