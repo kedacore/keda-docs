@@ -16,8 +16,8 @@
   "devDependencies": {
     "@docsearch/css": "5.2.0",
     "@docsearch/js": "5.2.0",
-    "@fontsource/inria-sans": "5.3.1",
-    "@fontsource/roboto-mono": "5.3.1",
+    "@fontsource/inria-sans": "6.0.0",
+    "@fontsource/roboto-mono": "6.0.1",
     "@fortawesome/fontawesome-free": "7.3.1",
     "alpinejs": "3.17.6",
     "bulma": "1.0.4",
