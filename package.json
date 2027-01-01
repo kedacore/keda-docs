@@ -25,6 +25,6 @@
     "markdownlint-cli2": "0.24.2",
     "netlify-cli": "27.29.0",
     "prettier": "3.10.2",
-    "sass-embedded": "1.109.0"
+    "sass-embedded": "2.3.0"
   }
 }
